@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#06040d">
-<title>Distant Eye Calculateur balistique v67</title>
+<title>Distant Eye Calculateur balistique v74</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='55' fill='%230d0820' stroke='%2305d9e8' stroke-width='6'/%3E%3Cpath d='M4 60H20M100 60H116M60 4V24M60 96V116' stroke='%23f9f871' stroke-width='6'/%3E%3Cpath d='M20 60Q60 28 100 60Q60 92 20 60Z' fill='%23150c2c' stroke='%23ff2a6d' stroke-width='5'/%3E%3Ccircle cx='60' cy='60' r='16' fill='none' stroke='%2305d9e8' stroke-width='5'/%3E%3Ccircle cx='60' cy='60' r='6' fill='%23ff2a6d'/%3E%3C/svg%3E">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
@@ -312,7 +312,7 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 </g>
 <g stroke="#f9f871" fill="none"><path d="M4 60H16M104 60H116M60 4V16M60 104V116" stroke-width="4" stroke-linecap="butt"/><path d="M16 60H104M60 16V104" stroke-width="1"/></g><g fill="#f9f871"><circle cx="24" cy="60" r="2.1"/><circle cx="60" cy="24" r="2.1"/><circle cx="33" cy="60" r="2.1"/><circle cx="60" cy="33" r="2.1"/><circle cx="42" cy="60" r="2.1"/><circle cx="60" cy="42" r="2.1"/><circle cx="51" cy="60" r="2.1"/><circle cx="60" cy="51" r="2.1"/><circle cx="69" cy="60" r="2.1"/><circle cx="60" cy="69" r="2.1"/><circle cx="78" cy="60" r="2.1"/><circle cx="60" cy="78" r="2.1"/><circle cx="87" cy="60" r="2.1"/><circle cx="60" cy="87" r="2.1"/><circle cx="96" cy="60" r="2.1"/><circle cx="60" cy="96" r="2.1"/></g>
 </svg>
-<div><h1>Distant <span>Eye</span></h1><div class="h2">Calculateur balistique</div><small id="sub">v67</small></div>
+<div><h1>Distant <span>Eye</span></h1><div class="h2">Calculateur balistique</div><small id="sub">v74</small></div>
 <button class="home" onclick="accueil()">Mode</button>
 </header>
 <div id="connexion" class="card tirOnly"><h3>Connexion</h3>
@@ -351,6 +351,7 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 <div class="reg"><label>Zoom du téléphone caméra</label><span class="val" id="zv">1x</span></div>
 <div class="slider"><button class="pm" onclick="regZoom(-0.5)">−</button><input type="range" id="zoom" min="1" max="8" step="0.5" value="1" oninput="majZoom()" onchange="zoomer()"><button class="pm" onclick="regZoom(0.5)">+</button></div>
 <div class="grad"><span>1x</span><span>2x</span><span>3x</span><span>4x</span><span>5x</span><span>6x</span><span>7x</span><span>8x</span></div>
+<div class="row2"><span id="objInfo" class="small" style="flex:1">Objectif : principal</span><button onclick="changerObjectif()" style="flex:none">&#128301; Objectif suivant</button></div>
 <button class="ok big" onclick="prepEtape(2)">&#128247; La feuille est entièrement visible : prendre la photo</button>
 </div>
 <div class="prepE" data-e="2"><p class="hint">Le téléphone caméra prend la photo de la cible…</p><button class="full" onclick="prepEtape(2)">Reprendre la photo</button></div>
@@ -371,6 +372,7 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 <p id="gTap" class="hint"></p>
 </div>
 
+<label class="fl2">Tirs à détecter par photo</label><div class="molette" data-for="nTirs" data-min="1" data-max="15" data-pas="1"></div><input id="nTirs" type="number" hidden value="5" oninput="memoNTirs()">
 <div class="row act" id="rowAct"><button class="pri big" onclick="demander('tir')">&#127919; Voir mes tirs<br><span class="sub">détecter les impacts</span></button>
 <button class="ok" id="bPrep" onclick="prepOuvrir()">&#127919; Préparer la cible<br><span class="sub">cadrage et calage</span></button></div>
 <div class="bloc ctx" id="blocCtx"><div class="bt">Arme, munition, lieu, distance</div>
@@ -484,6 +486,8 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 
 <div class="card"><h3>Arme et lunette</h3>
 <label class="fl">Profil</label><select id="selW" class="full" onchange="refresh()"></select>
+<p id="lunInfo" class="small"></p>
+<div class="btns"><button onclick="nouvelleLunette()">🔭 J'ai monté une autre lunette (nouvel apprentissage)</button></div>
 <details class="edit"><summary>Modifier ce profil</summary>
 <div class="grid2">
 <div class="s2"><label>Nom</label><input id="wName"></div>
@@ -503,7 +507,7 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 </div>
 
 <div class="card"><h3>Munition</h3>
-<label class="fl">Profil (pour l'arme choisie)</label><select id="selA" class="full" onchange="showA();majZeroBox();majSans();calc(true);if($('gRes'))rendu()"></select>
+<label class="fl">Profil (pour l'arme choisie)</label><select id="selA" class="full" onchange="memoWA();showA();majZeroBox();majSans();calc(true);if($('gRes'))rendu()"></select>
 <details class="edit"><summary>Modifier ce profil</summary>
 <div class="grid2">
 <div class="s2"><label>Nom</label><input id="aName"></div>
@@ -550,7 +554,8 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 <div class="card"><h3>Apprentissage</h3>
 <div id="learnSum" class="res"></div>
 <div id="learnInfo"></div>
-<div class="btns"><button onclick="annulerDernier()">Annuler le dernier envoi</button><button onclick="repartirZero()">Repartir à zéro (munition)</button></div>
+<div class="btns"><button onclick="annulerDernier()">Annuler le dernier envoi</button><button onclick="repartirZero()">♻ Réinitialiser ce trio arme + lunette + munition</button></div>
+<div class="btns"><button onclick="razApprentissage()">♻ Remettre tout l'apprentissage à zéro</button><button onclick="purgerListe()">🧹 Vider les listes de tirs (affichage)</button></div>
 <div id="grpList"></div>
 <details class="avecOnly" ontoggle="if(this.open)prefillManuel()"><summary>Saisir un groupement à la main</summary>
 <div class="grid2">
@@ -601,7 +606,7 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 <button class="live" data-m="sans" onclick="entrerMode('sans')">&#129518; Sans caméra<small>Calculateur seul</small></button>
 </div>
 <p class="anote" data-en="The &lt;b&gt;With camera&lt;/b&gt; mode requires &lt;b&gt;two Android phones&lt;/b&gt;: the shooter's phone, and a second one placed near the target in &lt;b&gt;Camera phone&lt;/b&gt; mode.">Le mode <b>Avec caméra</b> nécessite <b>deux téléphones Android</b> : celui du tireur, et un second posé près de la cible en mode <b>Téléphone caméra</b>.</p>
-<div class="aver">v67</div>
+<div class="aver">v74</div>
 </div></div>
 <div id="zModal" class="modal" hidden><div class="box"><h3>Valider le zéro</h3>
 <p id="zMArme"></p>
@@ -611,6 +616,15 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 <div id="zMC" class="res"></div>
 <p class="hint">La distance validée remplace celle de la fiche de l'arme et s'applique partout.</p>
 <div class="btns"><button onclick="$('zModal').hidden=true">Annuler</button><button class="live" onclick="validerZero()">&#128204; Valider le zéro</button></div></div></div>
+<div id="vSerie" class="modal" hidden><div class="box">
+<div id="vs1"><h3>Avant la série · Arme et munition</h3><p class="hint">La série sera enregistrée et apprise sur ce couple arme-munition.</p>
+<label class="fl">Arme</label><select id="vsW" class="full" onchange="vsChoixW()"></select><p id="vsLun" class="small"></p><label class="fl">Munition</label><select id="vsA" class="full" onchange="vsChoixA()"></select>
+<button class="big pri" style="width:100%;margin-top:12px" onclick="vsSuite()">&#10003; C'est bon</button></div>
+<div id="vs2" hidden><h3>Avant la série · Météo et zéro</h3><div id="vsWx" class="res"></div>
+<div class="btns"><button onclick="meteo()">&#9729; Mettre à jour la météo</button></div>
+<div id="vsZ" class="zeroBox"></div>
+<button class="big pri" style="width:100%;margin-top:12px" onclick="vsFin()">&#10003; C'est bon, je tire</button></div>
+</div></div>
 <div id="demar" class="modal demar" hidden><div class="box">
 <div id="dm1"><h3>Distant Eye · Calculateur balistique<br><span style="color:var(--txt);letter-spacing:0;text-transform:none;font-size:15px">Comment utilises-tu l'appli ?</span></h3>
 <div class="menu">
@@ -630,7 +644,7 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 <button class="big pri" onclick="viser()">&#129517; Viser la cible</button>
 <div class="btns"><button onclick="etape(2)">&#8592; Retour</button><button id="dN3" onclick="finDemar()">Passer</button></div></div>
 </div></div>
-<footer>DISTANT EYE · CALCULATEUR BALISTIQUE v67</footer>
+<footer>DISTANT EYE · CALCULATEUR BALISTIQUE v74</footer>
 </div>
 <script>
 // ===== Moteur balistique + apprentissage =====
@@ -773,6 +787,10 @@ function nouveauZero(db,w,zero,zc){const old=w.zid||('z'+Date.now().toString(36)
  db.a.filter(a=>a.wid==w.id).forEach(a=>(a.groups||[]).forEach(g=>{if(!g.zid)g.zid=old}));
  w.zh=(w.zh||[]).filter(x=>x.id!=old);w.zh.push({id:old,zero:w.zero,zc:w.zc?JSON.parse(JSON.stringify(w.zc)):null});
  w.zid='z'+Date.now().toString(36)+'b';w.zero=zero;w.zc=zc}
+// Lunette montée sur l'arme : l'apprentissage appartient au TRIO arme + lunette + munition. Chaque groupement garde la lunette
+// avec laquelle il a été tiré (g.lid) ; seuls ceux de la lunette montée servent. Remonter une ancienne lunette réactive les siens.
+function lidCourant(w){if(!w.lid)w.lid='L'+w.id;return w.lid}
+function memeLunette(w,g){return(g.lid||('L'+w.id))===lidCourant(w)}
 function zidCourant(w){if(!w.zid)w.zid='z'+Date.now().toString(36)+'c';return w.zid}
 // Moindres carrés pondérés à plusieurs paramètres avec a priori ; rejet des groupements dont l'écart normalisé dépasse 3 fois l'écart typique
 function glsN(P,pm,ps){const n=pm.length,A=pm.map((_,i)=>pm.map((_,j)=>i==j?1/(ps[i]*ps[i]):0)),B=pm.map((m,i)=>m/(ps[i]*ps[i]));
@@ -889,7 +907,7 @@ function fitAll(db,now){now=now||Date.now();const W=id=>db.w.find(x=>x.id==id);
  const H=[],PVs=new Map();// points horizontaux de toutes les munitions
  // la munition du zéro d'abord : les autres munitions sont relues avec sa vitesse apprise
  const estZ=a=>{const w=W(a.wid);return w&&w.zc&&w.zc.aid==a.id?1:0};
- for(const a of [...db.a].sort((x,y)=>estZ(y)-estZ(x))){const w=W(a.wid);if(!w){a.learn=null;continue}const G=(a.groups||[]).filter(g=>!g.ign&&!g.off&&g.n>=3&&g.d>=refG(w,g).zero);G.forEach(g=>g.flag='');
+ for(const a of [...db.a].sort((x,y)=>estZ(y)-estZ(x))){const w=W(a.wid);if(!w){a.learn=null;continue}const G=(a.groups||[]).filter(g=>!g.ign&&!g.off&&memeLunette(w,g)&&g.n>=3&&g.d>=refG(w,g).zero);G.forEach(g=>g.flag='');
   const PV=pointsV(w,a,G,now);PVs.set(a.id,PV);const L=fitVitesse(w,a,G,now,PV);a.learn=L;
   for(const g of G){const wg=refG(w,g),zc=zeroCond(wg),vz=L.vOk?L.V+L.k*(zc.T-TREF):v0E(a);
    const c={T:g.T,P:g.P,RH:g.RH},v=L.vOk?L.V+L.k*(g.T-TREF):v0E(a),p=pCache(wg,a,c,g.d,v,vz),lag=p.t-g.d/v,lag0=p.tz-wg.zero/p.vz,m=moaCm(g.d);
@@ -924,7 +942,7 @@ majZoom();
 function majDer(){rendu()}
 function show(id){['menu','cam','tir'].forEach(x=>$(x).hidden=x!==id)}
 function borne(x){return Math.max(-1,Math.min(1,x))}
-function infoCam(){return 'Zoom optique '+HW.toFixed(1)+'x, numérique '+DZ.toFixed(1)+'x'}
+function infoCam(){return 'Objectif '+OBJ.nom+' · zoom optique '+HW.toFixed(1)+'x, numérique '+DZ.toFixed(1)+'x'}
 async function garderEveille(){try{if(navigator.wakeLock&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')garderEveille()});
 async function appliquerZoom(z){let hw=1;
@@ -940,7 +958,7 @@ function capture(v,maxW,q){const vw=v.videoWidth,vh=v.videoHeight,sw=Math.round(
 // (format 16:9 + zoom numérique + déplacement), réduite à 2560 px, JPEG 0,9 (~1-1,3 Mo), envoyée en binaire (pas de base64).
 // Garde-fou : la photo doit ressembler à l'image vidéo du moment (même cadrage) ; sinon, ou si le capteur ne répond pas
 // en 5 s, on envoie l'image vidéo 1080p en JPEG 0,92. Les deux ont le même format 16:9 : le tireur peut les comparer.
-const PHOTO_MAXW=2560,PHOTO_Q=.9;let photoKO=0;
+const PHOTO_MAXW=4032,PHOTO_Q=.93;let photoKO=0;
 function vignette(src,sx,sy,sw,sh){const c=document.createElement('canvas');c.width=64;c.height=36;const x=c.getContext('2d');x.drawImage(src,sx,sy,sw,sh,0,0,64,36);
  const d=x.getImageData(0,0,64,36).data,g=new Float32Array(64*36);let m=0;for(let i=0;i<g.length;i++){g[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;m+=g[i]}m/=g.length;let s=0;for(let i=0;i<g.length;i++){g[i]-=m;s+=g[i]*g[i]}s=Math.sqrt(s)||1;for(let i=0;i<g.length;i++)g[i]/=s;return g}
 const corr=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s};
@@ -969,16 +987,81 @@ async function modeCamera(){show('cam');$('tabs').hidden=true;
   code=ma&&Date.now()-ma.t<180000?ma.code:dc&&dc.code&&Date.now()-dc.t<ROT_RELIE?dc.code:nouveauCode(),v=$('video');localStorage.removeItem('deCamAuto');proprio=dc&&dc.code===code?dc.p||null:null;memoCode(code);
  await ouvrirCamera();
  ouvrirPeerCam(code,0);
+ if(!objMemo().teste)setTimeout(()=>{if(!liens.size)chercherObjectifs().then(r=>{if(r)$('camStatus').textContent=texteObjectif(r)}).catch(()=>{})},1500);
  garderEveille();
  }catch(e){$('err').textContent='Erreur caméra : '+e.message}
 }
 // Caméra : ouverte au démarrage, et rouverte toute seule si Android la coupe (écran éteint, autre appli…) ; le zoom est réappliqué
 async function ouvrirCamera(){const v=$('video');try{if(track)track.stop()}catch(e){}
- const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}});
+ // objectif choisi (téléobjectif s'il a été trouvé) ; si Android le refuse, objectif principal
+ const o=objMemo();let id=o.choix==='auto'?o.tele||null:o.choix==='principal'?null:o.choix,stream;
+ try{stream=await fluxCamera(id)}catch(e){if(!id)throw e;id=null;stream=await fluxCamera(null)}
+ OBJ=objInfo(id,o);
  v.srcObject=stream;track=stream.getVideoTracks()[0];caps=track.getCapabilities?track.getCapabilities():null;
  track.addEventListener('ended',()=>{if(MODE=='cam')setTimeout(relancerCamera,500)});
- if(HW*DZ>1)await appliquerZoom(HW*DZ)}
+ if(HW*DZ>1)await appliquerZoom(HW*DZ);
+ if(focusPt){setTimeout(()=>viserFocus(focusPt.u,focusPt.v).catch(()=>{}),800)}}
+// ---- Objectif du téléphone caméra ----
+// Un trou de .22 à 25-50 m ne fait que quelques pixels sur la photo : seul un objectif qui grossit vraiment (le téléobjectif 2x
+// du S10, avec son propre capteur) ajoute des détails ; le zoom numérique ne fait qu'agrandir. Chrome liste souvent chaque
+// objectif arrière à part, sans dire lequel est le téléobjectif : on le reconnaît en comparant les images. Le centre de l'image
+// de l'objectif principal, agrandi s fois, doit ressembler à l'image entière de l'autre objectif ; s ≈ 2 → téléobjectif 2x.
+let OBJ={id:null,s:1,nom:'principal'},objTest=false;
+function objMemo(){let o=null;try{o=JSON.parse(localStorage.getItem('deObjectif')||'null')}catch(e){}o=o||{};o.choix=o.choix||'auto';o.ids=o.ids||{};return o}
+function objSauver(o){try{localStorage.setItem('deObjectif',JSON.stringify(o))}catch(e){}}
+function fluxCamera(id){const t={width:{ideal:1920},height:{ideal:1080}};return navigator.mediaDevices.getUserMedia({video:id?Object.assign({deviceId:{exact:id}},t):Object.assign({facingMode:'environment'},t)})}
+function nomObj(s){return s>=1.4?'téléobjectif '+s.toFixed(1).replace('.',',')+'x':s<=.8?'grand-angle':'principal'}
+function objInfo(id,o){if(!id)return{id:null,s:1,nom:'principal'};const r=o.ids[id];const sc=r&&r.s?r.s:1;return{id,s:sc,nom:r?nomObj(sc):'n°'+(Object.keys(o.ids).indexOf(id)+1)}}
+async function camerasArriere(){const L=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput'),A=L.filter(d=>/back|arri|rear|environment/i.test(d.label||''));return A.length?A:L}
+// image réduite (64×36) d'un morceau de vidéo, et son contraste (une scène unie ne permet pas de comparer)
+function vignetteBrute(src,sx,sy,sw,sh){const c=document.createElement('canvas');c.width=64;c.height=36;const x=c.getContext('2d');x.drawImage(src,sx,sy,sw,sh,0,0,64,36);
+ const d=x.getImageData(0,0,64,36).data,g=new Float32Array(64*36);let m=0;for(let i=0;i<g.length;i++){g[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;m+=g[i]}m/=g.length;let s=0;for(let i=0;i<g.length;i++){g[i]-=m;s+=g[i]*g[i]}const et=Math.sqrt(s/g.length);s=Math.sqrt(s)||1;for(let i=0;i<g.length;i++)g[i]/=s;return{g,et}}
+async function videoPrete(stream){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.srcObject=stream;try{await v.play()}catch(e){}
+ for(let k=0;k<60&&!(v.videoWidth&&v.readyState>=2);k++)await new Promise(r=>setTimeout(r,50));await new Promise(r=>setTimeout(r,700));/* exposition et mise au point */return v}
+// facteur de grossissement de B par rapport à A (images de même scène) : meilleur accord sur une plage d'échelles et de petits décalages
+function grossissement(A,B){const aw=A.videoWidth,ah=A.videoHeight,bw=B.videoWidth,bh=B.videoHeight;if(!aw||!bw)return null;
+ const vb=vignetteBrute(B,0,0,bw,bh),va=vignetteBrute(A,0,0,aw,ah);if(vb.et<4||va.et<4)return{s:null,c:0,uni:true};let best={s:1,c:-1};
+ for(let s=.35;s<=4.2;s*=1.05){for(const ox of [-.08,-.04,0,.04,.08])for(const oy of [-.08,-.04,0,.04,.08]){let c;
+  if(s>=1){const w=aw/s,h=ah/s,x=(aw-w)/2+ox*w,y=(ah-h)/2+oy*h;if(x<0||y<0||x+w>aw||y+h>ah)continue;c=corr(vignetteBrute(A,x,y,w,h).g,vb.g)}
+  else{const w=bw*s,h=bh*s,x=(bw-w)/2+ox*w,y=(bh-h)/2+oy*h;if(x<0||y<0||x+w>bw||y+h>bh)continue;c=corr(va.g,vignetteBrute(B,x,y,w,h).g)}
+  if(c>best.c)best={s,c}}}
+ return best}
+// recherche des objectifs : l'image de l'objectif principal sert de repère, chaque autre objectif arrière est ouvert un instant
+async function chercherObjectifs(){if(objTest)return null;objTest=true;const o=objMemo(),res=[];
+ try{const vid=$('video');try{if(track)track.stop()}catch(e){}
+  const sp=await fluxCamera(null),idP=(sp.getVideoTracks()[0].getSettings()||{}).deviceId||null,A=await videoPrete(sp);
+  const L=(await camerasArriere()).filter(d=>d.deviceId&&d.deviceId!==idP);
+  for(const d of L){let st=null;try{st=await fluxCamera(d.deviceId)}catch(e){continue}
+   try{const B=await videoPrete(st),g=grossissement(A,B);if(g&&g.s&&g.c>=.7){o.ids[d.deviceId]={s:+g.s.toFixed(2),c:+g.c.toFixed(2)};res.push(o.ids[d.deviceId])}else if(g&&g.uni)res.uni=true}
+   finally{st.getTracks().forEach(t=>t.stop())}}
+  sp.getTracks().forEach(t=>t.stop());
+  // téléobjectif retenu : le plus fort grossissement reconnu (au moins 1,4x)
+  let tele=null,sm=1.4;for(const id in o.ids)if(o.ids[id].s>=sm&&L.some(d=>d.deviceId===id)){sm=o.ids[id].s;tele=id}
+  if(tele||!res.uni){o.tele=tele;o.teste=Date.now()}objSauver(o)}
+ finally{objTest=false;try{await ouvrirCamera()}catch(e){$('err').textContent='Erreur caméra : '+e.message}}
+ return{tele:o.tele||null,uni:!!res.uni,n:res.length}}
+function texteObjectif(r){const o=objMemo(),t=OBJ.id?'Objectif : '+OBJ.nom+(OBJ.s>=1.4?' ('+OBJ.s.toFixed(1).replace('.',',')+' fois plus de détails sur la cible)':''):'Objectif : principal';
+ if(r&&r.uni&&!o.tele)return t+' · le téléphone caméra filme une scène trop uniforme pour reconnaître le téléobjectif : vise la cible puis touche « Objectif suivant ».';
+ if(r&&!o.tele)return t+' · aucun téléobjectif accessible depuis Chrome sur ce téléphone.';return t}
+// commande du tireur : passer à l'objectif suivant (le premier appui lance la recherche si elle n'a jamais abouti)
+async function objectifSuivant(){let o=objMemo(),r=null;if(!o.teste){r=await chercherObjectifs();o=objMemo();if(o.tele&&OBJ.id===o.tele)return{r,chg:true}}
+ const L=(await camerasArriere()).map(d=>d.deviceId).filter(Boolean),conn2=[null].concat(L.filter(id=>o.ids[id]).sort((a,b)=>o.ids[b].s-o.ids[a].s));
+ const ordre=conn2.filter((v,i,a)=>a.indexOf(v)===i);if(ordre.length<2)return{r:r||{tele:null},chg:false};
+ const i=ordre.indexOf(OBJ.id),suiv=ordre[(i+1)%ordre.length];o.choix=suiv?suiv:'principal';objSauver(o);
+ const z0=HW*DZ*OBJ.s;await ouvrirCamera();const z=Math.max(1,Math.round(z0/OBJ.s*2)/2);await appliquerZoom(z);return{r,chg:true,z}}
 let relanceCam=false;
+// Mise au point sur la cible : le tireur envoie le centre de la feuille (coordonnées de la photo, 0 à 1) ; la caméra le convertit
+// en coordonnées de l'image complète et demande à Android d'y faire la mise au point (et, sur la plupart des téléphones, d'y régler
+// la luminosité). Le point est gardé et réappliqué si la caméra redémarre.
+let focusPt=null;
+async function viserFocus(u,v){if(!track)return{ok:false,txt:'caméra pas prête'};const vid=$('video'),vw=vid.videoWidth||1,vh=vid.videoHeight||1,Z=zoneVideo(vw,vh),
+  x=Math.max(0,Math.min(1,(Z.sx+u*Z.sw)/vw)),y=Math.max(0,Math.min(1,(Z.sy+v*Z.sh)/vh)),cp=track.getCapabilities?track.getCapabilities():{},sup=navigator.mediaDevices.getSupportedConstraints?navigator.mediaDevices.getSupportedConstraints():{};
+ focusPt={u,v};const adv={};let st={};try{st=track.getSettings?track.getSettings():{}}catch(e){}
+ /* « pris en charge par le navigateur » ne suffit pas : il faut que CETTE caméra l'expose */const poi=!!('pointsOfInterest' in cp||'pointsOfInterest' in st);if(poi)adv.pointsOfInterest=[{x,y}];
+ const fm=cp.focusMode||[];if(fm.includes('continuous'))adv.focusMode='continuous';else if(fm.includes('single-shot'))adv.focusMode='single-shot';
+ if((cp.exposureMode||[]).includes('continuous'))adv.exposureMode='continuous';
+ if(!poi)return{ok:false,txt:'Ce téléphone ne permet pas de choisir le point de mise au point : mise au point automatique d\'Android conservée.'};
+ try{await track.applyConstraints({advanced:[adv]});return{ok:true,txt:'Mise au point réglée sur la cible.'}}catch(e){return{ok:false,txt:'Mise au point sur la cible refusée par le téléphone ('+e.name+') : mise au point automatique conservée.'}}}
 async function relancerCamera(){if(relanceCam)return;relanceCam=true;try{await ouvrirCamera();$('camStatus').textContent='Caméra relancée · '+infoCam()}catch(e){$('err').textContent='Erreur caméra : '+e.message}finally{relanceCam=false}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&MODE=='cam'&&track&&track.readyState==='ended')relancerCamera()});
 // le code reste le meme apres une mise a jour : on reessaie tant que le serveur n'a pas libere l'ancien
@@ -1007,13 +1090,15 @@ function ouvrirPeerCam(code,essai){const v=$('video'),peer=new Peer(P+code);peer
   if(proprio&&tid!==proprio){c.on('open',()=>{try{c.send({type:'refus',txt:'⛔ Ce téléphone caméra est déjà utilisé par un autre tireur. Utilise ton propre téléphone caméra.'})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},800)});
    $('camStatus').textContent='Connexion d\'un autre tireur refusée';return}
   c.tid=tid;proprio=tid;memoCode(codeCam);
-  c.on('open',()=>{liens.forEach(l=>{if(l!==c&&l.tid===tid){try{l.close()}catch(e){}lienFerme(l)}});lienOuvert(c);envoyerBatterie(c)});
+  c.on('open',()=>{liens.forEach(l=>{if(l!==c&&l.tid===tid){try{l.close()}catch(e){}lienFerme(l)}});lienOuvert(c);envoyerBatterie(c);try{c.send({type:'obj',txt:texteObjectif(null),nom:OBJ.nom})}catch(e){}});
   c.on('close',()=>{stopLive(null);lienFerme(c)});c.on('error',()=>lienFerme(c));
   c.on('data',async d=>{
    if(typeof d==='object'&&d.cmd==='version'){const n=x=>parseInt(String(x).replace(/\D/g,''))||0;
     if(n(d.v)>n(APPV)){c.send({type:'info',txt:'Téléphone caméra : mise à jour '+APPV+' → '+d.v+'…'});localStorage.setItem('deCamAuto',JSON.stringify({code:codeCam,t:Date.now()}));setTimeout(()=>location.replace(location.pathname+'?maj='+Date.now()),700)}
     else if(n(d.v)<n(APPV))c.send({type:'majTireur',v:APPV});return}
-   if(typeof d==='object'&&d.cmd==='zoom'){await appliquerZoom(+d.z);c.send({type:'info',txt:infoCam()});return}
+   if(typeof d==='object'&&d.cmd==='zoom'){await appliquerZoom(+d.z);c.send({type:'info',txt:infoCam()});if(focusPt)viserFocus(focusPt.u,focusPt.v).catch(()=>{});return}
+   if(typeof d==='object'&&d.cmd==='objectif'){stopLive(null);const x=await objectifSuivant();c.send({type:'obj',txt:texteObjectif(x.r),chg:x.chg,z:x.z||HW*DZ,nom:OBJ.nom});if(focusPt)viserFocus(focusPt.u,focusPt.v).catch(()=>{});return}
+   if(typeof d==='object'&&d.cmd==='focus'){const r=await viserFocus(+d.u,+d.v);c.send({type:'focus',ok:r.ok,txt:r.txt});return}
    if(typeof d==='object'&&d.cmd==='pan'){if(d.x===0&&d.y===0){PX=0;PY=0}else{PX=borne(PX+d.x);PY=borne(PY+d.y)}
     c.send({type:'info',txt:DZ>1?'Cadrage déplacé':'Cadrage : monte le zoom au-delà du zoom optique pour déplacer'});return}
    if(typeof d==='object'&&d.cmd==='live'){stopLive(null);
@@ -1059,6 +1144,7 @@ function live(on){if(!conn)return status("Connecte-toi d'abord");conn.send({cmd:
 function zoomer(){const z=+$('zoom').value;majZoom();
  if(!conn)return status("Connecte-toi d'abord");conn.send({cmd:'zoom',z:z});toutEffacer();
  status('Zoom '+z.toFixed(1)+'x envoyé au téléphone caméra.');}
+function changerObjectif(){if(!conn)return status("Connecte-toi d'abord");conn.send({cmd:'objectif'});status('Changement d\'objectif sur le téléphone caméra… (quelques secondes)')}
 function pan(x,y){if(!conn)return status("Connecte-toi d'abord");conn.send({cmd:'pan',x:x,y:y});toutEffacer()}
 // ---- detection des impacts ----
 function moyenneLocale(g,W,H,r){const I=new Float64Array((W+1)*(H+1));
@@ -1098,12 +1184,30 @@ function impactsCandidats(a,b,W,H,dx,dy,s,msk,dansNoir){const m=new Uint8Array(W
  for(let i=0;i<W*H;i++)if(m[i]){let sx=0,sy=0,k=0;pile.push(i);m[i]=0;
   const px=[];while(pile.length){const p=pile.pop(),x=p%W,y=(p/W)|0;sx+=x;sy+=y;k++;px.push(p);for(const q of [p-1,p+1,p-W,p+W])if(q>=0&&q<W*H&&m[q]){m[q]=0;pile.push(q)}}
   if(k>=4*SC&&k<800*K2){/* taille mini proportionnelle à l'échelle (et non à son carré) : un trou de .22 à 50 m reste petit */const x=sx/k,y=sy/k;if(msk&&!msk[Math.round(y)*W+Math.round(x)])continue;
-   brut++;
-   // dans le noir du visuel, les reflets d'anneau déplacés forment des traits allongés ; un trou reste à peu près rond
-   const rs=resteSiDecale(a,b,W,dx,dy,px,s);if(!rs)continue;if(rs!==2&&dansNoir&&dansNoir(x,y)&&allongement(px,W,x,y)>NOIR_ALLONG)continue;
+   // dans le noir du visuel, les reflets d'anneau déplacés forment des traits allongés ; un trou reste à peu près rond.
+   // Ces reflets écartés ne comptent pas dans le garde-fou « trop de changements » (ils sont normaux dans le noir).
+   const rs=resteSiDecale(a,b,W,dx,dy,px,s),dn=dansNoir&&dansNoir(x,y);
+   if(dn&&(!rs||(rs!==2&&allongement(px,W,x,y)>NOIR_ALLONG)))continue;
+   // papier qui a bougé localement (feuille qui fléchit ou bat au vent) : la tache disparaît en recalant le voisinage → pas un trou, et pas compté
+   if(rs&&bougeLocal(a,b,W,H,dx,dy,px,x,y,s))continue;
+   brut++;if(!rs)continue;
    // un nouveau trou pres d'anciens modifie l'eclairage local : les anciens trous ressortent a ~1 px pres, on ne les recompte pas
    if(!impacts.some(q=>Math.hypot((q.x-CX)*SC-x,(q.y-CY)*SC-y)<rd)&&!fantomes.some(q=>Math.hypot((q.x-CX)*SC-x,(q.y-CY)*SC-y)<rd)&&!L.some(q=>Math.hypot(q.x-x,q.y-y)<rd))L.push({x,y})}}
  L.brut=brut;return L}
+// Déplacement LOCAL du papier (la feuille fléchit sous les impacts, ou bat au vent dehors) : le recalage global ne le voit pas.
+// On cherche le petit décalage qui fait coller le voisinage de la tache (texte, anneaux) ; si ce décalage fait aussi disparaître
+// la tache, c'est du papier déplacé. Un vrai trou ne s'explique par aucun décalage : rien d'imprimé ne le recouvre.
+function bougeLocal(a,b,W,H,dx,dy,px,x,y,s){const C=bougeLocal.cache||(bougeLocal.cache=new Map()),cle=Math.round(x)+','+Math.round(y)+','+px.length;if(C.has(cle))return C.get(cle);
+ let rb=0;for(const p of px){const d=Math.hypot(p%W-x,((p/W)|0)-y);if(d>rb)rb=d}
+ const Rp=Math.round(rb+4*SC),D=Math.max(2,Math.round(2.5*SC)),pas=Math.max(1,Math.round(SC/2)),x0=Math.round(x),y0=Math.round(y),ann=[];
+ for(let v=-Rp;v<=Rp;v+=pas)for(let u=-Rp;u<=Rp;u+=pas){if(Math.hypot(u,v)<rb+2)continue;const X=x0+u,Y=y0+v;if(X-dx-D<0||Y-dy-D<0||X-dx+D>=W||Y-dy+D>=H||X<0||Y<0||X>=W||Y>=H)continue;ann.push(Y*W+X)}
+ let r=false;if(ann.length>=20){const err=(ox,oy)=>{let e=0;const o=-dy*W-dx+oy*W+ox;for(const i of ann)e+=Math.abs(b[i]-a[i+o]);return e};
+  // décalage cherché au pixel près (grossier d'abord, puis affiné autour du meilleur)
+  const e0=err(0,0);let be=e0,bx=0,by=0;for(let oy=-D;oy<=D;oy+=pas)for(let ox=-D;ox<=D;ox+=pas){if(!ox&&!oy)continue;const e=err(ox,oy);if(e<be){be=e;bx=ox;by=oy}}
+  if(pas>1){const cx=bx,cy=by;for(let oy=cy-pas+1;oy<cy+pas;oy++)for(let ox=cx-pas+1;ox<cx+pas;ox++){if(!ox&&!oy||Math.abs(ox)>D||Math.abs(oy)>D)continue;const e=err(ox,oy);if(e<be){be=e;bx=ox;by=oy}}}
+  // le voisinage doit nettement mieux coller avec le décalage (sinon le papier n'a pas bougé ici)
+  if((bx||by)&&be<.75*e0){let n=0,m=0;const o=-dy*W-dx+by*W+bx;for(const i of px){const j=i+o;if(j<0||j>=W*H)continue;m++;if(Math.abs(b[i]-a[j])>s)n++}r=m>0&&n<.3*m}}
+ C.set(cle,r);return r}
 // Anti faux impact en cas de léger déplacement (téléphone caméra ou cible qui bougent d'une fraction de pixel) :
 // un vrai trou reste différent de la référence même si on décale celle-ci d'1 px dans tous les sens ; un simple bord
 // déplacé (anneau, chiffre, bord du visuel), lui, retrouve sa valeur dans un pixel voisin. On garde la tache seulement si
@@ -1164,21 +1268,32 @@ function allongement(px,W,x,y){let xx=0,yy=0,xy=0;for(const p of px){const u=p%W
 // Zone noire du visuel (d'après la référence) : le 1er passage y grossit le moindre reflet d'anneau ; on y exige une tache ronde.
 function zoneNoire(A,W,H,dx,dy,msk){if(!A||!msk)return null;const mo=moyenneLocale(A,W,H,Math.round(5*SC));const v=[];for(let i=0;i<W*H;i+=3)if(msk[i])v.push(A[i]);if(v.length<500)return null;const T=otsu(v),fn=v.filter(x=>x<T).length/v.length;if(fn<.003||fn>.6)return null;
  return(x,y)=>{const cx=Math.round(x-dx),cy=Math.round(y-dy);return cx>=0&&cy>=0&&cx<W&&cy<H&&mo[cy*W+cx]<T}}
-function detecter(a,b,W,H,dx,dy){let L,s,info='';const msk=masqueCible(W,H),noir=zoneNoire(a.brut,W,H,dx,dy,msk);
+// nombre de tirs attendus sur la photo (molette, 5 par défaut) : la sensibilité automatique monte jusqu'à ce nombre
+function nTirs(){const v=Math.round(+($('nTirs')&&$('nTirs').value)||5);return Math.max(1,Math.min(SENS_MAX_IMPACTS,v))}
+function memoNTirs(){try{localStorage.setItem('deNTirs',String(nTirs()))}catch(e){}}
+function detecter(a,b,W,H,dx,dy){let L,s,info='';bougeLocal.cache=new Map();const msk=masqueCible(W,H),noir=zoneNoire(a.brut,W,H,dx,dy,msk);
  // garde-fou global en haute résolution : beaucoup de changements au plafond = lumière, cible changée ou caméra bougée → rien
  const Cp=SC>1&&sensAuto()?impactsCandidats(a,b,W,H,dx,dy,plafond(),msk,noir):null;
  if(Cp&&Math.max(Cp.length,Cp.brut)>SENS_MAX_IMPACTS){info=' · ⚠ '+Math.max(Cp.length,Cp.brut)+' changements d\'un coup sur la feuille : fausses détections probables, rien n\'a été retenu (lumière changée, cible ou caméra qui a bougé ?). Vérifie la photo et, au besoin, refais « Préparer la cible ».';L=[]}
- else if(sensAuto()){let ok=null;for(s=SENS_DEPART;s>=plafond();s-=SENS_PAS){const C=impactsCandidats(a,b,W,H,dx,dy,s,msk,noir);if(!C.length&&!(C.brut>SENS_MAX_IMPACTS))continue;
-   if(C.length&&Math.max(C.length,C.brut)<=SENS_MAX_IMPACTS){ok=C;
-    // deux paliers de plus : on garde les impacts supplementaires s'ils restent peu nombreux (au plus 3 de plus par palier)
-    // en haute résolution on descend jusqu'au plafond (trous forts et faibles mélangés dans la même photo) ; à 600 px, deux paliers
-    const s0=s;for(let k=1;k<=(SC>1?99:2);k++){const s2=s0-k*SENS_PAS;if(s2<plafond())break;const C2=impactsCandidats(a,b,W,H,dx,dy,s2,msk,noir);if(Math.max(C2.length,C2.brut)>SENS_MAX_IMPACTS||C2.length-ok.length>3)break;if(C2.length>ok.length){ok=C2;s=s2}}
-    break}detecter.alerte={n:Math.max(C.length,C.brut||0),s};break}
-  L=ok||[];if(ok){$('seuil').value=NIV(s);$('sv').textContent=NIV(s);info=' · sensibilité auto '+NIV(s)}
+ else if(sensAuto()){
+  // On descend palier par palier (du moins sensible au plus sensible, plafond compris) et on s'arrête dès que le nombre de tirs
+  // attendus est atteint. Si un palier en donne trop d'un coup, on garde le palier d'avant. Sécurités inchangées : au-delà de 15
+  // changements à un palier, on s'arrête (et rien n'est retenu si c'est dès le premier palier où quelque chose apparaît).
+  const N=nTirs();let ok=null,sOk=null,sp=null;
+  for(let k=0;k<99;k++){const s2=Math.max(plafond(),SENS_DEPART-k*SENS_PAS);if(sp!==null&&s2>=sp)break;sp=s2;s=s2;
+   const C=impactsCandidats(a,b,W,H,dx,dy,s2,msk,noir),nb=Math.max(C.length,C.brut||0);
+   if(nb>SENS_MAX_IMPACTS){if(!ok)detecter.alerte={n:nb,s:s2};break}
+   if(!C.length)continue;
+   if(C.length>N&&ok&&ok.length>0)break;
+   ok=C;sOk=s2;if(C.length>=N)break}
+  if(ok)s=sOk;
+  L=ok||[];if(ok){$('seuil').value=NIV(s);$('sv').textContent=NIV(s);info=' · sensibilité auto '+NIV(s)+' · '+L.length+' sur '+N+' attendu'+(N>1?'s':'')}
   else if(detecter.alerte&&detecter.alerte.s===s)info=' · ⚠ '+detecter.alerte.n+' impacts d\'un coup à la sensibilité '+NIV(s)+' : fausses détections probables, rien n\'a été retenu (lumière changée, cible ou caméra qui a bougé ?). Vérifie la photo, ou passe en réglage manuel';
   else info=' · aucun nouvel impact, même à la sensibilité maximale autorisée ('+NIV(plafond())+')';detecter.alerte=null}
  else{s=seuilCourant();const sH=SC>1?s*SENS_PLAFOND_HR/SENS_PLAFOND:s;/* même réglage, échelle de la haute résolution */L=impactsCandidats(a,b,W,H,dx,dy,sH,msk,noir);info=' · sensibilité manuelle '+NIV(s)}
- const LN=info.includes('⚠')?[]:impactsNoir(a.brut,b.brut,W,H,dx,dy,msk,L);// alerte (trop de changements d'un coup) : rien non plus dans le noir
+ let LN=info.includes('⚠')?[]:impactsNoir(a.brut,b.brut,W,H,dx,dy,msk,L);
+ // même contrôle « papier déplacé localement » pour les trous trouvés dans le noir
+ LN=LN.filter(p=>{const r=Math.max(2,Math.round(3*SC)),X=Math.round(p.x),Y=Math.round(p.y),px=[];for(let v=-r;v<=r;v++)for(let u=-r;u<=r;u++)if(u*u+v*v<=r*r&&X+u>=0&&Y+v>=0&&X+u<W&&Y+v<H)px.push((Y+v)*W+X+u);return!bougeLocal(a,b,W,H,dx,dy,px,p.x,p.y,plafond())});// alerte (trop de changements d'un coup) : rien non plus dans le noir
 if(LN.length){info=L.length?info+' · dont '+LN.length+' dans le noir du visuel':' · trouvé(s) dans le noir du visuel';L=L.concat(LN)}
  photoN++;L.forEach(p=>impacts.push({x:p.x/SC+CX,y:p.y/SC+CY,ph:photoN}));detecter.info=info;return L.length}
 function dessinBrut(im,croix){const cv=$('vue'),W=600,H=Math.round(im.height*W/im.width);cv.width=W;cv.height=H;const ctx=cv.getContext('2d');ctx.drawImage(im,0,0,W,H);
@@ -1186,6 +1301,8 @@ function dessinBrut(im,croix){const cv=$('vue'),W=600,H=Math.round(im.height*W/i
 function recevoir(d){if(d.type==='info'){if(/^⚠ Caméra/.test(d.txt||''))finAttente();if(/^Vidéo de cadrage arrêtée/.test(d.txt||'')&&!(PREP.on&&PREP.e===1))return;if(/^Cadrage( : monte le zoom| déplacé)/.test(d.txt||''))return;status(d.txt);return}
  if(d.type==='majTireur'){status('Le téléphone caméra a une version plus récente ('+d.v+').');if(confirm('Le téléphone caméra est en '+d.v+', ce téléphone en '+APPV+'. Recharger cette page pour passer en '+d.v+' ?'))location.replace(location.pathname+'?maj='+Date.now());return}
  if(d.type==='bat'){if(typeof majBat=='function')majBat(d);return}
+ if(d.type==='obj'){finAttente();const e=$('objInfo');if(e)e.textContent=d.txt;if(d.chg){if(d.z){$('zoom').value=d.z;majZoom()}toutEffacer();if(PREP.on&&PREP.e===1)prepVideo(true)}if('chg' in d)status(d.txt);/* à la connexion : info seulement, le statut « Connecté » reste */return}
+ if(d.type==='focus'){finFocus(d);return}
  if(d.type!=='live')finAttente();
  let url=d.img,taille=d.img?d.img.length:0,nomF=null;if(d.bin){const bl=new Blob([d.bin],{type:'image/jpeg'});taille=bl.size;url=URL.createObjectURL(bl);if(d.type!=='live')garderPhoto(d.type,bl,url)}
  volume(taille);const blobRecu=d.bin?new Blob([d.bin],{type:'image/jpeg'}):null;if((d.type==='ref'||d.type==='tir')&&savePh()){nomF=nomPhoto(d.type);if(d.bin)telecharger(url,nomF);else if(d.img)telecharger(d.img,nomF)}
@@ -1197,10 +1314,12 @@ function recevoir(d){if(d.type==='info'){if(/^⚠ Caméra/.test(d.txt||''))finAt
  const brut=moyenneLocale(g,W,H,1);g=normaliser(g,W,H);g.brut=brut;// brut : niveaux de gris réels, pour la recherche des trous dans le noir
  // photo d'une autre taille que la reference (camera redemarree, autre resolution) : elle devient la nouvelle reference
  const autreFormat=ref&&ref.length!==g.length;if(autreFormat){cal=null;zonesDet=null;aim=null}
- if(d.type==='ref'){ref=g;refIm=im;refBlob=blobRecu||refBlob;if(!blobRecu&&d.img)fetch(d.img).then(r=>r.blob()).then(b=>{refBlob=b}).catch(()=>{});impacts=[];serie0=0;serieFin=null;lastIm=im;cal=null;zonesDet=null;aim=null;const auto=calageAuto(true);
+ if(d.type==='ref'){ref=g;refIm=im;refBlob=blobRecu||refBlob;if(!blobRecu&&d.img)fetch(d.img).then(r=>r.blob()).then(b=>{refBlob=b}).catch(()=>{});impacts=[];serie0=0;serieFin=null;lastIm=im;calageAuto.pt=aim&&cal?{x:aim.x,y:aim.y}:null;cal=null;zonesDet=null;aim=null;const auto=calageAuto(true);
   status(auto?(calEstime?'Photo de la cible reçue · feuille estimée d\'après le visuel : vérifie les 4 coins':'Photo de la cible reçue · feuille trouvée automatiquement'):'Photo de la cible reçue · feuille non trouvée automatiquement : place les 4 coins');
   if(nomF)noterJournal({f:nomF,type:'cible',t:new Date().toISOString(),w:im.width,h:im.height,src:d.src||'',coins:cal&&cal.q?cal.q.map(p=>[+(p.x*im.width/600).toFixed(1),+(p.y*im.width/600).toFixed(1)]):null});
-  if(PREP.on&&PREP.e===2)setTimeout(()=>prepEtape(3),0);rendu();return}
+  if(!auto&&calageAuto.zoneRatee)status('Photo de la cible reçue · feuille non trouvée à l\'endroit de la précédente : zoome sur la feuille ou « Détection automatique » pour chercher partout');
+  if(!auto&&calageAuto.dezoom)status('Photo de la cible reçue · feuille non trouvée dans la zone zoomée : dézoome (bouton 1:1) puis « Détection automatique »');
+  if(PREP.on&&PREP.e===2){if((auto||zoneVisible()||zoneCible)&&!PREP.focus&&conn){PREP.focus=1;demanderFocus();rendu();return}setTimeout(()=>prepEtape(3),0)}rendu();return}
  // pas de détection sans cible préparée (référence + feuille calée) : rien n'est compté au hasard
  if(!ref||autreFormat||!calOk()){lastIm=im;if(autreFormat){ref=null;cal=null;zonesDet=null}
   status(autreFormat?'⚠ Photo d\'un autre format (téléphone caméra redémarré ou zoom changé) : aucun impact compté. Prépare à nouveau la cible.':'Cible pas encore prête : aucun impact compté. Touche « 🎯 Préparer la cible ».');rendu();return}
@@ -1219,15 +1338,27 @@ function recevoir(d){if(d.type==='info'){if(/^⚠ Caméra/.test(d.txt||''))finAt
  lastIm=im;rendu();sauverReprise(true)};im.onerror=()=>status('Photo reçue illisible : redemande une photo.');im.src=url;}
 // Détection haute résolution limitée au rectangle de la feuille (+ marge de recalage) : la photo HD (jusqu'à 2560 px) est
 // analysée à une échelle qui donne à la feuille ~1000 px de large (trou de .22 ≈ 10 px), sans dépasser la photo elle-même.
-const HR_FEUILLE=1000,HR_MAXPX=1.6e6;let refIm=null,CX=0,CY=0;
+const HR_FEUILLE=1300,HR_MAXPX=2.6e6;let refIm=null,CX=0,CY=0;
 function preparerHR(ra,im,H6){if(!ra||!im||!cal||!calOk())return null;const xs=cal.q.map(p=>p.x),ys=cal.q.map(p=>p.y),mg=R+4;
  const x0=Math.max(0,Math.floor(Math.min(...xs)-mg)),x1=Math.min(600,Math.ceil(Math.max(...xs)+mg)),y0=Math.max(0,Math.floor(Math.min(...ys)-mg)),y1=Math.min(H6,Math.ceil(Math.max(...ys)+mg));
  const bw=x1-x0,bh=y1-y0;if(bw<40||bh<40)return null;
  let f=Math.min(HR_FEUILLE/Math.max(20,Math.max(...xs)-Math.min(...xs)),ra.width/600,im.width/600);f=Math.min(f,Math.sqrt(HR_MAXPX/(bw*bh)));if(f<1.15)return null;
- const A=decoupe(ra,x0,y0,bw,bh,f),B=decoupe(im,x0,y0,bw,bh,f);return{A,B,f,x0,y0}}
-function decoupe(im,x0,y0,bw,bh,f){const k=im.width/600,W=Math.round(bw*f),H=Math.round(bh*f),o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');c.imageSmoothingQuality='high';
- c.drawImage(im,x0*k,y0*k,bw*k,bh*k,0,0,W,H);const px=c.getImageData(0,0,W,H).data;const g=new Float32Array(W*H);for(let i=0;i<W*H;i++)g[i]=px[i*4]*.3+px[i*4+1]*.59+px[i*4+2]*.11;
- const rfin=Math.max(1,Math.round(f*.6)),brut=moyenneLocale(g,W,H,rfin);return{g:normaliser(g,W,H,Math.round(15*f),rfin),brut,W,H}}// lissage fin ∝ échelle : le trou fait ~10 px, le bruit d'un pixel est moyenné
+ const A=decoupe(ra,x0,y0,bw,bh,f),B=decoupe(im,x0,y0,bw,bh,f,A);return{A,B,f,x0,y0}}
+// Éclairage qui change entre la référence et la photo (soleil, nuage, ombre qui avance) : la photo est ramenée, zone par zone,
+// aux niveaux de la référence (sombre et clair de chaque zone mis en correspondance, raccords lissés). Un trou est trop petit
+// pour peser sur les niveaux d'une zone : il reste entier.
+var EGALISE=false;
+function egaliser(gB,gA,W,H){const N=8,tw=W/N,th=H/N,G=new Float32Array(N*N),O=new Float32Array(N*N),q=(v,p)=>v[Math.min(v.length-1,Math.floor(p*v.length))];
+ for(let ty=0;ty<N;ty++)for(let tx=0;tx<N;tx++){const a=[],b=[];for(let y=Math.floor(ty*th);y<Math.floor((ty+1)*th);y+=2)for(let x=Math.floor(tx*tw);x<Math.floor((tx+1)*tw);x+=2){const i=y*W+x;a.push(gA[i]);b.push(gB[i])}
+  a.sort((u,v)=>u-v);b.sort((u,v)=>u-v);let g=1,o=0;if(a.length>20){const da=q(a,.9)-q(a,.1),db=q(b,.9)-q(b,.1);g=db>8&&da>8?Math.max(.4,Math.min(2.5,da/db)):(q(b,.5)>5?Math.max(.4,Math.min(2.5,q(a,.5)/q(b,.5))):1);o=q(a,.5)-g*q(b,.5)}
+  G[ty*N+tx]=g;O[ty*N+tx]=o}
+ const out=new Float32Array(W*H);for(let y=0;y<H;y++){const fy=Math.max(0,Math.min(N-1.001,y/th-.5)),y0=fy|0,ay=fy-y0;for(let x=0;x<W;x++){const fx=Math.max(0,Math.min(N-1.001,x/tw-.5)),x0=fx|0,ax=fx-x0,
+  k00=y0*N+x0,k01=k00+1,k10=k00+N,k11=k10+1,g=(G[k00]*(1-ax)+G[k01]*ax)*(1-ay)+(G[k10]*(1-ax)+G[k11]*ax)*ay,o=(O[k00]*(1-ax)+O[k01]*ax)*(1-ay)+(O[k10]*(1-ax)+O[k11]*ax)*ay;
+  out[y*W+x]=g*gB[y*W+x]+o}}return out}
+function decoupe(im,x0,y0,bw,bh,f,ref){const k=im.width/600,W=Math.round(bw*f),H=Math.round(bh*f),o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');c.imageSmoothingQuality='high';
+ c.drawImage(im,x0*k,y0*k,bw*k,bh*k,0,0,W,H);const px=c.getImageData(0,0,W,H).data;let g=new Float32Array(W*H);for(let i=0;i<W*H;i++)g[i]=px[i*4]*.3+px[i*4+1]*.59+px[i*4+2]*.11;
+ if(EGALISE&&ref&&ref.raw&&ref.W===W&&ref.H===H)g=egaliser(g,ref.raw,W,H);
+ const rfin=Math.max(1,Math.round(f*.6)),brut=moyenneLocale(g,W,H,rfin);return{g:normaliser(g,W,H,Math.round(15*f),rfin),brut,W,H,raw:g}}// lissage fin ∝ échelle : le trou fait ~10 px, le bruit d'un pixel est moyenné
 // recalage fin en haute résolution autour du décalage trouvé à 600 px (±2 px), sur l'intérieur du rectangle
 function recalerFin(a,b,W,H,dx0,dy0,f){const m=Math.ceil(R*f)+3,B={x0:m,x1:W-m,y0:m,y1:H-m},lim=Math.floor(R*f)-2;let best=Infinity,bx=dx0,by=dy0;if(B.x1-B.x0<20||B.y1-B.y0<20)return[dx0,dy0];
  for(let dy=dy0-2;dy<=dy0+2;dy++)for(let dx=dx0-2;dx<=dx0+2;dx++){if(Math.abs(dx)>lim||Math.abs(dy)>lim)continue;const s=ecart(a,b,W,H,dx,dy,2,B);if(s<best){best=s;bx=dx;by=dy}}return[bx,by]}
@@ -1365,17 +1496,30 @@ function otsu(L){const h=new Float64Array(256),N=L.length;for(let i=0;i<N;i++)h[
 // Détection automatique de la feuille cible : la zone claire la mieux formée (4 bords droits), OÙ QU'ELLE SOIT dans l'image
 // (la cible n'a pas à être au centre), contrôlée par le schéma du profil (visuel noir à sa place, papier clair autour).
 // Repli : la feuille est déduite du visuel noir (C50 : Ø 20 cm au centre d'une feuille de 53 cm), puis ses bords sont cherchés autour.
-function detecterCible(){if(!lastIm)return null;const{L,W,H}=grisImg(300),N=W*H,t0=otsu(L),hi=L.filter(v=>v>t0),t1=hi.length>100?otsu(hi):t0,C=[];
- const tri=Float32Array.from(L).sort(),p98=tri[Math.floor(N*.98)];
+// Z (facultatif) : zone de recherche {x0,y0,x1,y1} en coordonnées 600 px (zone zoomée côté tireur + marge) ; hors de cette zone
+// l'image est traitée comme du fond sombre, et les seuils sont calculés sur la zone seule. Pt (facultatif) : la croix du cœur de cible ;
+// la feuille retenue doit la contenir (écarte les cibles voisines et les éléments du stand).
+function dansQuad(q,p){let s=0;for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4],c=(b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x);if(c){if(s&&Math.sign(c)!==s)return false;s=Math.sign(c)}}return true}
+function detecterCible(Z,Pt){if(!lastIm)return null;const g0=grisImg(300),W=g0.W,H=g0.H,N=W*H,C=[];let L=g0.L;
+ if(Z){const k3=W/600,x0=Math.max(0,Math.floor(Z.x0*k3)),x1=Math.min(W,Math.ceil(Z.x1*k3)),y0=Math.max(0,Math.floor(Z.y0*k3)),y1=Math.min(H,Math.ceil(Z.y1*k3));if(x1-x0<10||y1-y0<10)return null;
+  L=new Float32Array(N);for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)L[y*W+x]=g0.L[y*W+x]}
+ const In=Z?L.filter(v=>v>0):L,t0=otsu(In),hi=In.filter(v=>v>t0),t1=hi.length>100?otsu(hi):t0;
+ const tri=Float32Array.from(In).sort(),p98=tri[Math.floor(tri.length*.98)];
  // plusieurs seuils : si le fond est clair (mur, rideau rayé), seul un seuil plus haut sépare la feuille (plus blanche) du fond
- const TH=[t0,(t0+t1)/2,t1,(t1+p98)/2].filter((v,i,a)=>a.findIndex(w=>Math.abs(w-v)<3)===i);
+ const lo=In.filter(v=>v<=t0),tl=lo.length>100?otsu(lo):t0*.7;
+ // seuils plus bas aussi : une feuille petite dans l'image et moins éclairée (nuage, ombre) passe sous le seuil d'Otsu et se fragmente
+ const TH=[t0,(t0+t1)/2,t1,(t1+p98)/2,(tl+2*t0)/3,(tl+t0)/2].filter((v,i,a)=>a.findIndex(w=>Math.abs(w-v)<3)===i);
  for(const th of TH)candidats(L,W,H,th,C);
  const G=grisImg(600),k=600/W,Pr=[];
  // chaque candidat est affiné (une feuille collée au mur ou au rideau à un seuil peut être propre à un autre)
  C.sort((a,c)=>c.s-a.s).slice(0,12).forEach(c=>{const r=affiner(c,k,W,H,G);if(r)Pr.push(r)});
  // bords repris sur une bande plus large : un bord resté dans le papier (ombre, texte) est repoussé jusqu'au vrai bord
  Pr.slice(0,4).forEach(r=>{const b=bordsLarges(r.q,G,.07);if(b.n>=2)Pr.push({q:b.q,bord:r.bord,poli:true})});
- const v=viaVisuel(L,W,H,t0,G);if(v)Pr.push(v);if(!Pr.length)return null;
+ (viaVisuel(L,W,H,t0,G)||[]).forEach(v=>Pr.push(v));
+ if(Z||Pt){const ok=r=>{const c={x:r.q.reduce((a,p)=>a+p.x,0)/4,y:r.q.reduce((a,p)=>a+p.y,0)/4};return(!Z||(c.x>=Z.x0&&c.x<=Z.x1&&c.y>=Z.y0&&c.y<=Z.y1))&&(!Pt||dansQuad(r.q,Pt))};for(let i=Pr.length-1;i>=0;i--)if(!ok(Pr[i]))Pr.splice(i,1)}
+ // une feuille vue de biais garde des proportions raisonnables : une bande fine (planche, bord de cadre) n'est pas une feuille
+ {const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);for(let i=Pr.length-1;i>=0;i--){const q=Pr[i].q,w=(d(q[0],q[1])+d(q[3],q[2]))/2,h=(d(q[1],q[2])+d(q[0],q[3]))/2;if(Math.max(w,h)/Math.max(1e-6,Math.min(w,h))>3.2)Pr.splice(i,1)}}
+ if(!Pr.length)return null;
  // choix : le quadrilatère qui ressemble le plus au schéma de la cible ET dont les 4 bords sont nets
  const amax=Math.max(...Pr.map(r=>Math.abs(aireQ(r.q))));let best=null;
  Pr.forEach(r=>{r.sch=schemaFeuille(r.q,G,t0);r.sup=supportBords(r.q,G);r.sc=r.sch*(.25+r.sup)*Math.pow(Math.abs(aireQ(r.q))/amax,.25);if(!best||r.sc>best.sc)best=r});
@@ -1389,7 +1533,7 @@ function candidats(L,W,H,th,C){const N=W*H,m=new Uint8Array(N);for(let i=0;i<N;i
    if(!tl||x+y<tl.x+tl.y)tl={x,y};if(!br||x+y>br.x+br.y)br={x,y};if(!tr||x-y>tr.x-tr.y)tr={x,y};if(!bl||x-y<bl.x-bl.y)bl={x,y};
    for(const q of [p-1,p+1,p-W,p+W])if(q>=0&&q<N&&er[q]&&Math.abs((q%W)-x)<=1){er[q]=0;pile.push(q)}}
   bord=(x0<=2)+(y0<=2)+(x1>=W-3)+(y1>=H-3);const bw=x1-x0+1,bh=y1-y0+1;
-  if(ar>.01*N&&ar/(bw*bh)>.2){
+  if(ar>.003*N&&ar/(bw*bh)>.2){
    // forme : une feuille remplit le quadrilatère de ses 4 points extrêmes (moins le visuel noir) ; un bloc fusionné avec le fond, non
    const QA=Math.abs(aireQ([tl,tr,br,bl])),fit=QA>0?Math.min(ar,QA)/Math.max(ar,QA):0,dc=Math.hypot((x0+x1)/2-W/2,(y0+y1)/2-H/2)/Math.hypot(W,H);
    C.push({x0,y0,x1,y1,tl,tr,br,bl,bord,th,s:ar/N*fit*fit*(1-.3*dc)*(bord>=3?.01:bord==2?.2:bord==1?.5:1)})}}
@@ -1432,15 +1576,16 @@ function viaVisuel(L,W,H,t0,G){const T0=cible();let T=T0&&T0.zones&&T0.zones.len
  // fermeture légère : les anneaux blancs fins et les trous du visuel ne le coupent pas en morceaux
  const d1=new Uint8Array(N);for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;d1[i]=m[i]|m[i-1]|m[i+1]|m[i-W]|m[i+W]|m[i-W-1]|m[i-W+1]|m[i+W-1]|m[i+W+1]}
  const e1=new Uint8Array(N);for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;e1[i]=d1[i]&d1[i-1]&d1[i+1]&d1[i-W]&d1[i+W]}
- const pile=[];let V=null;for(let i=0;i<N;i++)if(e1[i]){let x0=1e9,y0=1e9,x1=-1,y1=-1,ar=0;pile.push(i);e1[i]=0;
+ const pile=[],VV=[];for(let i=0;i<N;i++)if(e1[i]){let x0=1e9,y0=1e9,x1=-1,y1=-1,ar=0;pile.push(i);e1[i]=0;
   while(pile.length){const p=pile.pop(),x=p%W,y=(p/W)|0;ar++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;for(const q of [p-1,p+1,p-W,p+W])if(q>=0&&q<N&&e1[q]&&Math.abs((q%W)-x)<=1){e1[q]=0;pile.push(q)}}
   const bw=x1-x0+1,bh=y1-y0+1;if(bw<W*.04||bh<W*.04||bw>W*.7||bh>W*.7||bw/bh<.55||bw/bh>1.8||ar/(bw*bh)<.55)continue;
   const cx=(x0+x1)/2,cy=(y0+y1)/2,anneau=f=>{let n=0,c=0;for(let a=0;a<32;a++){const x=Math.round(cx+bw/2*f*Math.cos(a*.19635)),y=Math.round(cy+bh/2*f*Math.sin(a*.19635));if(x<0||y<0||x>=W||y>=H)continue;n++;if(L[y*W+x]>t0)c++}return n?c/n:0};
-  const a1=anneau(1.35),a2=anneau(1.7);if(a1<.75||a2<.6)continue;const sc=bw*bh*a1*a2;if(!V||sc>V.sc)V={cx,cy,bw,bh,sc}}
- if(!V)return null;const k=600/W,z=T.zones[0],sx=V.bw*k/z.d,sy=V.bh*k/z.d,cx=(V.cx+.5)*k,cy=(V.cy+.5)*k;
+  const a1=anneau(1.35),a2=anneau(1.7);if(a1<.75||a2<.6)continue;VV.push({cx,cy,bw,bh,sc:bw*bh*a1*a2})}
+ // plusieurs visuels possibles (cibles voisines) : une proposition par visuel, la zone ou la croix choisira
+ return VV.sort((a,b)=>b.sc-a.sc).slice(0,4).map(V=>{const k=600/W,z=T.zones[0],sx=V.bw*k/z.d,sy=V.bh*k/z.d,cx=(V.cx+.5)*k,cy=(V.cy+.5)*k;
  let q=[{x:cx-z.x*sx,y:cy-z.y*sy},{x:cx+(T.w-z.x)*sx,y:cy-z.y*sy},{x:cx+(T.w-z.x)*sx,y:cy+(T.h-z.y)*sy},{x:cx-z.x*sx,y:cy+(T.h-z.y)*sy}];
  const r=bordsLarges(q,G,.12);const GH=G.H,bord=r.q.some(p=>p.x<4||p.y<4||p.x>596||p.y>GH-4)?1:0;
- return{q:r.q,bord,qual:r.n/4,approx:r.n<4,visuel:true}}
+ return{q:r.q,bord,qual:r.n/4,approx:r.n<4,visuel:true}})}
 function bordsLarges(q0,G,frac){const g=G.L,GW=G.W,GH=G.H,P=(x,y)=>{x=Math.max(0,Math.min(GW-1.001,x-.5));y=Math.max(0,Math.min(GH-1.001,y-.5));const xi=x|0,yi=y|0,ax=x-xi,ay=y-yi,i=yi*GW+xi;return(g[i]*(1-ax)+g[i+1]*ax)*(1-ay)+(g[i+GW]*(1-ax)+g[i+GW+1]*ax)*ay};
  // niveau du papier : entre le visuel et les bords
  const S=[{x:0,y:0},{x:1,y:0},{x:1,y:1},{x:0,y:1}],h=homog(S,q0),pap=[];for(let i=1;i<10;i++)for(const [u,v] of [[i/10,.1],[i/10,.9],[.1,i/10],[.9,i/10]]){const p=appH(h,{x:u,y:v});pap.push(P(p.x,p.y))}
@@ -1467,8 +1612,28 @@ function droite(P){const n=P.length,x=P.reduce((s,p)=>s+p.x,0)/n,y=P.reduce((s,p
 function profilPour(r){let best=null,be=1e9;(db.t||[]).forEach(T=>{if(!(T.w>0&&T.h>0))return;const e=Math.abs(Math.log(r/(T.w/T.h)));if(e<be){be=e;best=T}});return{T:best,e:be}}
 // feuille seulement estimée (d'après le visuel noir, un bord peu visible) : on demande de bien vérifier les 4 coins
 let calEstime=false;
-function calageAuto(silencieux){calEstime=false;if(!lastIm){if(!silencieux)msgTap('Fais d\'abord une photo (Tirs → Référence)');return false}
- tapMode=null;$('vue').classList.remove('tap');const R=detecterCible();
+// Zone visible de la vue (coordonnées 600 px de la photo) quand on a zoomé ; null sinon
+function zoneVisible(){const cv=$('vue');if(!cv||!cv.offsetWidth||!lastIm||ZV.s<1.05)return null;const W=cv.offsetWidth,H=cv.offsetHeight,H6=lastIm.height*600/lastIm.width;
+ return{x0:-ZV.x/ZV.s*600/W,x1:(W-ZV.x)/ZV.s*600/W,y0:-ZV.y/ZV.s*H6/H,y1:(H-ZV.y)/ZV.s*H6/H}}
+function elargir(z,m){const w=z.x1-z.x0,h=z.y1-z.y0;return{x0:z.x0-w*m,x1:z.x1+w*m,y0:z.y0-h*m,y1:z.y1+h*m}}
+// Zone gardée tant que rien ne change : même téléphone caméra (même code de connexion), feuille retrouvée dedans.
+// Recalée sur la nouvelle feuille à chaque préparation réussie (changement de cible). Oubliée quand le code de connexion change.
+// Si la feuille n'est plus dans la zone gardée, l'appli NE cherche PAS seule sur toute l'image (risque de caler la cible du voisin) :
+// elle propose de zoomer sur la feuille, ou de relancer « Détection automatique », qui cherche alors sur toute l'image.
+function codeCamTir(){try{return($('codeIn')&&$('codeIn').value)||localStorage.getItem('deCode')||''}catch(e){return''}}
+let zoneCible=null;try{zoneCible=JSON.parse(localStorage.getItem('deZone')||'null')}catch(e){}
+function memoZone(z){if(z)z.code=codeCamTir();zoneCible=z;try{z?localStorage.setItem('deZone',JSON.stringify(z)):localStorage.removeItem('deZone')}catch(e){}}
+function chercherFeuille(){calageAuto.zoneRatee=false;if(zoneCible&&zoneCible.code&&zoneCible.code!==codeCamTir())memoZone(null);
+ if(calageAuto.plein){calageAuto.plein=false;memoZone(null)}
+ const zv=zoneVisible(),pt=calageAuto.pt||null;let Z=zv?elargir(zv,.15):zoneCible,R=null,note='';
+ if(Z){R=detecterCible(Z,pt);if(!R){R=detecterCible(elargir(Z,.35),pt);if(R)note='zone élargie'}
+  if(!R&&pt)R=detecterCible(elargir(Z,.35),null);
+  if(!R){if(zv)calageAuto.dezoom=true;else calageAuto.zoneRatee=true;return null}}
+ else R=detecterCible(null,pt)||(pt?detecterCible():null);
+ if(R){const q=R.q,xs=q.map(p=>p.x),ys=q.map(p=>p.y);memoZone(elargir({x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)},.15));R.note=note}
+ return R}
+function calageAuto(silencieux){calEstime=false;calageAuto.dezoom=false;calageAuto.zoneRatee=false;if(!lastIm){if(!silencieux)msgTap('Fais d\'abord une photo (Tirs → Référence)');return false}
+ tapMode=null;$('vue').classList.remove('tap');const R=chercherFeuille();
  if(!R){if(!silencieux)msgTap('Feuille cible non trouvée : cale-la à la main (4 coins).');return false}
  const Bq=biais(R.q),r=rapportReel(R.q)||Bq.w/Bq.h;let T=cible(),txt='';const eC=T?Math.abs(Math.log(r/(T.w/T.h))):9;
  if(eC>.18){const p=profilPour(r);if(p.T&&p.e<.15&&p.T!==T){$('gT').value=p.T.id;T=p.T;txt=' Profil choisi d\'après ses proportions : '+T.name+'.'}
@@ -1587,8 +1752,16 @@ function prepMsg(t,en){$('prepMsg').innerHTML=LANG==='en'&&en?en:t}
 function prepOuvrir(){if(!conn)return status("Connecte-toi d'abord au téléphone caméra (code de connexion).");
  if(serieOn)return alert('Ferme d\'abord la série n°'+serieNo+' (envoie-la, ou ferme-la sans rien enregistrer), puis prépare la cible.');
  if(impacts.length&&!confirm('Préparer la cible repart d\'une cible vierge : les impacts affichés seront effacés de l\'écran. Continuer ?'))return;
- PREP.on=true;PREP.valide=false;prepAffichage(true);prepEtape(1)}
+ PREP.on=true;PREP.valide=false;PREP.focus=0;prepAffichage(true);prepEtape(1)}
 function prepAffichage(on){$('prepBox').hidden=!on;if(on&&$('suggC'))$('suggC').hidden=true;['pTirs','rowAct','blocCtx'].forEach(id=>{const e=$(id);if(e)e.hidden=on})}
+// Mise au point : centre de la feuille trouvée → téléphone caméra ; s'il l'accepte, la photo de référence est reprise, nette
+function demanderFocus(){if(!lastIm)return;const H6=lastIm.height*600/lastIm.width,z=cal?null:(zoneVisible()||zoneCible);if(!cal&&!z)return;
+ // point de mise au point : centre de la feuille trouvée, sinon centre de la zone zoomée
+ const cx=cal?cal.q.reduce((a,p)=>a+p.x,0)/4:(z.x0+z.x1)/2,cy=cal?cal.q.reduce((a,p)=>a+p.y,0)/4:(z.y0+z.y1)/2;
+ status((cal?'Feuille trouvée':'Zone zoomée')+' · mise au point du téléphone caméra sur la cible…');prepMsg('<b>2. Photo.</b> Feuille trouvée : le téléphone caméra fait la mise au point dessus, puis reprend la photo…','<b>2. Photo.</b> Sheet found: the camera phone focuses on it, then retakes the photo…');
+ try{conn.send({cmd:'focus',u:cx/600,v:cy/H6})}catch(e){}clearTimeout(demanderFocus.t);demanderFocus.t=setTimeout(()=>finFocus({ok:false,txt:'Pas de réponse pour la mise au point : on garde la photo.'}),4000)}
+function finFocus(d){clearTimeout(demanderFocus.t);if(!PREP.on||PREP.e!==2||PREP.focus!==1)return;PREP.focus=2;
+ if(d.ok){status(d.txt+' Nouvelle photo de la cible…');setTimeout(()=>{if(PREP.on&&PREP.e===2)prepEtape(2)},1500)}else{status(d.txt);prepEtape(3)}}
 function prepEtape(n){if(!PREP.on)return;
  if(n>=2&&!conn)return prepMsg('⚠ Téléphone caméra non connecté.');
  if(n===3&&!lastIm)return;
@@ -1601,6 +1774,8 @@ function prepEtape(n){if(!PREP.on)return;
  else prepVideo(false);
  if(n===2){ref=null;lastIm=null;cal=null;zonesDet=null;impacts=[];prepMsg('<b>2. Photo.</b> Photo de la cible en cours…','<b>2. Photo.</b> Taking the target photo…');status('Photo de la cible en cours…');attendrePhoto('ref');conn.send('ref')}
  if(n===3){if(!cal){const W=600,H=Math.round(lastIm.height*600/lastIm.width);cal={q:[{x:W*.2,y:H*.2},{x:W*.8,y:H*.2},{x:W*.8,y:H*.8},{x:W*.2,y:H*.8}]};zonesDet=null;
+   if(calageAuto.zoneRatee)prepMsg('<b>3. Feuille.</b> ⚠ Feuille non trouvée à l\'endroit de la précédente (cible changée ou caméra bougée ?) : <b>zoome sur la nouvelle feuille</b> puis touche « Détection automatique », ou touche-la directement pour chercher sur toute l\'image. En dernier recours, fais glisser les 4 ronds.','<b>3. Sheet.</b> ⚠ Sheet not found where the previous one was (target changed or camera moved?): <b>zoom on the new sheet</b> then tap “Automatic detection”, or tap it directly to search the whole image. As a last resort, drag the 4 circles.');else
+   if(calageAuto.dezoom)prepMsg('<b>3. Feuille.</b> ⚠ Feuille non trouvée dans la zone zoomée, même élargie : <b>dézoome</b> (bouton 1:1) puis touche « Détection automatique ». En dernier recours, fais glisser les 4 ronds sur les coins.','<b>3. Sheet.</b> ⚠ Sheet not found in the zoomed area, even widened: <b>zoom out</b> (1:1 button) then tap “Automatic detection”. As a last resort, drag the 4 circles onto the corners.');else
    prepMsg('<b>3. Feuille.</b> ⚠ Feuille non trouvée automatiquement : <b>fais glisser les 4 ronds</b> sur les 4 coins de la feuille (une loupe s\'affiche), ou touche « Toucher les 4 coins ».','<b>3. Sheet.</b> ⚠ Sheet not found automatically: <b>drag the 4 circles</b> onto the 4 corners of the sheet (a magnifier appears), or tap “Tap the 4 corners”.')}
   else if(calEstime)prepMsg('<b>3. Feuille.</b> ⚠ Un bord de la feuille se voit mal sur la photo : sa place a été <b>estimée d\'après le visuel noir</b>. Vérifie bien que les <b>4 ronds</b> sont sur les 4 coins, sinon fais-les glisser au doigt (une loupe s\'affiche) ; deux doigts pour zoomer.','<b>3. Sheet.</b> ⚠ One edge of the sheet is hard to see on the photo: its position was <b>estimated from the black aiming mark</b>. Check carefully that the <b>4 circles</b> are on the 4 corners, otherwise drag them with your finger (a magnifier appears); two fingers to zoom.')
   else prepMsg('<b>3. Feuille.</b> Vérifie que les <b>4 ronds</b> sont exactement sur les 4 coins de la feuille. Sinon, fais-les glisser au doigt (une loupe s\'affiche) ; deux doigts pour zoomer.'+(cible()?' Format reconnu : <b>'+esc(cible().name)+'</b> (change-le dans la liste ci-dessous si besoin).':''),'<b>3. Sheet.</b> Check that the <b>4 circles</b> sit exactly on the 4 corners of the sheet. If not, drag them with your finger (a magnifier appears); two fingers to zoom.'+(cible()?' Recognized format: <b>'+esc(cible().name)+'</b> (change it in the list below if needed).':''))}
@@ -1611,7 +1786,7 @@ function prepBoutons(){const b=$('prepSuiv3');if(b)b.disabled=!calOk()}
 function prepVideo(on){clearInterval(PREP.iv);PREP.iv=null;if(!conn)return;
  if(on){conn.send({cmd:'live',on:true,s:VIDEO_S});PREP.fin=Date.now()+VIDEO_S*1000;PREP.vu=Date.now();const maj=()=>{const r=Math.max(0,Math.round((PREP.fin-Date.now())/1000)),mq=Math.round((Date.now()-PREP.vu)/1000);$('prepT').textContent=!r?'Vidéo arrêtée : touche « Prolonger la vidéo ».':mq>=6?'⚠ Aucune image du téléphone caméra depuis '+mq+' s : vérifie qu\'il est allumé, appli ouverte, puis touche « Prolonger la vidéo ».':'Vidéo : encore '+Math.floor(r/60)+' min '+String(r%60).padStart(2,'0')+' s';if(!r){clearInterval(PREP.iv);PREP.iv=null}};maj();PREP.iv=setInterval(maj,1000)}
  else{try{conn.send({cmd:'live',on:false})}catch(e){}$('prepT').textContent=''}}
-function prepAuto(){if(!lastIm)return;cal=null;zonesDet=null;tapMode=null;calPts=[];$('vue').classList.remove('tap');const ok=calageAuto(true);
+function prepAuto(){if(!lastIm)return;/* après un échec dans la zone gardée, ce bouton cherche sur toute l'image */if(calageAuto.zoneRatee&&!zoneVisible())calageAuto.plein=true;cal=null;zonesDet=null;tapMode=null;calPts=[];$('vue').classList.remove('tap');const ok=calageAuto(true);
  if(ok&&!calEstime)prepMsg('<b>3. Feuille.</b> Feuille retrouvée automatiquement : vérifie que les 4 ronds sont sur les coins.','<b>3. Sheet.</b> Sheet found again automatically: check that the 4 circles are on the corners.');prepEtape(3)}
 function prepCoins(){if(!lastIm)return;modeTap('cal');prepMsg('<b>3. Feuille.</b> Touche les 4 coins de la feuille, dans n\'importe quel ordre. Tu pourras ensuite les ajuster au doigt.','<b>3. Sheet.</b> Tap the 4 corners of the sheet, in any order. You can then fine-tune them with your finger.')}
 function prepValider(){if(!calOk())return prepEtape(3);setTimeout(()=>sauverReprise(true),50);PREP.on=false;PREP.valide=true;prepVideo(false);prepAffichage(false);tapMode=null;$('vue').classList.remove('tap');$('loupe').hidden=true;
@@ -1644,7 +1819,7 @@ function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d
 // une sauvegarde qui échoue (stockage du navigateur plein) est signalée une fois, au lieu d'être perdue sans bruit
 let lsAlerte=false;
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(lsAlerte)return;lsAlerte=true;const m='⚠ Enregistrement impossible : le stockage du navigateur est plein. Les dernières modifications seront perdues à la fermeture. Exporte une sauvegarde (carte « Sauvegarde des données ») puis libère de la place.';try{$('err').textContent=m}catch(x){}try{status(m)}catch(x){}}}
-var MODE=lsGet('deMode',null),APPV='v67';
+var MODE=lsGet('deMode',null),APPV='v74';
 const nz=(x,n)=>{const s=x.toFixed(n);return +s===0?(0).toFixed(n):s},fx=(x,n)=>{const s=nz(x,n);return(+s>0?'+':'')+s};
 const CIBLES_DEFAUT=[
  {id:'c50',name:'C50',w:53,h:53,zones:[{n:'Visuel',x:26.5,y:26.5,d:20}]},
@@ -1709,11 +1884,12 @@ function curW(){return db.w.find(x=>x.id==$('selW').value)}
 function curA(){return db.a.find(x=>x.id==$('selA').value)}
 function curT(){return db.t.find(x=>x.id==$('selT').value)}
 function curL(){return db.l.find(x=>x.id==$('selL').value)}
-function refresh(sel,selA){sel=sel||$('selW').value;$('selW').innerHTML=opts(db.w,sel);const w=curW();
+// dernière arme et dernière munition utilisées : présélectionnées à l'ouverture suivante
+function refresh(sel,selA){const der=$('selW').options.length?null:lsGet('deWA',null);sel=sel||$('selW').value||(der&&der.w);$('selW').innerHTML=opts(db.w,sel);const w=curW();
  if(w){$('wName').value=w.name;$('wSH').value=w.sh;$('wZero').value=w.zero;$('wUnit').value=w.unit;$('wClick').value=w.click;$('wNotes').value=w.notes||'';$('wTw').value=w.tw||'';$('wTwD').value=w.twD||'D';$('wBL').value=w.bl||'';majCalSel(w)}showZero();
- selA=selA||$('selA').value;$('selA').innerHTML=opts(db.a.filter(a=>w&&a.wid==w.id),selA);
+ selA=selA||$('selA').value||(der&&der.a);$('selA').innerHTML=opts(db.a.filter(a=>w&&a.wid==w.id),selA);memoWA();
  $('selT').innerHTML=opts(db.t,$('selT').value);$('selL').innerHTML=opts(db.l,$('selL').value);const cl=$('cL').value;$('cL').innerHTML=opts(db.l,cl);if(!$('cL').value&&db.l[0])$('cL').value=db.l[0].id;
- showA();showT();showL()}
+ showA();showT();showL();majLun()}
 // ===== Indice de qualite de groupement par munition =====
 // La taille d'un groupement (ecart extreme) grandit avec le nombre de tirs : on la ramene a l'ecart-type de dispersion,
 // puis on l'exprime en "groupement de 5 tirs equivalent" (MOA). Facteurs obtenus par simulation d'une dispersion normale.
@@ -1829,7 +2005,7 @@ function tagConf(c){return'<span class="tag '+({bonne:'t-ok',moyenne:'t-mid',fai
 // vitesse catalogue corrigée pour la longueur du canon (si renseignée)
 function canonTxt(a,w){const v=v0E(a);return w&&w.bl>0&&Math.abs(v-a.v0)>.4?', '+v.toFixed(0)+' m/s avec ton canon de '+w.bl+' cm':''}
 function showLearn(){const a=curA(),w=curW(),el=$('learnInfo');if(!a||!w){el.innerHTML='';$('grpList').innerHTML='';return}const L=a.learn;
- let h='<div class="res">';
+ let h='<div class="res"><span class="small">Apprentissage du trio <b>'+esc(w.name)+' · '+esc(nomLun(w))+' · '+esc(a.name)+'</b></span><br>';
  const autre=!!(w.zc&&w.zc.aid&&w.zc.aid!=a.id);
  if(!L||(!L.vOk&&!L.bOk&&!L.vbOk))h+='Rien d\'appris pour '+esc(a.name)+'. Envoie des groupements depuis l\'onglet Cible.'+(canonTxt(a,w)?'<br>Vitesse utilisée : '+v0E(a).toFixed(0)+' m/s (catalogue '+a.v0+canonTxt(a,w)+').':'');
  else{h+='<b>Vitesse</b> '+tagConf(L.confV)+'<br>'+(L.vOk?'V0 réelle : <b>'+L.V.toFixed(0)+' m/s</b> à 15 °C (catalogue '+a.v0+canonTxt(a,w)+') · '+L.nV+' groupement(s)':'Non apprise : il faut un groupement au-delà de '+w.zero+' m.'+(canonTxt(a,w)?' Vitesse utilisée : '+v0E(a).toFixed(0)+' m/s (catalogue '+a.v0+canonTxt(a,w)+').':''));
@@ -1844,7 +2020,7 @@ function showLearn(){const a=curA(),w=curW(),el=$('learnInfo');if(!a||!w){el.inn
    if(L.bOk)h+='<br>Décalage horizontal : <b>'+pct(L.ab)+'</b><span class="small">'+verif(L.nValH||0,L.gainH,'pas encore vérifié : il faut 3 jours de tir, avec du vent varié (2 jours de tir calmes ou du vent des deux côtés).')+'</span>'}}
  if(L&&L.msgs.length)h+='<br><br><span class="small">'+L.msgs.map(esc).join('<br>')+'</span>';
  h+='<br><br><span class="small">Le vent s\'apprend par lieu de tir : voir la carte Lieux de tir.<br>Chaque valeur est recalculée à partir de tout l\'historique : un groupement isolé ne la fait bouger que faiblement, et les groupements incohérents sont écartés. Compte 3 à 5 groupements cohérents pour qu\'une valeur devienne fiable.</span></div>';el.innerHTML=h;
- const G=[...a.groups].reverse().slice(0,12);if(!G.length){$('grpList').innerHTML='';return}
+ const masq=lsGet('deHistMasque',''),G=[...a.groups].filter(g=>!masq||g.date>masq).reverse().slice(0,12);if(!G.length){$('grpList').innerHTML=masq&&a.groups.length?'<p class="small">Liste vidée ('+a.groups.length+' groupement(s) toujours pris en compte par l\'apprentissage). <button class="mini" onclick="lsSet(\'deHistMasque\',\'\');showLearn();majBarre()">Réafficher</button></p>':'';return}
  $('grpList').innerHTML='<table><tr><th>Date</th><th>Lieu</th><th>m</th><th>Tirs</th><th>V cm</th><th>H cm</th><th>°C</th><th></th></tr>'+G.map(g=>'<tr><td>'+g.date.slice(8,10)+'/'+g.date.slice(5,7)+'</td><td>'+esc((locById(g.loc)||{name:'?'}).name.slice(0,8))+'</td><td>'+g.d+'</td><td>'+g.n+'</td><td>'+fx(g.dy,1)+'</td><td>'+fx(g.dx,1)+'</td><td>'+(+g.T).toFixed(0)+'</td><td>'+inter(g)+(g.flag&&!g.ign&&!g.off?' <span class="tag t-low">'+g.flag+'</span>':'')+(g.zid&&g.zid!=w.zid?' <span class="tag t-off">ancien zéro</span>':'')+'</td></tr>').join('')+'</table>'}
 function resume(a,old){const L=a.learn,V=x=>x&&x.vOk?x.V.toFixed(0)+' m/s':'—';const p=['V0 '+V(old)+' → <b>'+V(L)+'</b>'];if(L.kOk)p.push('temp. '+L.k.toFixed(2)+' m/s/°C');if(L.vbOk)p.push('point d\'impact '+fx(L.vb,2)+' MOA');if(L.bOk)p.push('décalage '+fx(L.b,2)+' MOA');return esc(a.name)+' : '+p.join(' · ')}
 function snapshot(){const m=new Map();db.a.forEach(a=>m.set(a.id,a.learn?{...a.learn}:null));return m}
@@ -1860,11 +2036,34 @@ function processQueue(){const q=lsGet('balGroups',[]),todo=q.filter(g=>!g.done);
  return'<b>'+todo.length+' groupement(s) reçu(s)</b><br>'+lines.join('<br>')}
 function annulerDernier(){let last=null;db.a.forEach(a=>a.groups.forEach(g=>{if(!g.ign&&g.batch&&(!last||+g.batch.slice(1)>+last.slice(1)))last=g.batch}));
  if(!last)return alert('Rien à annuler');if(!confirm('Annuler le dernier envoi ?'))return;db.a.forEach(a=>a.groups.forEach(g=>{if(g.batch==last)g.ign=true}));fitAll(db);store();flash('Dernier envoi annulé.');refresh()}
-function repartirZero(){const a=curA();if(!a||!confirm('Repartir à zéro pour '+a.name+' ? (changement de lunette, de lot…) L\'historique est gardé mais n\'est plus utilisé.'))return;
- a.groups.forEach(g=>g.ign=true);fitAll(db);store();flash('Apprentissage remis à zéro pour '+a.name+'.');refresh()}
+function memoWA(){if($('selW').value)lsSet('deWA',{w:$('selW').value,a:$('selA').value})}
+// Remise à zéro complète de l'apprentissage (toutes armes, munitions et lieux) : les tirs restent dans l'historique mais ne servent plus
+function razApprentissage(){const n=nbGroupes();
+ if(!confirm('⚠ Remettre TOUT l\'apprentissage à zéro ?\n\nToutes les armes, munitions et lieux reviennent aux valeurs théoriques. Les '+n+' groupement(s) restent dans l\'historique mais ne seront plus utilisés pour apprendre.'))return;
+ if(!confirm('Dernière confirmation : remettre tout l\'apprentissage à zéro ?\n(Pour pouvoir revenir en arrière, exporte d\'abord une sauvegarde.)'))return;
+ try{processQueue()}catch(e){}db.a.forEach(a=>(a.groups||[]).forEach(g=>{g.ign=true}));
+ fitAll(db);store();refresh();majSauvInfo();flash('Apprentissage remis à zéro : les prochains groupements repartent des valeurs théoriques.')}
+function nomLun(w){return w&&(w.lunNom||'Lunette 1')}
+function repartirZero(){const a=curA(),w=curW();if(!a||!w)return;const n=(a.groups||[]).filter(g=>!g.ign&&memeLunette(w,g)).length;
+ if(!confirm('Réinitialiser l\'apprentissage de ce trio ?\n\n'+w.name+' · '+nomLun(w)+' · '+a.name+'\n\nÀ faire après un démontage / remontage de la lunette, un changement de lot… Les '+n+' groupement(s) de ce trio restent dans l\'historique mais ne serviront plus. Les autres munitions et lunettes ne changent pas.'))return;
+ a.groups.forEach(g=>{if(memeLunette(w,g))g.ign=true});fitAll(db);store();flash('Apprentissage remis à zéro pour '+w.name+' · '+nomLun(w)+' · '+a.name+'.');refresh()}
+// Changer de lunette : nouvel apprentissage pour toutes les munitions de l'arme ; l'ancienne lunette est gardée (on peut la remonter)
+function nouvelleLunette(){const w=curW();if(!w)return alert("Crée d'abord une arme");lidCourant(w);
+ const nom=prompt('Nom de la nouvelle lunette montée sur '+w.name+' (ex. marque et modèle) :','Lunette '+((w.luns||[]).length+2));if(nom===null)return;
+ if(!confirm('🔭 Nouvelle lunette « '+(nom||'sans nom')+' » sur '+w.name+'\n\n• L\'apprentissage REPART DE ZÉRO pour toutes les munitions de cette arme : une autre lunette a ses propres écarts (valeur réelle des clics, alignement).\n• Le zéro devra être refait.\n• Vérifie ensuite hauteur de lunette, unité et valeur du clic.\n• Les tirs faits avec « '+nomLun(w)+' » sont gardés : ils resserviront si tu la remontes.\n\nMonter cette nouvelle lunette ?'))return;
+ w.luns=w.luns||[];w.luns.push({id:w.lid,nom:nomLun(w),sh:w.sh,unit:w.unit,click:w.click,zero:w.zero,zc:w.zc,zid:w.zid,zh:w.zh});
+ w.lid='L'+Date.now().toString(36);w.lunNom=nom||'Lunette '+(w.luns.length+1);w.zc=undefined;w.zid='z'+Date.now().toString(36)+'n';w.zh=[];
+ fitAll(db);store();refresh();majZeroBox&&majZeroBox();$('wSH').closest('details').open=true;flash('Nouvelle lunette montée : apprentissage repris de zéro pour '+w.name+'. Vérifie hauteur, unité et clic, puis refais le zéro.')}
+function remonterLunette(id){const w=curW();if(!w||!w.luns)return;const i=w.luns.findIndex(l=>l.id===id);if(i<0)return;const L=w.luns[i];
+ if(!confirm('Remonter « '+L.nom+' » sur '+w.name+' ?\n\nSon apprentissage, ses réglages et son zéro reviennent ; « '+nomLun(w)+' » est gardée de côté.'))return;
+ w.luns.splice(i,1,{id:w.lid,nom:nomLun(w),sh:w.sh,unit:w.unit,click:w.click,zero:w.zero,zc:w.zc,zid:w.zid,zh:w.zh});
+ Object.assign(w,{lid:L.id,lunNom:L.nom,sh:L.sh,unit:L.unit,click:L.click,zero:L.zero,zc:L.zc,zid:L.zid,zh:L.zh||[]});fitAll(db);store();refresh();majZeroBox&&majZeroBox();flash('« '+L.nom+' » remontée : son apprentissage est de nouveau utilisé.')}
+function renommerLunette(){const w=curW();if(!w)return;const n=prompt('Nom de la lunette montée :',nomLun(w));if(n){w.lunNom=n;store();refresh()}}
+function majLun(){const w=curW(),e=$('lunInfo');if(!e)return;if(!w){e.innerHTML='';return}
+ e.innerHTML='Lunette montée : <b>'+esc(nomLun(w))+'</b> <button class="mini" onclick="renommerLunette()">Renommer</button>'+((w.luns||[]).length?'<br><span class="small">Lunettes déjà utilisées : '+w.luns.map(l=>'<button class="mini" onclick="remonterLunette(\''+l.id+'\')">Remonter « '+esc(l.nom)+' »</button>').join(' ')+'</span>':'')}
 function enfiler(o){const q=lsGet('balGroups',[]);q.push(o);lsSet('balGroups',q)}
 function groupeRecord(w,a,locId,d,n,dx,dy,size,clV,clH,extra){const c=getCond(locId),th=c.az!=null?relAng(c.wxDir,c.az):null,k=th!=null?compsOf(c.wxV,th):null;
- return Object.assign({id:''+Date.now(),date:new Date().toISOString(),wid:w.id,aid:a.id,zid:zidCourant(w),loc:locId,d,n,dx,dy,size,clV,clH,T:c.T,P:c.P,RH:c.RH,wxV:c.wxV,wxDir:c.wxDir,wxTime:(lsGet('balWx',{})||{}).time||null,az:c.az,lat:c.lat,manV:c.manV,manH:c.manH,src:c.src,crossUsed:crossEff(c,d),crossMeteo:k?k.cross:null,headMeteo:k?k.head:null},extra||{})}
+ return Object.assign({id:''+Date.now(),date:new Date().toISOString(),wid:w.id,lid:lidCourant(w),aid:a.id,zid:zidCourant(w),loc:locId,d,n,dx,dy,size,clV,clH,T:c.T,P:c.P,RH:c.RH,wxV:c.wxV,wxDir:c.wxDir,wxTime:(lsGet('balWx',{})||{}).time||null,az:c.az,lat:c.lat,manV:c.manV,manH:c.manH,src:c.src,crossUsed:crossEff(c,d),crossMeteo:k?k.cross:null,headMeteo:k?k.head:null},extra||{})}
 function prefillManuel(){const w=curW(),a=curA(),d=num('fD');if(!w||!a||!(d>0))return;const p=predict(w,a,getCond(),d);$('fCV').value=Math.round(-p.cm/unitCm(w,d)/w.click);$('fCH').value=Math.round(-p.drift/unitCm(w,d)/w.click)}
 function saisieManuelle(){const w=curW(),a=curA();if(!w||!a)return alert('Choisis une arme et une munition');const d=Math.round(num('fD')),n=Math.round(num('fN'));
  if(n<3)return alert('Il faut un groupement d\'au moins 3 tirs');if(d<w.zero)return alert('Distance en deçà de la distance de réglage ('+w.zero+' m)');
@@ -1908,7 +2107,7 @@ function majSerie(){majBarre();const el=$('gSerie');if(el){const n=tirsGroupe(1e
  if(serieOn){el.className='serie on';el.innerHTML='<div class="t"><span class="dot"></span><b>Série n°'+serieNo+' ouverte</b> depuis '+hm(serieT)+'<br><span class="small">'+n+' tir(s) sur la zone visée</span></div><button class="pri" onclick="demanderFermeture()">&#9632; Fermer la série</button>'}
  else{el.className='serie';el.innerHTML='<div class="t"><b>'+(serieFin!=null?'Série n°'+serieNo+' fermée':'Aucune série ouverte')+'</b><br><span class="small">'+(serieFin!=null?'Les prochains tirs ouvriront la suivante automatiquement':'Elle s\'ouvre toute seule au premier tir détecté')+'</span></div><button class="ok" onclick="ouvrirSerie()">&#9654; Ouvrir une série</button>'}
  }}
-function majCtx(){const e=$('gCtx');if(!e)return;const w=curW(),a=curA(),l=locById($('cL').value);e.innerHTML=w&&a?'<b>'+esc(w.name)+'</b> · '+esc(a.name)+'<br>'+(l?esc(l.name):'lieu ?'):'<span class="warn">Crée une arme et une munition dans l\'onglet Calcul.</span>'}
+function majCtx(){const e=$('gCtx');if(!e)return;const w=curW(),a=curA(),l=locById($('cL').value);e.innerHTML=w&&a?'<b>'+esc(w.name)+'</b> · '+esc(nomLun(w))+' · '+esc(a.name)+'<br>'+(l?esc(l.name):'lieu ?'):'<span class="warn">Crée une arme et une munition dans l\'onglet Calcul.</span>'}
 // clics réellement réglés sur la lunette (mode caméra) : gardés d'une séance à l'autre
 let clicsPrets=false;
 function majGroupe(){if(clicsPrets)lsSet('deClics',{cv:$('gCV').value,ch:$('gCH').value});majCtx();$('gNbox').hidden=$('gMode').value!='n';majSerie();const R=recoCalc(),G=groupe(),{w}=gWA(),d=num('gD');
@@ -1961,7 +2160,7 @@ function basculer(id){const x=tousGroupes().find(x=>x.g.id==id);if(!x)return;con
  const old=snapshot();fitAll(db);store();refresh();majBarre();
  const m=(envoye(g)?'Groupement renvoyé au calculateur. ':'Groupement retiré du calculateur. ')+resume(x.a,old.get(x.a.id));flash(m);['gMsg','sMsg'].forEach(k=>{if($(k)){$(k).innerHTML=m;$(k).hidden=false}})}
 // Vider la liste « Dernières séries » : affichage seulement, les séries envoyées restent dans l'apprentissage
-function purgerListe(){if(!confirm('Vider la liste des dernières séries ?\nC\'est seulement l\'affichage : les séries envoyées restent prises en compte par le calculateur (apprentissage inchangé).'))return;lsSet('deHistMasque',new Date().toISOString());majBarre();flash('Liste vidée (apprentissage inchangé).')}
+function purgerListe(){if(!confirm('Vider les listes de tirs affichées (écran Tir et écran Calcul) ?\nC\'est seulement l\'affichage : les séries envoyées restent prises en compte par le calculateur (apprentissage inchangé).'))return;lsSet('deHistMasque',new Date().toISOString());majBarre();showLearn();flash('Listes vidées (apprentissage inchangé).')}
 function tabGroupes(L,heure){if(!L.length)return'<p class="small">Aucun groupement enregistré.</p>';
  return'<table class="rTab"><tr><th>Quand</th><th>Munition</th><th>m</th><th>Tirs</th><th>V/H cm</th><th></th></tr>'+L.map(({g,a})=>'<tr'+(envoye(g)?'':' class="off"')+'><td>'+(g.date.slice(0,10)==new Date().toISOString().slice(0,10)?hm(g.date):g.date.slice(8,10)+'/'+g.date.slice(5,7))+'</td><td>'+esc(a.name.slice(0,14))+(g.note?'<br><span class="small"><i>'+esc(g.note)+'</i></span>':'')+'</td><td>'+g.d+'</td><td>'+g.n+(g.size!=null?'<br><span class="small">'+g.size.toFixed(1)+' cm</span>':'')+'</td><td>'+fx(g.dy,1)+'<br>'+fx(g.dx,1)+'</td><td>'+inter(g)+'</td></tr>').join('')+'</table>'}
 // ===== Deux reglages toujours affiches : base (sans apprentissage) et optimise (avec) =====
@@ -1992,10 +2191,20 @@ function majBarre(){document.querySelectorAll('.envoi').forEach(e=>{e.hidden=!se
  else{b.className='sessbar';b.innerHTML='<div class="t"><b>Aucune série ouverte</b><br><span class="small">'+(MODE=='tir'?'Elle s\'ouvre aussi toute seule au premier tir détecté':'Ouvre-la avant de tirer : le réglage de départ est le réglage optimisé')+'</span></div><button class="ok" onclick="ouvrirSerieApp()">&#9654; Ouvrir une série</button>'}
  const masq=lsGet('deHistMasque',''),L=tousGroupes().filter(x=>!masq||x.g.date>masq).sort((x,y)=>x.g.date<y.g.date?1:-1).slice(0,8).reverse(),h='<h4>Dernières séries'+(L.length?' <button class="mini" onclick="purgerListe()">🧹 Vider la liste</button>':'')+'</h4>'+tabGroupes(L,true)+(L.length?'<p class="small">Touche l\'interrupteur pour envoyer ou retirer une série du calculateur.</p>':'');
  document.querySelectorAll('.sessList').forEach(e=>e.innerHTML=h)}
-function ouvrirSerieApp(){if(seanceActive())return;if(MODE=='tir')ouvrirSerie();else{nouvelleSeance();majSans()}}
+function ouvrirSerieApp(){if(seanceActive())return;if(MODE=='tir')ouvrirSerie();else{nouvelleSeance();majSans();verifSerie()}}
 function fermerSerieApp(){if(MODE=='tir')demanderFermeture();else fermerSans()}
 // lien avec les series de l'onglet Tirs (camera)
-function serieHook(ev){if(ev=='open'){if(!seanceActive())nouvelleSeance(true,serieNo);else serieNo=sess.no}else clore();majBarre()}
+function serieHook(ev){if(ev=='open'){if(!seanceActive())nouvelleSeance(true,serieNo);else serieNo=sess.no;verifSerie()}else clore();majBarre()}
+// Vérifications au lancement d'une série (et non au démarrage de l'appli) : arme + munition à chaque série (un geste),
+// puis météo et zéro si la dernière vérification complète date de plus de 2 h ou si la météo a plus d'1 h
+let vsT=null;
+function verifSerie(){const d=$('vSerie');if(!d||!db.w.length)return;$('vsW').innerHTML=opts(db.w,$('selW').value);vsRemplirA();$('vs1').hidden=false;$('vs2').hidden=true;d.hidden=false}
+function vsRemplirA(){const w=db.w.find(x=>x.id==$('vsW').value);if($('vsLun'))$('vsLun').innerHTML=w?'Lunette montée : <b>'+esc(nomLun(w))+'</b> · si tu en as changé, déclare-la d\'abord (onglet Calcul › Arme et lunette › « J\'ai monté une autre lunette »)':'';$('vsA').innerHTML=opts(db.a.filter(a=>w&&a.wid==w.id),$('selA').value)}
+function vsChoixW(){refresh($('vsW').value);vsRemplirA();vsChoixA()}
+function vsChoixA(){if($('vsA').value&&$('selA').value!==$('vsA').value){$('selA').value=$('vsA').value;$('selA').dispatchEvent(new Event('change'))}memoWA()}
+function vsSuite(){vsChoixA();const wx=lsGet('balWx',null),v=lsGet('deVerif',null),besoin=!v||Date.now()-v.t>2*36e5||!wx||Date.now()-(wx.got||0)>36e5;
+ if(!besoin)return vsFin(true);$('vs1').hidden=true;$('vs2').hidden=false;majZeroBox();const f=()=>{$('vsWx').innerHTML=wxResume()};f();clearInterval(vsT);vsT=setInterval(f,500)}
+function vsFin(court){clearInterval(vsT);$('vSerie').hidden=true;if(!court)lsSet('deVerif',{t:Date.now()});refresh();majBarre();try{calc(true)}catch(e){}}
 function clore(){if(!seanceActive())return;const H=lsGet('deHist',[]),L=tousGroupes().filter(x=>x.g.sess==sess.id);H.push({id:sess.id,no:sess.no,start:sess.start,end:Date.now(),n:L.length,env:L.filter(x=>envoye(x.g)).length,alertes:sess.log.length,mods:(sess.mods||[]).length});lsSet('deHist',H.slice(-100));
  sess=null;lsSet('deSession',null);fermerAlerte();majSeance();majBarre()}
 // ===== Demarrage : mode d'utilisation, puis meteo et orientation (chaque etape peut etre passee) =====
@@ -2003,7 +2212,7 @@ let dmT=null,dm0={};
 function appliquerMode(){document.body.dataset.mode=MODE||'';const L={tir:'avec caméra',sans:'sans caméra',cam:'téléphone caméra'};$('sub').textContent=APPV+(L[MODE]?' · '+L[MODE]:'');majBarre();
  $('tbC').hidden=MODE=='sans';$('tabs').hidden=MODE=='sans'||MODE=='cam'}
 function demarrage(){clearInterval(dmT);$('demar').hidden=false;etape(1);document.querySelectorAll('#dm1 button[data-m]').forEach(b=>b.classList.toggle('der',b.dataset.m==MODE))}
-function choixMode(m){MODE=m;lsSet('deMode',m);appliquerMode();if(m=='cam'){$('demar').hidden=true;tab('c');modeCamera();return}etape(2)}
+function choixMode(m){MODE=m;lsSet('deMode',m);appliquerMode();if(m=='cam'){$('demar').hidden=true;tab('c');modeCamera();return}finDemar()}
 function wxResume(){const c=getCond(),wx=lsGet('balWx',null);return($('wxInfo').innerHTML||(wx?'Dernière météo : '+fmtT(wx.time):'Aucune météo enregistrée'))+'<br>'+c.T+' °C · '+c.P+' hPa · '+c.RH+' % · vent '+c.wxV+' m/s venant de '+c.wxDir+'°'}
 function suivant(id,ok,txt){const b=$(id);b.textContent=ok?txt:'Passer';b.className=ok?'ok':''}
 function etape(n){[1,2,3].forEach(i=>$('dm'+i).hidden=i!=n);clearInterval(dmT);
@@ -2043,12 +2252,12 @@ function ouvrirFiche(b){const d=b.closest('.card').querySelector('details.edit')
 
 // ===== Molette de distance : pas de 10 m, de 10 a 2000 m ; la saisie exacte reste possible (section repliee) =====
 function placerMolettes(){document.querySelectorAll('.molette').forEach(m=>m._placer&&m._placer(false))}
-function initMolette(el){const inp=$(el.dataset.for),V=[];for(let v=10;v<=2000;v+=10)V.push(v);
+function initMolette(el){const inp=$(el.dataset.for),V=[],mi=+(el.dataset.min||10),ma=+(el.dataset.max||2000),pa=+(el.dataset.pas||10);for(let v=mi;v<=ma;v+=pa)V.push(v);
  el.innerHTML='<div class="mtrack">'+V.map(v=>'<span data-v="'+v+'">'+v+'</span>').join('')+'</div><div class="mcur"></div>';
  const tr=el.firstChild,S=[...tr.children],sum=el.nextElementSibling&&el.nextElementSibling.querySelector('summary');let t=null,prog=0;
  const marquer=c=>S.forEach(s=>s.classList.toggle('on',+s.dataset.v==c));
- const libelle=()=>{if(!sum)return;const v=+inp.value;sum.textContent='Distance exacte'+(v>0&&(v%10||v>2000)?' : '+v+' m':'')};
- const placer=smooth=>{const v=Math.max(10,Math.min(2000,Math.round((+inp.value||100)/10)*10)),s=tr.querySelector('[data-v="'+v+'"]');libelle();if(!s||!tr.clientWidth)return;
+ const libelle=()=>{if(!sum||el.dataset.min)return;const v=+inp.value;sum.textContent='Distance exacte'+(v>0&&(v%10||v>2000)?' : '+v+' m':'')};
+ const placer=smooth=>{const v=Math.max(mi,Math.min(ma,Math.round((+inp.value||(el.dataset.min?5:100))/pa)*pa)),s=tr.querySelector('[data-v="'+v+'"]');libelle();if(!s||!tr.clientWidth)return;
   prog=Date.now()+(smooth?450:80);tr.scrollTo({left:s.offsetLeft+s.offsetWidth/2-tr.clientWidth/2,behavior:smooth?'smooth':'auto'});marquer(v)};
  tr.addEventListener('scroll',()=>{if(Date.now()<prog)return;clearTimeout(t);const mid=tr.scrollLeft+tr.clientWidth/2;let best=S[0],bd=1e9;
   S.forEach(s=>{const d=Math.abs(s.offsetLeft+s.offsetWidth/2-mid);if(d<bd){bd=d;best=s}});marquer(+best.dataset.v);
@@ -2056,6 +2265,7 @@ function initMolette(el){const inp=$(el.dataset.for),V=[];for(let v=10;v<=2000;v
  S.forEach(s=>s.addEventListener('click',()=>{clearTimeout(t);inp.value=s.dataset.v;inp.dispatchEvent(new Event('input'))}));
  let deMolette=false;inp.addEventListener('input',()=>{if(deMolette)libelle();else placer(true)});
  if(window.ResizeObserver)new ResizeObserver(()=>placer(false)).observe(tr);el._placer=placer;placer(false)}
+try{const v=localStorage.getItem('deNTirs');if(v&&$('nTirs'))$('nTirs').value=v}catch(e){}
 document.querySelectorAll('.molette').forEach(initMolette);
 
 // ===== Ecran d'accueil =====
@@ -2116,7 +2326,7 @@ window.addEventListener('resize',()=>document.querySelectorAll('.cwheel').forEac
 
 // ===== Sauvegarde des données : un fichier exporté / restauré, et la protection du stockage par Chrome =====
 // le fichier contient le texte exact de chaque clé enregistrée (restauration à l'identique) ; sont exclus : liaison caméra, reprise en cours, journal de détection, mode du téléphone
-const SAUV_EXCLUES=['deCamAuto','deCamDer','deCode','deReprise','deJournal','deMode','deSauvDer','deTireurId'],SAUV_CLE=/^(bal|de[A-Z]|sens|seuil)/;
+const SAUV_EXCLUES=['deCamAuto','deCamDer','deCode','deReprise','deJournal','deMode','deSauvDer','deTireurId','deZone','deVerif'],SAUV_CLE=/^(bal|de[A-Z]|sens|seuil)/;
 function clesSauvees(){const K=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(SAUV_CLE.test(k)&&!SAUV_EXCLUES.includes(k))K.push(k)}return K.sort()}
 function nbGroupes(){return(db.a||[]).reduce((n,a)=>n+((a.groups||[]).length),0)}
 let persistTxt='';
