@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#06040d">
-<title>Distant Eye Calculateur balistique v77</title>
+<title>Distant Eye Calculateur balistique v78</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='55' fill='%230d0820' stroke='%2305d9e8' stroke-width='6'/%3E%3Cpath d='M4 60H20M100 60H116M60 4V24M60 96V116' stroke='%23f9f871' stroke-width='6'/%3E%3Cpath d='M20 60Q60 28 100 60Q60 92 20 60Z' fill='%23150c2c' stroke='%23ff2a6d' stroke-width='5'/%3E%3Ccircle cx='60' cy='60' r='16' fill='none' stroke='%2305d9e8' stroke-width='5'/%3E%3Ccircle cx='60' cy='60' r='6' fill='%23ff2a6d'/%3E%3C/svg%3E">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
@@ -272,6 +272,7 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 .bloc.diag .row{display:flex;gap:8px}.bloc.diag .row button{flex:1}
 
 #code.relie{font-size:26px;letter-spacing:2px;color:var(--grn,#3ddc84);text-shadow:none}
+#nTirsBox.off{opacity:.4;pointer-events:none}
 </style></head><body>
 <div id="fond"><div class="halo h1"></div><div class="halo h2"></div><div class="halo h3"></div><div class="grille"></div>
 <svg viewBox="0 0 1000 300" fill="none" stroke-linejoin="round" stroke-linecap="round">
@@ -311,7 +312,7 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 </g>
 <g stroke="#f9f871" fill="none"><path d="M4 60H16M104 60H116M60 4V16M60 104V116" stroke-width="4" stroke-linecap="butt"/><path d="M16 60H104M60 16V104" stroke-width="1"/></g><g fill="#f9f871"><circle cx="24" cy="60" r="2.1"/><circle cx="60" cy="24" r="2.1"/><circle cx="33" cy="60" r="2.1"/><circle cx="60" cy="33" r="2.1"/><circle cx="42" cy="60" r="2.1"/><circle cx="60" cy="42" r="2.1"/><circle cx="51" cy="60" r="2.1"/><circle cx="60" cy="51" r="2.1"/><circle cx="69" cy="60" r="2.1"/><circle cx="60" cy="69" r="2.1"/><circle cx="78" cy="60" r="2.1"/><circle cx="60" cy="78" r="2.1"/><circle cx="87" cy="60" r="2.1"/><circle cx="60" cy="87" r="2.1"/><circle cx="96" cy="60" r="2.1"/><circle cx="60" cy="96" r="2.1"/></g>
 </svg>
-<div><h1>Distant <span>Eye</span></h1><div class="h2">Calculateur balistique</div><small id="sub">v77</small></div>
+<div><h1>Distant <span>Eye</span></h1><div class="h2">Calculateur balistique</div><small id="sub">v78</small></div>
 <button class="home" onclick="accueil()">Mode</button>
 </header>
 <div id="connexion" class="card tirOnly"><h3>Connexion</h3>
@@ -371,7 +372,8 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 <p id="gTap" class="hint"></p>
 </div>
 
-<label class="fl2">Tirs à détecter par photo</label><div class="molette" data-for="nTirs" data-min="1" data-max="15" data-pas="1"></div><input id="nTirs" type="number" hidden value="5" oninput="memoNTirs()">
+<label class="chk"><input type="checkbox" id="nTirsOn" checked onchange="memoNTirs()"> Je donne le nombre de tirs par photo <span class="small">(jamais plus d'impacts retenus)</span></label>
+<div id="nTirsBox"><label class="fl2">Tirs à détecter par photo</label><div class="molette" data-for="nTirs" data-min="1" data-max="15" data-pas="1"></div></div><input id="nTirs" type="number" hidden value="5" oninput="memoNTirs()">
 <div class="row act" id="rowAct"><button class="pri big" onclick="demander('tir')">&#127919; Voir mes tirs<br><span class="sub">détecter les impacts</span></button>
 <button class="ok" id="bPrep" onclick="prepOuvrir()">&#127919; Préparer la cible<br><span class="sub">cadrage et calage</span></button></div>
 <div class="bloc ctx" id="blocCtx"><div class="bt">Arme, munition, lieu, distance</div>
@@ -605,7 +607,7 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 <button class="live" data-m="sans" onclick="entrerMode('sans')">&#129518; Sans caméra<small>Calculateur seul</small></button>
 </div>
 <p class="anote" data-en="The &lt;b&gt;With camera&lt;/b&gt; mode requires &lt;b&gt;two Android phones&lt;/b&gt;: the shooter's phone, and a second one placed near the target in &lt;b&gt;Camera phone&lt;/b&gt; mode.">Le mode <b>Avec caméra</b> nécessite <b>deux téléphones Android</b> : celui du tireur, et un second posé près de la cible en mode <b>Téléphone caméra</b>.</p>
-<div class="aver">v77</div>
+<div class="aver">v78</div>
 </div></div>
 <div id="zModal" class="modal" hidden><div class="box"><h3>Valider le zéro</h3>
 <p id="zMArme"></p>
@@ -620,6 +622,7 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 <label class="fl">Arme</label><select id="vsW" class="full" onchange="vsChoixW()"></select><p id="vsLun" class="small"></p><label class="fl">Munition</label><select id="vsA" class="full" onchange="vsChoixA()"></select>
 <button class="big pri" style="width:100%;margin-top:12px" onclick="vsSuite()">&#10003; C'est bon</button></div>
 <div id="vs2" hidden><h3>Avant la série · Météo et zéro</h3><div id="vsWx" class="res"></div>
+<label class="fl2">Distance de ton zéro (m)</label><div class="molette" data-for="vsZD" data-min="10" data-max="500" data-pas="5"></div><input id="vsZD" type="number" hidden oninput="vsZeroInfo()"><p id="vsZDi" class="small"></p>
 <div class="btns"><button onclick="meteo()">&#9729; Mettre à jour la météo</button></div>
 <div id="vsZ" class="zeroBox"></div>
 <button class="big pri" style="width:100%;margin-top:12px" onclick="vsFin()">&#10003; C'est bon, je tire</button></div>
@@ -643,7 +646,7 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 <button class="big pri" onclick="viser()">&#129517; Viser la cible</button>
 <div class="btns"><button onclick="etape(2)">&#8592; Retour</button><button id="dN3" onclick="finDemar()">Passer</button></div></div>
 </div></div>
-<footer>DISTANT EYE · CALCULATEUR BALISTIQUE v77</footer>
+<footer>DISTANT EYE · CALCULATEUR BALISTIQUE v78</footer>
 </div>
 <script>
 // ===== Moteur balistique + apprentissage =====
@@ -1279,7 +1282,7 @@ function impactsReactif(a,b,W,H,dx,dy,msk,noir){if(!a||!b||!a.col||!b.col||!msk|
  const mn=Math.max(2,Math.round(REAC_PX*SC*SC/5.76)),out=[],pile=[];
  for(let i=0;i<N;i++)if(m[i]){let sx=0,sy=0,k=0;pile.push(i);m[i]=0;while(pile.length){const p=pile.pop();sx+=p%W;sy+=(p/W)|0;k++;for(const q of [p-1,p+1,p-W,p+W])if(m[q]){m[q]=0;pile.push(q)}}
   if(k<mn)continue;const x=sx/k,y=sy/k,pr=q=>Math.hypot((q.x-CX)*SC-x,(q.y-CY)*SC-y)<1.2*SC;/* une marque ancienne ne s'éclaircit plus : seuls les doublons exacts sont écartés (groupement serré) */if(impacts.some(pr)||fantomes.some(pr))continue;out.push({x,y,k})}
- return out.length>SENS_MAX_IMPACTS?[]:out.map(p=>({x:p.x,y:p.y}))}
+ return out.length>secuImpacts()?[]:out.map(p=>({x:p.x,y:p.y,pr:1+Math.min(p.k,500)/1000}))}
 // Sensibilite automatique : on part d'un reglage peu sensible et on l'augmente par paliers jusqu'au premier nouvel impact.
 // Plafond de sensibilite (pas d'impact invente sans tir) et securite : plus de 15 nouveaux impacts d'un coup = fausses detections probables, rien n'est retenu.
 const SENS_DEPART=60,SENS_PLAFOND=25,SENS_PAS=3,SENS_MAX_IMPACTS=15;
@@ -1294,27 +1297,34 @@ function zoneNoire(A,W,H,dx,dy,msk){if(!A||!msk)return null;const mo=moyenneLoca
  return(x,y)=>{const cx=Math.round(x-dx),cy=Math.round(y-dy);return cx>=0&&cy>=0&&cx<W&&cy<H&&mo[cy*W+cx]<T}}
 // nombre de tirs attendus sur la photo (molette, 5 par défaut) : la sensibilité automatique monte jusqu'à ce nombre
 function nTirs(){const v=Math.round(+($('nTirs')&&$('nTirs').value)||5);return Math.max(1,Math.min(SENS_MAX_IMPACTS,v))}
-function memoNTirs(){try{localStorage.setItem('deNTirs',String(nTirs()))}catch(e){}}
+function memoNTirs(){try{localStorage.setItem('deNTirs',String(nTirs()));localStorage.setItem('deNTirsOn',nTirsOn()?'1':'0')}catch(e){}majNTirsOn()}
+// nombre de tirs donné (option, activée par défaut) : c'est un MAXIMUM. La sensibilité monte jusqu'à ce nombre sans dépasser son
+// plafond ; on ne complète jamais avec des impacts douteux (3 sûrs valent mieux que 3 justes + 2 faux).
+function nTirsOn(){const e=$('nTirsOn');return!e||e.checked}
+function majNTirsOn(){const b=$('nTirsBox');if(b)b.classList.toggle('off',!nTirsOn())}
+// sécurité « trop de changements d'un coup » : 15, ou 3 fois le nombre de tirs donné s'il est plus grand
+function secuImpacts(){return nTirsOn()?Math.max(SENS_MAX_IMPACTS,3*nTirs()):SENS_MAX_IMPACTS}
 function detecter(a,b,W,H,dx,dy){let L,s,info='';bougeLocal.cache=new Map();const msk0=masqueCible(W,H),noir=zoneNoire(a.brut,W,H,dx,dy,msk0);
  // cible réactive : le noir du visuel est lu en couleur ; le gris ne cherche plus que dans le blanc
  // (les deux lectures s'ajoutent : une marque déjà vue en gris n'est pas comptée deux fois ; sur une cible non réactive, rien ne change)
  const LF=impactsReactif(a,b,W,H,dx,dy,msk0,noir),msk=msk0;
  // garde-fou global en haute résolution : beaucoup de changements au plafond = lumière, cible changée ou caméra bougée → rien
  const Cp=SC>1&&sensAuto()?impactsCandidats(a,b,W,H,dx,dy,plafond(),msk,noir):null;
- if(Cp&&Math.max(Cp.length,Cp.brut)>SENS_MAX_IMPACTS){info=' · ⚠ '+Math.max(Cp.length,Cp.brut)+' changements d\'un coup sur la feuille : fausses détections probables, rien n\'a été retenu (lumière changée, cible ou caméra qui a bougé ?). Vérifie la photo et, au besoin, refais « Préparer la cible ».';L=[]}
+ if(Cp&&Math.max(Cp.length,Cp.brut)>secuImpacts()){info=' · ⚠ '+Math.max(Cp.length,Cp.brut)+' changements d\'un coup sur la feuille : fausses détections probables, rien n\'a été retenu (lumière changée, cible ou caméra qui a bougé ?). Vérifie la photo et, au besoin, refais « Préparer la cible ».';L=[]}
  else if(sensAuto()){
   // On descend palier par palier (du moins sensible au plus sensible, plafond compris) et on s'arrête dès que le nombre de tirs
   // attendus est atteint. Si un palier en donne trop d'un coup, on garde le palier d'avant. Sécurités inchangées : au-delà de 15
   // changements à un palier, on s'arrête (et rien n'est retenu si c'est dès le premier palier où quelque chose apparaît).
-  const N=nTirs();let ok=null,sOk=null,sp=null;
+  const N=nTirsOn()?nTirs():SENS_MAX_IMPACTS;let ok=null,sOk=null,sp=null;const vu=[];
   for(let k=0;k<99;k++){const s2=Math.max(plafond(),SENS_DEPART-k*SENS_PAS);if(sp!==null&&s2>=sp)break;sp=s2;s=s2;
    const C=impactsCandidats(a,b,W,H,dx,dy,s2,msk,noir),nb=Math.max(C.length,C.brut||0);
-   if(nb>SENS_MAX_IMPACTS){if(!ok)detecter.alerte={n:nb,s:s2};break}
+   if(nb>secuImpacts()){if(!ok)detecter.alerte={n:nb,s:s2};break}
+   C.forEach(p=>{if(!vu.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<3*SC))vu.push({x:p.x,y:p.y,s:s2})});/* netteté : sensibilité à laquelle le changement apparaît */
    if(!C.length)continue;
    if(C.length>N&&ok&&ok.length>0)break;
    ok=C;sOk=s2;if(C.length>=N)break}
   if(ok)s=sOk;
-  L=ok||[];if(ok){$('seuil').value=NIV(s);$('sv').textContent=NIV(s);info=' · sensibilité auto '+NIV(s)+' · '+L.length+' sur '+N+' attendu'+(N>1?'s':'')}
+  L=(ok||[]).map(p=>{const v=vu.find(q=>Math.hypot(q.x-p.x,q.y-p.y)<3*SC);return Object.assign(p,{pr:2+(v?v.s:0)/100})});if(ok){$('seuil').value=NIV(s);$('sv').textContent=NIV(s);info=' · sensibilité auto '+NIV(s)+' · '+L.length+' sur '+N+' attendu'+(N>1?'s':'')}
   else if(detecter.alerte&&detecter.alerte.s===s)info=' · ⚠ '+detecter.alerte.n+' impacts d\'un coup à la sensibilité '+NIV(s)+' : fausses détections probables, rien n\'a été retenu (lumière changée, cible ou caméra qui a bougé ?). Vérifie la photo, ou passe en réglage manuel';
   else info=' · aucun nouvel impact, même à la sensibilité maximale autorisée ('+NIV(plafond())+')';detecter.alerte=null}
  else{s=seuilCourant();const sH=SC>1?s*SENS_PLAFOND_HR/SENS_PLAFOND:s;/* même réglage, échelle de la haute résolution */L=impactsCandidats(a,b,W,H,dx,dy,sH,msk,noir);info=' · sensibilité manuelle '+NIV(s)}
@@ -1324,6 +1334,8 @@ function detecter(a,b,W,H,dx,dy){let L,s,info='';bougeLocal.cache=new Map();cons
 if(LN.length){info=L.length?info+' · dont '+LN.length+' dans le noir du visuel':' · trouvé(s) dans le noir du visuel';L=L.concat(LN)}
  // marques de cible réactive pas encore vues par la lecture en gris
  if(!info.includes('⚠')){const LR=LF.filter(q=>!L.some(p=>Math.hypot(q.x-p.x,q.y-p.y)<4*SC));if(LR.length){info=(L.length?info+' · dont ':' · ')+LR.length+' marque'+(LR.length>1?'s':'')+' de cible réactive';L=L.concat(LR)}}
+ // jamais plus d'impacts que le nombre de tirs donné : on garde les plus nets (gris d'abord, à la sensibilité la plus basse ; puis marques réactives les plus grandes ; puis trous dans le noir)
+ if(nTirsOn()&&L.length>nTirs()){const n0=L.length;L=L.map(p=>Object.assign(p,{pr:p.pr||.5})).sort((p,q)=>q.pr-p.pr).slice(0,nTirs());info=info.replace(/ · (dont |trouvé\(s\) dans le noir)[^·]*/g,'').replace(/ · \d+ marques? de cible réactive[^·]*/g,'')+' · '+n0+' trouvés, gardé'+(nTirs()>1?'s : les '+nTirs()+' plus nets':' : le plus net')+' (tirs annoncés)'}
  photoN++;L.forEach(p=>impacts.push({x:p.x/SC+CX,y:p.y/SC+CY,ph:photoN}));detecter.info=info;return L.length}
 function dessinBrut(im,croix){const cv=$('vue'),W=600,H=Math.round(im.height*W/im.width);cv.width=W;cv.height=H;const ctx=cv.getContext('2d');ctx.drawImage(im,0,0,W,H);
  if(croix)PREP.live=im}/* étape 1 : vidéo seule (la feuille doit juste être dans le champ ; elle est trouvée automatiquement ensuite) */
@@ -1848,7 +1860,7 @@ function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d
 // une sauvegarde qui échoue (stockage du navigateur plein) est signalée une fois, au lieu d'être perdue sans bruit
 let lsAlerte=false;
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(lsAlerte)return;lsAlerte=true;const m='⚠ Enregistrement impossible : le stockage du navigateur est plein. Les dernières modifications seront perdues à la fermeture. Exporte une sauvegarde (carte « Sauvegarde des données ») puis libère de la place.';try{$('err').textContent=m}catch(x){}try{status(m)}catch(x){}}}
-var MODE=lsGet('deMode',null),APPV='v77';
+var MODE=lsGet('deMode',null),APPV='v78';
 const nz=(x,n)=>{const s=x.toFixed(n);return +s===0?(0).toFixed(n):s},fx=(x,n)=>{const s=nz(x,n);return(+s>0?'+':'')+s};
 const CIBLES_DEFAUT=[
  {id:'c50',name:'C50',w:53,h:53,zones:[{n:'Visuel',x:26.5,y:26.5,d:20}]},
@@ -2232,8 +2244,11 @@ function vsRemplirA(){const w=db.w.find(x=>x.id==$('vsW').value);if($('vsLun'))$
 function vsChoixW(){refresh($('vsW').value);vsRemplirA();vsChoixA()}
 function vsChoixA(){if($('vsA').value&&$('selA').value!==$('vsA').value){$('selA').value=$('vsA').value;$('selA').dispatchEvent(new Event('change'))}memoWA()}
 function vsSuite(){vsChoixA();const wx=lsGet('balWx',null),v=lsGet('deVerif',null),besoin=!v||Date.now()-v.t>2*36e5||!wx||Date.now()-(wx.got||0)>36e5;
- if(!besoin)return vsFin(true);$('vs1').hidden=true;$('vs2').hidden=false;majZeroBox();const f=()=>{$('vsWx').innerHTML=wxResume()};f();clearInterval(vsT);vsT=setInterval(f,500)}
-function vsFin(court){clearInterval(vsT);$('vSerie').hidden=true;if(!court)lsSet('deVerif',{t:Date.now()});refresh();majBarre();try{calc(true)}catch(e){}}
+ if(!besoin)return vsFin(true);$('vs1').hidden=true;$('vs2').hidden=false;majZeroBox();{const w=curW();$('vsZD').value=w?w.zero:'';vsZeroInfo();const m=document.querySelector('#vs2 .molette');if(m&&m._placer)setTimeout(()=>m._placer(false),30)}const f=()=>{$('vsWx').innerHTML=wxResume()};f();clearInterval(vsT);vsT=setInterval(f,500)}
+// distance du zéro modifiable avant la série : une autre distance = un nouveau zéro (fenêtre « Valider le zéro », l'ancien reste dans l'historique)
+function vsZeroInfo(){const w=curW(),e=$('vsZDi');if(!e)return;const d=Math.round(num('vsZD'));e.innerHTML=!w?'':d&&d!=w.zero?'<span class="warn">Zéro à '+d+' m au lieu de '+w.zero+' m</span> : à « C\'est bon », l\'appli te fera valider ce nouveau zéro (les séries déjà envoyées restent liées à l\'ancien).':'Zéro actuel de '+esc(w.name)+' : '+w.zero+' m.'}
+function vsFin(court){const w=curW(),dz=Math.round(num('vsZD'));if(!court&&w&&dz>=10&&dz!=w.zero){$('vSerie').hidden=true;zeroIci();$('zMD').value=dz;majZM()}
+ clearInterval(vsT);$('vSerie').hidden=true;if(!court)lsSet('deVerif',{t:Date.now()});refresh();majBarre();try{calc(true)}catch(e){}}
 function clore(){if(!seanceActive())return;const H=lsGet('deHist',[]),L=tousGroupes().filter(x=>x.g.sess==sess.id);H.push({id:sess.id,no:sess.no,start:sess.start,end:Date.now(),n:L.length,env:L.filter(x=>envoye(x.g)).length,alertes:sess.log.length,mods:(sess.mods||[]).length});lsSet('deHist',H.slice(-100));
  sess=null;lsSet('deSession',null);fermerAlerte();majSeance();majBarre()}
 // ===== Demarrage : mode d'utilisation, puis meteo et orientation (chaque etape peut etre passee) =====
@@ -2294,7 +2309,7 @@ function initMolette(el){const inp=$(el.dataset.for),V=[],mi=+(el.dataset.min||1
  S.forEach(s=>s.addEventListener('click',()=>{clearTimeout(t);inp.value=s.dataset.v;inp.dispatchEvent(new Event('input'))}));
  let deMolette=false;inp.addEventListener('input',()=>{if(deMolette)libelle();else placer(true)});
  if(window.ResizeObserver)new ResizeObserver(()=>placer(false)).observe(tr);el._placer=placer;placer(false)}
-try{const v=localStorage.getItem('deNTirs');if(v&&$('nTirs'))$('nTirs').value=v}catch(e){}
+try{const v=localStorage.getItem('deNTirs');if(v&&$('nTirs'))$('nTirs').value=v;if(localStorage.getItem('deNTirsOn')==='0'&&$('nTirsOn'))$('nTirsOn').checked=false;majNTirsOn()}catch(e){}
 document.querySelectorAll('.molette').forEach(initMolette);
 
 // ===== Ecran d'accueil =====
