@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#06040d">
-<title>Distant Eye Calculateur balistique v66</title>
+<title>Distant Eye Calculateur balistique v67</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='55' fill='%230d0820' stroke='%2305d9e8' stroke-width='6'/%3E%3Cpath d='M4 60H20M100 60H116M60 4V24M60 96V116' stroke='%23f9f871' stroke-width='6'/%3E%3Cpath d='M20 60Q60 28 100 60Q60 92 20 60Z' fill='%23150c2c' stroke='%23ff2a6d' stroke-width='5'/%3E%3Ccircle cx='60' cy='60' r='16' fill='none' stroke='%2305d9e8' stroke-width='5'/%3E%3Ccircle cx='60' cy='60' r='6' fill='%23ff2a6d'/%3E%3C/svg%3E">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
@@ -273,8 +273,6 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 .bloc.diag .row{display:flex;gap:8px}.bloc.diag .row button{flex:1}
 
 #code.relie{font-size:26px;letter-spacing:2px;color:var(--grn,#3ddc84);text-shadow:none}
-#veilleCam{position:fixed;inset:0;background:#000;z-index:9999}
-#veilleCam p{position:absolute;left:0;right:0;top:50%;text-align:center;color:#1c1c1c;font-size:13px;margin:0}
 </style></head><body>
 <div id="fond"><div class="halo h1"></div><div class="halo h2"></div><div class="halo h3"></div><div class="grille"></div>
 <svg viewBox="0 0 1000 300" fill="none" stroke-linejoin="round" stroke-linecap="round">
@@ -314,7 +312,7 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 </g>
 <g stroke="#f9f871" fill="none"><path d="M4 60H16M104 60H116M60 4V16M60 104V116" stroke-width="4" stroke-linecap="butt"/><path d="M16 60H104M60 16V104" stroke-width="1"/></g><g fill="#f9f871"><circle cx="24" cy="60" r="2.1"/><circle cx="60" cy="24" r="2.1"/><circle cx="33" cy="60" r="2.1"/><circle cx="60" cy="33" r="2.1"/><circle cx="42" cy="60" r="2.1"/><circle cx="60" cy="42" r="2.1"/><circle cx="51" cy="60" r="2.1"/><circle cx="60" cy="51" r="2.1"/><circle cx="69" cy="60" r="2.1"/><circle cx="60" cy="69" r="2.1"/><circle cx="78" cy="60" r="2.1"/><circle cx="60" cy="78" r="2.1"/><circle cx="87" cy="60" r="2.1"/><circle cx="60" cy="87" r="2.1"/><circle cx="96" cy="60" r="2.1"/><circle cx="60" cy="96" r="2.1"/></g>
 </svg>
-<div><h1>Distant <span>Eye</span></h1><div class="h2">Calculateur balistique</div><small id="sub">v66</small></div>
+<div><h1>Distant <span>Eye</span></h1><div class="h2">Calculateur balistique</div><small id="sub">v67</small></div>
 <button class="home" onclick="accueil()">Mode</button>
 </header>
 <div id="connexion" class="card tirOnly"><h3>Connexion</h3>
@@ -332,9 +330,7 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 
 <div id="cam" hidden>
 <div class="card"><h3>Code de connexion</h3><div id="code">····</div><p class="hint" id="codeHint">À saisir sur le téléphone du tireur</p><button id="libCam" class="small" hidden onclick="libererCam()">🔓 Libérer la caméra pour un autre tireur</button></div>
-<div class="card"><h3>Caméra</h3><video id="video" autoplay playsinline muted></video><p id="camStatus" class="hint">En attente de connexion…</p>
-<label class="chk"><input type="checkbox" id="camNoir" checked onchange="majCamNoir()"> 🌑 Écran noir une fois le tireur relié (économise la batterie ; touche l'écran pour le rallumer)</label></div>
-<div id="veilleCam" hidden onclick="reveillerCam()"><p id="veilleTxt">● caméra active · touche pour afficher</p></div>
+<div class="card"><h3>Caméra</h3><video id="video" autoplay playsinline muted></video><p id="camStatus" class="hint">En attente de connexion…</p></div>
 </div>
 
 <div id="tir" hidden>
@@ -605,7 +601,7 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 <button class="live" data-m="sans" onclick="entrerMode('sans')">&#129518; Sans caméra<small>Calculateur seul</small></button>
 </div>
 <p class="anote" data-en="The &lt;b&gt;With camera&lt;/b&gt; mode requires &lt;b&gt;two Android phones&lt;/b&gt;: the shooter's phone, and a second one placed near the target in &lt;b&gt;Camera phone&lt;/b&gt; mode.">Le mode <b>Avec caméra</b> nécessite <b>deux téléphones Android</b> : celui du tireur, et un second posé près de la cible en mode <b>Téléphone caméra</b>.</p>
-<div class="aver">v66</div>
+<div class="aver">v67</div>
 </div></div>
 <div id="zModal" class="modal" hidden><div class="box"><h3>Valider le zéro</h3>
 <p id="zMArme"></p>
@@ -634,7 +630,7 @@ button.jeter{border-color:rgba(255,42,109,.45);color:#ff9ab5}
 <button class="big pri" onclick="viser()">&#129517; Viser la cible</button>
 <div class="btns"><button onclick="etape(2)">&#8592; Retour</button><button id="dN3" onclick="finDemar()">Passer</button></div></div>
 </div></div>
-<footer>DISTANT EYE · CALCULATEUR BALISTIQUE v66</footer>
+<footer>DISTANT EYE · CALCULATEUR BALISTIQUE v67</footer>
 </div>
 <script>
 // ===== Moteur balistique + apprentissage =====
@@ -964,7 +960,7 @@ async function photoHD(v){const vw=v.videoWidth,vh=v.videoHeight,Z=zoneVideo(vw,
  return{blob:await enBlob(cv,.92),src:'vidéo',W,H}}
 function stopLive(c){if(liveInt){clearInterval(liveInt);liveInt=null}if(liveFin){clearTimeout(liveFin);liveFin=null}
  if(c)c.send({type:'info',txt:'Vidéo de cadrage arrêtée'});}
-async function modeCamera(){show('cam');$('tabs').hidden=true;try{$('camNoir').checked=camNoirOk()}catch(e){}
+async function modeCamera(){show('cam');$('tabs').hidden=true;
  try{
  if(typeof Peer==='undefined')throw new Error('bibliothèque PeerJS non chargée');
  // même code qu'avant seulement si la page de la caméra tournait il y a moins de 10 min (mise à jour, onglet fermé par Android…) : le tireur se reconnecte seul ;
@@ -988,26 +984,17 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 // le code reste le meme apres une mise a jour : on reessaie tant que le serveur n'a pas libere l'ancien
 function nouveauCode(){let c;do{c=String(Math.floor(1000+Math.random()*9000))}while(c===codeCam);return c}
 // code de connexion : masqué tant qu'un tireur est relié ; renouvelé 10 min après la dernière déconnexion, ou après 15 min sans aucune liaison
-var ROT_RELIE=10*60e3,ROT_ATTENTE=15*60e3,VEILLE_DELAI=8000,VEILLE_REVEIL=30000;
+var ROT_RELIE=10*60e3,ROT_ATTENTE=15*60e3;
 // un seul tireur par téléphone caméra : le premier qui se relie le « réserve » jusqu'au changement de code ; il est reconnu à son identifiant (pas au code)
-let codeCam='',peerCam=null,dejaRelie=false,rotT=null,veilleT=null,proprio=null;const liens=new Set();
+let codeCam='',peerCam=null,dejaRelie=false,rotT=null,proprio=null;const liens=new Set();
 function majCode(){const relie=liens.size>0,e=$('code');if(!e)return;e.classList.toggle('relie',relie);e.textContent=relie?'🔒 relié':(codeCam||'····');
  $('codeHint').textContent=relie?'Code masqué : le téléphone du tireur est relié'+(liens.size>1?' ('+liens.size+' téléphones reliés)':''):'À saisir sur le téléphone du tireur · change tout seul s\'il reste '+(dejaRelie?'10':'15')+' min sans liaison';
  if($('libCam'))$('libCam').hidden=relie||!proprio;
  clearTimeout(rotT);if(relie){dejaRelie=true}else if(codeCam)rotT=setTimeout(changerCode,dejaRelie?ROT_RELIE:ROT_ATTENTE)}
 function libererCam(){if(liens.size)return;if(!confirm('Libérer ce téléphone caméra pour un autre tireur ? Un nouveau code sera affiché.'))return;changerCode()}
 function changerCode(){if(liens.size||MODE!=='cam')return;const c=nouveauCode();dejaRelie=false;proprio=null;codeCam='';try{peerCam&&peerCam.destroy()}catch(e){}peerCam=null;memoCode(c);majCode();ouvrirPeerCam(c,0);$('camStatus').textContent='Code de connexion renouvelé (resté inutilisé)'}
-// écran noir une fois le tireur relié : l'écran OLED du téléphone caméra est alors presque éteint (la page ne peut pas régler la luminosité d'Android) ;
-// un toucher le rallume 30 s ; la vidéo continue dessous
-function camNoirOk(){return lsGet('deCamNoir',true)!==false}
-function planVeille(d){clearTimeout(veilleT);if(liens.size&&camNoirOk())veilleT=setTimeout(()=>{if(liens.size&&camNoirOk()){$('veilleCam').hidden=false;deplacerVeille()}},d)}
-function reveillerCam(){$('veilleCam').hidden=true;planVeille(VEILLE_REVEIL)}
-function sortirVeille(){clearTimeout(veilleT);if($('veilleCam'))$('veilleCam').hidden=true}
-function deplacerVeille(){const t=$('veilleTxt');if(t)t.style.top=(8+Math.random()*80).toFixed(0)+'%'}
-setInterval(()=>{if($('veilleCam')&&!$('veilleCam').hidden)deplacerVeille()},60000);
-function majCamNoir(){lsSet('deCamNoir',$('camNoir').checked);if($('camNoir').checked)planVeille(VEILLE_DELAI);else sortirVeille()}
-function lienOuvert(c){liens.add(c);$('camStatus').textContent='Tireur connecté';majCode();planVeille(VEILLE_DELAI)}
-function lienFerme(c){if(!liens.delete(c))return;majCode();if(!liens.size){sortirVeille();$('camStatus').textContent='Tireur déconnecté : en attente de sa reconnexion ('+APPV+')'}}
+function lienOuvert(c){liens.add(c);$('camStatus').textContent='Tireur connecté';majCode()}
+function lienFerme(c){if(!liens.delete(c))return;majCode();if(!liens.size){$('camStatus').textContent='Tireur déconnecté : en attente de sa reconnexion ('+APPV+')'}}
 function memoCode(code){localStorage.setItem('deCamDer',JSON.stringify({code,t:Date.now(),actif:MODE=='cam',p:code===codeCam?proprio:null}))}
 setInterval(()=>{if(MODE=='cam'&&/^\d{4}$/.test(codeCam)&&!document.hidden)memoCode(codeCam)},60000);
 function ouvrirPeerCam(code,essai){const v=$('video'),peer=new Peer(P+code);peerCam=peer;
@@ -1657,7 +1644,7 @@ function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d
 // une sauvegarde qui échoue (stockage du navigateur plein) est signalée une fois, au lieu d'être perdue sans bruit
 let lsAlerte=false;
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(lsAlerte)return;lsAlerte=true;const m='⚠ Enregistrement impossible : le stockage du navigateur est plein. Les dernières modifications seront perdues à la fermeture. Exporte une sauvegarde (carte « Sauvegarde des données ») puis libère de la place.';try{$('err').textContent=m}catch(x){}try{status(m)}catch(x){}}}
-var MODE=lsGet('deMode',null),APPV='v66';
+var MODE=lsGet('deMode',null),APPV='v67';
 const nz=(x,n)=>{const s=x.toFixed(n);return +s===0?(0).toFixed(n):s},fx=(x,n)=>{const s=nz(x,n);return(+s>0?'+':'')+s};
 const CIBLES_DEFAUT=[
  {id:'c50',name:'C50',w:53,h:53,zones:[{n:'Visuel',x:26.5,y:26.5,d:20}]},
