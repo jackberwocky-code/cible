@@ -475,7 +475,7 @@ header{position:relative;overflow-x:clip}
 <circle cx="60" cy="60" r="5.5" stroke="#ff2a6d" stroke-width="2.2"/>
 <path d="M60 37V49M60 71V83M37 60H49M71 60H83" stroke="#fff" stroke-width="1.6"/>
 </g></svg>
-<div><h1>Distant <span>Eye</span></h1><div class="h2">Calculateur balistique</div><small id="sub">v100</small></div>
+<div><h1>Distant <span>Eye</span></h1><div class="h2">Calculateur balistique</div><small id="sub">v101</small></div>
 <button class="home" onclick="accueil()">Mode</button>
 </header>
 <div id="connexion" class="card tirOnly"><h3>Connexion</h3>
@@ -523,7 +523,7 @@ header{position:relative;overflow-x:clip}
 <div class="prepE" data-e="1">
 <div class="row2"><span id="prepT" class="small" style="flex:1"></span><button onclick="prepVideo(true)" style="flex:none">&#8635; Prolonger la vidéo</button></div>
 <div class="reg"><label>Zoom du téléphone caméra</label><span class="val" id="zv">1x</span></div>
-<div class="slider"><button class="pm" onclick="regZoom(-0.5)">−</button><input type="range" id="zoom" min="1" max="8" step="0.5" value="1" oninput="majZoom()" onchange="zoomer()"><button class="pm" onclick="regZoom(0.5)">+</button></div>
+<div class="slider"><button class="pm" onclick="regZoom(-0.1)">−</button><input type="range" id="zoom" min="1" max="8" step="0.1" value="1" oninput="majZoom()" onchange="zoomer()"><button class="pm" onclick="regZoom(0.1)">+</button></div>
 <div class="grad"><span>1x</span><span>2x</span><span>3x</span><span>4x</span><span>5x</span><span>6x</span><span>7x</span><span>8x</span></div>
 <div class="row2"><span id="objInfo" class="small" style="flex:1">Objectif : principal</span><button onclick="changerObjectif()" style="flex:none">&#128301; Objectif suivant</button></div>
 <button class="ok big" onclick="prepEtape(2)">&#128247; La feuille est entièrement visible : prendre la photo</button>
@@ -786,7 +786,7 @@ header{position:relative;overflow-x:clip}
 <button class="live" data-m="sans" onclick="entrerMode('sans')">&#129518; Sans caméra<small>Calculateur seul</small></button>
 </div>
 <p class="anote" data-en="The &lt;b&gt;With camera&lt;/b&gt; mode requires &lt;b&gt;two Android phones&lt;/b&gt;: the shooter's phone, and a second one placed near the target in &lt;b&gt;Camera phone&lt;/b&gt; mode.">Le mode <b>Avec caméra</b> nécessite <b>deux téléphones Android</b> : celui du tireur, et un second posé près de la cible en mode <b>Téléphone caméra</b>.</p>
-<div class="aver">v100</div>
+<div class="aver">v101</div>
 </div></div>
 <div id="zModal" class="modal" hidden><div class="box"><h3>Valider le zéro</h3>
 <p id="zMArme"></p>
@@ -828,7 +828,7 @@ header{position:relative;overflow-x:clip}
 <button class="big pri" onclick="viser()">&#129517; Viser la cible</button>
 <div class="btns"><button onclick="etape(2)">&#8592; Retour</button><button id="dN3" onclick="finDemar()">Passer</button></div></div>
 </div></div>
-<footer><span class="nom2">DISTANT <span>EYE</span></span> · CALCULATEUR BALISTIQUE <span id="fVer">v100</span></footer>
+<footer><span class="nom2">DISTANT <span>EYE</span></span> · CALCULATEUR BALISTIQUE <span id="fVer">v101</span></footer>
 </div>
 <script>
 // ===== Moteur balistique + apprentissage =====
@@ -1135,7 +1135,7 @@ try{const nv=localStorage.getItem('sensNiv'),ov=localStorage.getItem('seuil');if
 function majSensMode(){const a=sensAuto();$('seuil').disabled=a;document.querySelectorAll('.slider .pm').forEach(b=>{if(b.closest('details')&&b.closest('details').contains($('seuil')))b.disabled=a});$('sensTxt').textContent=a?'Automatique : à chaque photo, l\'appli part d\'une sensibilité basse ('+NIV(SENS_DEPART)+') et l\'augmente jusqu\'au premier nouvel impact, sans dépasser '+NIV(SENS_PLAFOND)+' (au plus '+SENS_MAX_IMPACTS+' par photo). Le curseur montre le dernier réglage utilisé.':'Manuel : la sensibilité choisie ci-dessous sert pour toutes les photos (vers la droite = plus sensible).';try{localStorage.setItem('deSensAuto',a?1:0)}catch(e){}}
 majSeuil();
 function majZoom(){$('zv').textContent=(+$('zoom').value).toFixed(1)+'x'}
-function regZoom(d){const z=$('zoom');z.value=Math.max(1,Math.min(8,+z.value+d));majZoom();zoomer()}
+function regZoom(d){const z=$('zoom');z.value=Math.round(Math.max(1,Math.min(8,+z.value+d))*10)/10;majZoom();zoomer()}
 majZoom();
 function majDer(){rendu()}
 function show(id){['menu','cam','tir'].forEach(x=>$(x).hidden=x!==id)}
@@ -1260,7 +1260,7 @@ let relanceCam=false;
 // le téléphone cherche en mise au point manuelle la distance la plus nette sur la cible, de la plus proche à 5 m au plus, et la BLOQUE
 // (photos 12 Mpx comprises). Point et distance gardés (20 min dans le téléphone, si la page de la caméra est rechargée) et réappliqués si la
 // caméra redémarre ; la préparation suivante (étape 1) rend l'autofocus pour cadrer ; zoom ou objectif changés : blocage annulé.
-let focusPt=null,focusLock=null;const FOCUS_MS=20*60e3,FOCUS_MAX_M=5;
+let focusPt=null,focusLock=null;const FOCUS_MS=20*60e3,FOCUS_MAX_M=5,FOCUS_MIN_M=1;/* v101 : jamais moins de 1 m entre le téléphone caméra et la cible (Flo, 04/12) */
 // netteté de la vidéo autour d'un point (x, y de 0 à 1 dans l'image complète) : énergie des différences entre pixels voisins, rapportée au
 // contraste du morceau (elle ne dépend donc pas de la luminosité) ; plus elle est grande, plus l'image est nette
 function netteteVideo(x,y){const v=$('video'),vw=v.videoWidth,vh=v.videoHeight;if(!vw||!vh)return null;
@@ -1283,22 +1283,24 @@ function imageNeuve(){const v=$('video');if(!v.requestVideoFrameCallback)return 
 // distance la plus nette sur la cible, en mise au point manuelle, jamais au-delà de FOCUS_MAX_M : 12 distances en échelle logarithmique
 // (de la plus proche de l'objectif à 5 m), puis affinage par sections dorées entre les voisins de la meilleure ; la meilleure est bloquée
 async function chercherNettete(x,y,cp){const fd=cp.focusDistance,fm=cp.focusMode||[];
- if(!fm.includes('manual')||!fd||!(fd.max>0))return{ok:false,raison:'ce téléphone ne permet pas de régler la mise au point à la main'};
- const dmin=Math.max(fd.min||0,.05),dmax=Math.min(fd.max,FOCUS_MAX_M);if(!(dmax>dmin*1.3))return{ok:false,raison:'plage de mise au point trop courte'};
+ if(!fm.includes('manual')||!fd)return{ok:false,raison:'ce téléphone ne permet pas de régler la mise au point à la main'};
+ /* v101 : « infini » annoncé par certains téléphones (2^63, parfois reçu négatif) = pas de limite haute */const fmax=fd.max>0&&isFinite(fd.max)?fd.max:Infinity;
+ const dmin=Math.max(fd.min||0,FOCUS_MIN_M),dmax=Math.min(fmax,FOCUS_MAX_M);if(!(dmax>dmin*1.3))return{ok:false,raison:'plage de mise au point trop courte'};
  const essais=[];let gele=false;
  const mesure=async D=>{const d=Math.min(dmax,Math.max(dmin,1/D));try{await track.applyConstraints({advanced:[{focusMode:'manual',focusDistance:d}]})}catch(e){return null}
-  await pause(300);/* l'objectif bouge, puis les images suivent (≈ 0,2 s sur Android) */let t=0,n=0;for(let k=0;k<2;k++){if(!await imageNeuve()){gele=true;return null}const q=netteteVideo(x,y);if(q!=null){t+=q;n++}}
+  await pause(500);/* l'objectif bouge, puis les images suivent (≈ 0,2 s sur Android ; v101 : 0,5 s, 3 images) */let t=0,n=0;for(let k=0;k<3;k++){if(!await imageNeuve()){gele=true;return null}const q=netteteVideo(x,y);if(q!=null){t+=q;n++}}
   if(!n)return null;const q=t/n;essais.push({d,q});return q};
- const D0=1/dmin,D1=1/dmax,N=12,G=[];
+ const D0=1/dmin,D1=1/dmax,N=10,G=[];
  for(let i=0;i<N;i++){const D=D0*Math.pow(D1/D0,i/(N-1)),q=await mesure(D);if(q==null)return{ok:false,raison:gele?'la vidéo du téléphone caméra ne bouge plus, écran éteint ?':'blocage refusé par le téléphone'};G.push({D,q})}
  let ib=0;G.forEach((g,i)=>{if(g.q>G[ib].q)ib=i});
- if(G[ib].q<1.15*Math.min(...G.map(g=>g.q)))return{ok:false,raison:'netteté identique à toutes les distances'};
+ if(G[ib].q<1.15*Math.min(...G.map(g=>g.q))){/* v101 : avant, l'objectif restait sur la dernière distance essayée (5 m : flou à 2 m) ; il est posé au milieu (≈ 1,7 m), qui couvre 1,3 à 2,3 m */
+  const dm=2/(1/dmin+1/dmax);try{await track.applyConstraints({advanced:[{focusMode:'manual',focusDistance:dm}]})}catch(e){}return{ok:false,d:dm,essais,raison:'netteté identique à toutes les distances : objectif posé à ≈ '+String(Math.round(dm*10)/10).replace('.',',')+' m'}}
  let a=G[Math.max(0,ib-1)].D,b=G[Math.min(N-1,ib+1)].D;if(a>b)[a,b]=[b,a];const r=(Math.sqrt(5)-1)/2;
  let c=b-r*(b-a),e=a+r*(b-a),fc=await mesure(c),fe=await mesure(e);
  for(let k=0;k<5&&fc!=null&&fe!=null;k++){if(fc>fe){b=e;e=c;fe=fc;c=b-r*(b-a);fc=await mesure(c)}else{a=c;c=e;fc=fe;e=a+r*(b-a);fe=await mesure(e)}}
  const best=essais.reduce((m,s)=>s.q>m.q?s:m,essais[0]);
  try{await track.applyConstraints({advanced:[{focusMode:'manual',focusDistance:best.d}]})}catch(e){return{ok:false,raison:'blocage refusé par le téléphone'}}
- await pause(250);const q=await netteteMoy(x,y);return{ok:true,d:best.d,q:q==null?best.q:q}}
+ await pause(250);const q=await netteteMoy(x,y);return{ok:true,d:best.d,q:q==null?best.q:q,essais}}
 async function pointFocus(x,y,mes){if(!track)return{ok:false,txt:'caméra pas prête'};
  const sup=navigator.mediaDevices&&navigator.mediaDevices.getSupportedConstraints?navigator.mediaDevices.getSupportedConstraints():{};
  if(!sup.pointsOfInterest)return{ok:false,txt:'Ce navigateur ne sait pas choisir le point de mise au point : mise au point automatique du téléphone conservée.'};
@@ -1312,12 +1314,12 @@ async function pointFocus(x,y,mes){if(!track)return{ok:false,txt:'caméra pas pr
  if(!mes)return{ok:true,txt:'Mise au point demandée sur la cible.'};
  await pause(1200);/* autofocus du téléphone sur le point */const n1=await netteteMoy(x,y);
  const v=await chercherNettete(x,y,cp);
- if(v.ok){focusLock=v.d;memoFocus(x,y)}else{/* repli : autofocus continu sur la cible */try{await track.applyConstraints({advanced:fm.includes('continuous')?[pt,{focusMode:'continuous'}]:[pt]})}catch(e){}}
+ if(v.ok){focusLock=v.d;memoFocus(x,y)}else if(v.d&&!fm.includes('continuous')){/* v101 : pas d'autofocus continu → distance du milieu gardée */focusLock=v.d;memoFocus(x,y)}else{/* repli : autofocus continu sur la cible */try{await track.applyConstraints({advanced:fm.includes('continuous')?[pt,{focusMode:'continuous'}]:[pt]})}catch(e){}}
  const n=v.ok?v.q:n1,k=n0>0&&n>0?n/n0:null,p=k?Math.round(Math.abs(k-1)*100):0,f=r=>+r.toFixed(3);let txt;
  if(v.ok){const b='Mise au point bloquée sur la cible (≈ '+Math.round(v.d*100)+' cm)';
   txt=k==null?b:k>=1.1?b+', netteté +'+p+' %':k>.9?b+', netteté inchangée':'⚠ '+b+', netteté en baisse (−'+p+' %), le téléphone caméra serait-il loin de la cible ?'}
  else txt=(k==null?'Mise au point demandée sur la cible.':k>=1.1?'Mise au point sur la cible : netteté +'+p+' %':k>.9?'Mise au point sur la cible : netteté inchangée':'⚠ Mise au point sur la cible : netteté en baisse (−'+p+' %), le téléphone a peut-être visé autre chose')+' · ⚠ mise au point au loin pas interdite ('+v.raison+')';
- return{ok:true,txt,n0:n0==null?null:f(n0),n1:n1==null?null:f(n1),n2:v.ok&&v.q!=null?f(v.q):null,d:v.ok?+v.d.toFixed(3):null,cap:{fd:cp.focusDistance||null,fm:fm}}}
+ return{ok:true,txt,n0:n0==null?null:f(n0),n1:n1==null?null:f(n1),n2:v.ok&&v.q!=null?f(v.q):null,d:v.d?+v.d.toFixed(3):null,essais:(v.essais||[]).map(s=>[+s.d.toFixed(2),+s.q.toFixed(3)]),cap:{fd:cp.focusDistance?{min:cp.focusDistance.min,max:isFinite(cp.focusDistance.max)&&Math.abs(cp.focusDistance.max)<1e9?cp.focusDistance.max:'infini',step:cp.focusDistance.step}:null,fm:fm}}}
 async function viserFocus(u,v,mes){if(!track)return{ok:false,txt:'caméra pas prête'};const p=ptVideo(u,v);focusPt={u,v};if(mes)focusLock=null;memoFocus(p.x,p.y);return pointFocus(p.x,p.y,mes)}
 // zoom ou objectif changés (nouvelle préparation à faire) : blocage annulé, autofocus continu rendu tout de suite (même si le point
 // n'est plus connu, après un rechargement de la page) ; la distance gardée en mémoire est oubliée
@@ -1365,7 +1367,7 @@ function ouvrirPeerCam(code,essai){const v=$('video'),peer=new Peer(P+code);peer
    if(typeof d==='object'&&d.cmd==='zoom'){await appliquerZoom(+d.z);c.send({type:'info',txt:infoCam()});await libererFocus();/* v95 : autre zoom (parfois autre objectif) → nouvelle préparation, nouveau blocage */if(focusPt)viserFocus(focusPt.u,focusPt.v).catch(()=>{});return}
    if(typeof d==='object'&&d.cmd==='objectif'){stopLive(null);await libererFocus();const x=await objectifSuivant();c.send({type:'obj',txt:texteObjectif(x.r),chg:x.chg,z:x.z||HW*DZ,nom:OBJ.nom});if(focusPt)viserFocus(focusPt.u,focusPt.v).catch(()=>{});return}
    if(typeof d==='object'&&d.cmd==='debit'){adapterQualite(+d.o,+d.ms);return}
-   if(typeof d==='object'&&d.cmd==='focus'){const r=await viserFocus(+d.u,+d.v,true);c.send({type:'focus',ok:r.ok,txt:r.txt,n0:r.n0??null,n1:r.n1??null,n2:r.n2??null,d:r.d??null,cap:r.cap??null});return}
+   if(typeof d==='object'&&d.cmd==='focus'){const r=await viserFocus(+d.u,+d.v,true);c.send({type:'focus',ok:r.ok,txt:r.txt,n0:r.n0??null,n1:r.n1??null,n2:r.n2??null,d:r.d??null,essais:r.essais||[],cap:r.cap??null});return}
    if(typeof d==='object'&&d.cmd==='autofocus'){await rendreAutofocus();return}
    if(typeof d==='object'&&d.cmd==='resol'){photoMaxW=d.frac>0?Math.max(1200,Math.ceil(HR_FEUILLE*1.1/d.frac-1e-6)):null;return}
    if(typeof d==='object'&&d.cmd==='pan'){if(d.x===0&&d.y===0){PX=0;PY=0}else{PX=borne(PX+d.x);PY=borne(PY+d.y)}
@@ -1726,7 +1728,10 @@ function persistance(Hd,Bh,kz){if(!ref0||Math.abs(ref0.f-Hd.f)>1e-6||!Bh||!Bh.br
  return info}
 function detecter(a,b,W,H,dx,dy){let L=[],info='';bougeLocal.cache=new Map();const msk=masqueCible(W,H),T=cible(),vis=masqueVisuels(W,H,.95);
  const auto=sensAuto(),kz=auto?KZ_AUTO:kzManuel(),R0=impactsPapier(a.brut,b.brut,W,H,dx,dy,msk,vis,kz,KR_PAPIER);detecter.sg=R0.sg;
- if(R0.brut>secuImpacts())info=' · ⚠ '+R0.brut+' changements d\'un coup sur la feuille : fausses détections probables, rien n\'a été retenu (lumière changée, cible ou caméra qui a bougé ?). Vérifie la photo et, au besoin, refais « Préparer la cible ».';
+ const trop=R0.brut>secuImpacts();
+ /* v101 (essais du 04/12, photo 19:25 : 5 vrais trous dans 17 changements, tout jeté) : avec des tirs annoncés, les N plus nets sont gardés */
+ if(trop&&nTirsOn()&&R0.L.length){L=R0.L;info=' · ⚠ '+R0.brut+' changements d\'un coup sur la feuille (cible ou caméra qui a bougé ?) : seuls les plus nets, dans la limite des tirs annoncés, sont gardés ; vérifie-les sur la photo'}
+ else if(trop)info=' · ⚠ '+R0.brut+' changements d\'un coup sur la feuille : fausses détections probables, rien n\'a été retenu (lumière changée, cible ou caméra qui a bougé ?). Vérifie la photo et, au besoin, refais « Préparer la cible ».';
  else{L=R0.L;if(L.length)info=' · '+L.length+' trou'+(L.length>1?'s':'')+' dans le papier';
   const visN=vis&&masqueVisuels(W,H,1,3);let LN=visN?impactsNoir(a.brut,b.brut,W,H,dx,dy,msk,L,visN):[];
   // même contrôle « papier déplacé localement » pour les trous trouvés dans le noir
@@ -1790,7 +1795,9 @@ function recevoir(d){if(d.type==='info'){if(/^⚠ Caméra/.test(d.txt||''))finAt
    try{RA=await analyseHR(bR||refIm,bI||im,H,dx,dy,async()=>{await pause(0);return!!ref&&calOk()})}finally{try{bR&&bR.close();bI&&bI.close()}catch(_){}}if(RA.abandon){lastIm=im;rendu();return}}
   analyseHR.info={mode:modeA,ms:Math.round(performance.now()-t0),repli:repli||undefined};
   if(RA.noHR)n=detecter(ref,g,W,H,dx,dy);else n=RA.n;
-  ref=g;refIm=im;if(blobRecu)refBlob=blobRecu;else if(d.img)fetch(d.img).then(r=>r.blob()).then(b=>{refBlob=b;sauverReprise(true)}).catch(()=>{});let auto='';
+  /* v101 : une photo rejetée (« rien n'a été retenu ») ne devient pas le fond : la suivante est comparée à la dernière photo acceptée */
+  const rejet=(detecter.info||'').includes('rien n\'a été retenu');
+  if(!rejet){ref=g;refIm=im;if(blobRecu)refBlob=blobRecu;else if(d.img)fetch(d.img).then(r=>r.blob()).then(b=>{refBlob=b;sauverReprise(true)}).catch(()=>{})}let auto='';
   if(nomF){const k=im.width/600,P=p=>[+(p.x*k).toFixed(1),+(p.y*k).toFixed(1)];noterJournal({f:nomF,type:'tir',t:new Date().toISOString(),w:im.width,h:im.height,src:d.src||'',nf:d.nf??null,opts:Object.fromEntries(OPT96.map(k=>[k,opt96(k)])),fin:detecter.fin||null,analyse:analyseHR.info||null,coins:cal.q.map(P),nouveaux:impacts.slice(i0).map(P),anciens:impacts.slice(0,i0).map(P),vise:aim?P(aim):null,decalage:[dx,dy],info:detecter.info||'',sens:$('seuil').value})}if(n&&!serieOn){if(detecter.sur){ouvrirSerie(i0,true);auto=' · série n°'+serieNo+' ouverte automatiquement'}else{enAttente={i0,t:Date.now()};auto=' · impact peu net : touche « Ouvrir une série » pour le compter, ou touche-le pour l\'écarter'}}status(n+' nouvel(s) impact(s) dans la feuille'+(detecter.info||'')+infoPhoto(d,taille)+' · recalage '+dx+','+dy+' px'+auto+(analyseHR.info&&analyseHR.info.repli?' · analyse fluide en échec : photo analysée à l\'écran'+(fluide.hs?' (analyse fluide en pause jusqu\'au prochain démarrage)':''):''));}
  lastIm=im;rendu();sauverReprise(true)};
  // v96 : les photos sont analysées l'une après l'autre (file d'attente) : l'analyse rend la main à l'écran entre ses étapes
@@ -2420,8 +2427,8 @@ function demanderFocus(){if(!lastIm)return;const H6=lastIm.height*600/lastIm.wid
  const cx=cal?cal.q.reduce((a,p)=>a+p.x,0)/4:(z.x0+z.x1)/2,cy=cal?cal.q.reduce((a,p)=>a+p.y,0)/4:(z.y0+z.y1)/2;
  status((cal?'Feuille trouvée':'Zone zoomée')+' · mise au point du téléphone caméra sur la cible…');prepMsg('<b>2. Photo.</b> Feuille trouvée : le téléphone caméra cherche la mise au point la plus nette sur elle (jamais au loin), la bloque, puis reprend la photo… (≈ 15 s)','<b>2. Photo.</b> Sheet found: the camera phone looks for the sharpest focus on it (never far away), locks it, then retakes the photo… (≈ 15 s)');
  // v95 : la caméra cherche la distance la plus nette et la bloque (≈ 12 s) : réponse attendue 25 s
- try{conn.send({cmd:'focus',u:cx/600,v:cy/H6})}catch(e){}clearTimeout(demanderFocus.t);demanderFocus.t=setTimeout(()=>finFocus({ok:false,txt:'Pas de réponse pour la mise au point : on garde la photo.'}),25000)}
-function finFocus(d){clearTimeout(demanderFocus.t);if(savePh())noterJournal({type:'focus',t:new Date().toISOString(),ok:!!d.ok,txt:d.txt||'',n0:d.n0??null,n1:d.n1??null,n2:d.n2??null,d:d.d??null,cap:d.cap??null/* réglages de mise au point annoncés par le téléphone caméra (diagnostic) */});
+ try{conn.send({cmd:'focus',u:cx/600,v:cy/H6})}catch(e){}clearTimeout(demanderFocus.t);demanderFocus.t=setTimeout(()=>finFocus({ok:false,txt:'Pas de réponse pour la mise au point : on garde la photo.'}),35000)}
+function finFocus(d){clearTimeout(demanderFocus.t);if(savePh())noterJournal({type:'focus',t:new Date().toISOString(),ok:!!d.ok,txt:d.txt||'',n0:d.n0??null,n1:d.n1??null,n2:d.n2??null,d:d.d??null,essais:d.essais||undefined/* v101 : chaque distance essayée et sa netteté */,cap:d.cap??null/* réglages de mise au point annoncés par le téléphone caméra (diagnostic) */});
  if(!PREP.on||PREP.e!==2||PREP.focus!==1)return;PREP.focus=2;
  // accepté : la caméra a déjà attendu sa mise au point, la photo de référence est reprise tout de suite ; le résultat (netteté) reste affiché avec elle
  if(d.ok){PREP.fTxt=d.txt||'';status(d.txt);setTimeout(()=>{if(PREP.on&&PREP.e===2)prepEtape(2)},500)}else{PREP.fTxt='';status(d.txt);prepEtape(3)}}
@@ -2487,7 +2494,7 @@ function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d
 // une sauvegarde qui échoue (stockage du navigateur plein) est signalée une fois, au lieu d'être perdue sans bruit
 let lsAlerte=false;
 function lsSet(k,v){if(!INSTANCE_OK)return;/* v92 : un onglet arrêté n'écrit plus rien */try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(lsAlerte)return;lsAlerte=true;const m='⚠ Enregistrement impossible : le stockage du navigateur est plein. Les dernières modifications seront perdues à la fermeture. Exporte une sauvegarde (carte « Sauvegarde des données ») puis libère de la place.';try{$('err').textContent=m}catch(x){}try{status(m)}catch(x){}}}
-var MODE=lsGet('deMode',null),APPV='v100',INSTANCE_OK=true;
+var MODE=lsGet('deMode',null),APPV='v101',INSTANCE_OK=true;
 const nz=(x,n)=>{const s=x.toFixed(n);return +s===0?(0).toFixed(n):s},fx=(x,n)=>{const s=nz(x,n);return(+s>0?'+':'')+s};
 const CIBLES_DEFAUT=[
  {id:'c50',name:'C50',w:53,h:53,zones:[{n:'Visuel',x:26.5,y:26.5,d:20}]},
@@ -3318,7 +3325,7 @@ try{if(localStorage.getItem('deSensAuto')==='0')$('sensAuto').checked=false}catc
 // ===== Molette de clics verticale : glisser vers le haut = +1 clic tous les 14 px ; toucher la moitié haute = +1, la moitié basse = −1 ; molette de souris aussi =====
 function initCWheel(el){const inp=$(el.dataset.for);if(!inp||el._ok)return;el._ok=true;el.innerHTML='<div class="cwt"></div><div class="cwc"></div><span class="cwp">+</span><span class="cwm">−</span>';
  const t=el.firstChild,PAS=14;/* les graduations suivent le doigt et restent là où il les laisse : doigt vers le haut = valeur qui monte, graduations qui montent */let y0=null,v0=0,dep=0,lastV=null;
- const val=()=>Math.round(+inp.value||0),vib=()=>{try{navigator.vibrate&&navigator.vibrate(4)}catch(_){}},poser=v=>{inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));vib()};
+ const val=()=>Math.round(+inp.value||0),vib=()=>{try{navigator.vibrate&&navigator.vibrate(4)}catch(_){}},poser=v=>{/* v101 (bug du 04/12) : case du chiffre restée active → la molette changeait les clics sans que la série le voie */if(document.activeElement===inp)inp.blur();inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));vib()};
  const fond=px=>{const c=Math.round(el.clientHeight/2)-1;t.style.backgroundPositionY=(px+c)+'px,'+(px+c)+'px'};fond(-val()*PAS);
  el.addEventListener('pointerdown',e=>{y0=e.clientY;v0=val();dep=0;lastV=v0;el.classList.add('act');try{el.setPointerCapture(e.pointerId)}catch(_){}});
  el.addEventListener('pointermove',e=>{if(y0==null)return;const dy=e.clientY-y0;dep=Math.max(dep,Math.abs(dy));fond(-v0*PAS+dy);const v=v0-Math.round(dy/PAS);if(v!==lastV){lastV=v;poser(v)}});
