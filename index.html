@@ -427,6 +427,18 @@ table{font-family:var(--mono)}
 #instBloc{z-index:200}
 
 #prepResol.alerte{color:#ffb020;font-weight:600}
+
+/* v99 (K2) : nom en 2 couleurs partout (pied de page, ancienne fenêtre de démarrage), comme l'en-tête */
+.nom2{color:var(--cya)}.nom2 span{color:var(--mag)}
+/* v99 (K3) : rien ne dépasse de l'écran. Tableau des séries un peu plus serré sur écran étroit ; s'il reste trop large (écran < 360 px), il défile dans son cadre.
+   Fusil décoratif de l'en-tête rogné au bord de l'écran (il en sortait de 24 px). */
+#grpList,.tdef{overflow-x:auto}
+.zeroBox{flex-wrap:wrap}/* le bouton « Mon zéro est fait ici » passe sous le texte si la place manque */
+header{position:relative;overflow-x:clip}
+@media (max-width:400px){#grpList table,.rTab{font-size:12px}#grpList td,#grpList th,.rTab td,.rTab th{padding:4px 2px}#grpList .sw,.rTab .sw{padding:4px 7px;font-size:11px}}
+
+/* v100 : bouton « Mon zéro est fait ici » en jaune vif (demande de Flo) */
+.zeroBox button.live{background:#ffe600;color:#111;border:1px solid #fff27a;box-shadow:0 0 14px rgba(255,230,0,.55);font-weight:700}
 </style></head><body>
 <div id="fond"><div class="halo h1"></div><div class="halo h2"></div><div class="halo h3"></div><div class="grille"></div>
 <svg viewBox="0 0 1000 300" fill="none" stroke-linejoin="round" stroke-linecap="round">
@@ -463,7 +475,7 @@ table{font-family:var(--mono)}
 <circle cx="60" cy="60" r="5.5" stroke="#ff2a6d" stroke-width="2.2"/>
 <path d="M60 37V49M60 71V83M37 60H49M71 60H83" stroke="#fff" stroke-width="1.6"/>
 </g></svg>
-<div><h1>Distant <span>Eye</span></h1><div class="h2">Calculateur balistique</div><small id="sub">v98</small></div>
+<div><h1>Distant <span>Eye</span></h1><div class="h2">Calculateur balistique</div><small id="sub">v100</small></div>
 <button class="home" onclick="accueil()">Mode</button>
 </header>
 <div id="connexion" class="card tirOnly"><h3>Connexion</h3>
@@ -774,7 +786,7 @@ table{font-family:var(--mono)}
 <button class="live" data-m="sans" onclick="entrerMode('sans')">&#129518; Sans caméra<small>Calculateur seul</small></button>
 </div>
 <p class="anote" data-en="The &lt;b&gt;With camera&lt;/b&gt; mode requires &lt;b&gt;two Android phones&lt;/b&gt;: the shooter's phone, and a second one placed near the target in &lt;b&gt;Camera phone&lt;/b&gt; mode.">Le mode <b>Avec caméra</b> nécessite <b>deux téléphones Android</b> : celui du tireur, et un second posé près de la cible en mode <b>Téléphone caméra</b>.</p>
-<div class="aver">v98</div>
+<div class="aver">v100</div>
 </div></div>
 <div id="zModal" class="modal" hidden><div class="box"><h3>Valider le zéro</h3>
 <p id="zMArme"></p>
@@ -798,7 +810,7 @@ table{font-family:var(--mono)}
 <button class="big pri" style="width:100%;margin-top:12px" onclick="vsFin()">&#10003; C'est bon, je tire</button></div>
 </div></div>
 <div id="demar" class="modal demar" hidden><div class="box">
-<div id="dm1"><h3>Distant Eye · Calculateur balistique<br><span style="color:var(--txt);letter-spacing:0;text-transform:none;font-size:15px">Comment utilises-tu l'appli ?</span></h3>
+<div id="dm1"><h3><span class="nom2">Distant <span>Eye</span></span> · Calculateur balistique<br><span style="color:var(--txt);letter-spacing:0;text-transform:none;font-size:15px">Comment utilises-tu l'appli ?</span></h3>
 <div class="menu">
 <button class="ok" data-m="tir" onclick="choixMode('tir')"><b>&#127919;</b><span>Tireur, avec téléphone caméra<small>Les impacts sont détectés sur la photo, analysés et appris</small></span></button>
 <button class="live" data-m="sans" onclick="choixMode('sans')"><b>&#129518;</b><span>Tireur, sans téléphone caméra<small>Calculateur seul : tu indiques les clics réellement réglés et il apprend</small></span></button>
@@ -816,14 +828,16 @@ table{font-family:var(--mono)}
 <button class="big pri" onclick="viser()">&#129517; Viser la cible</button>
 <div class="btns"><button onclick="etape(2)">&#8592; Retour</button><button id="dN3" onclick="finDemar()">Passer</button></div></div>
 </div></div>
-<footer>DISTANT EYE · CALCULATEUR BALISTIQUE v97</footer>
+<footer><span class="nom2">DISTANT <span>EYE</span></span> · CALCULATEUR BALISTIQUE <span id="fVer">v100</span></footer>
 </div>
 <script>
 // ===== Moteur balistique + apprentissage =====
 const G7=[[0,.1198],[.5,.1197],[.7,.1215],[.8,.1242],[.85,.1266],[.9,.1368],[.95,.166],[.975,.2054],[1,.2993],[1.025,.3803],[1.05,.4015],[1.1,.4034],[1.2,.3884],[1.3,.3732],[1.5,.344],[1.8,.3086],[2,.2888],[2.5,.2471],[3,.2156],[4,.18]];
 const G1=[[0,.2629],[.5,.2032],[.7,.2165],[.8,.2546],[.9,.3415],[.95,.3803],[1,.4805],[1.05,.5883],[1.1,.6393],[1.2,.6621],[1.3,.6505],[1.5,.6129],[1.8,.5551],[2,.5197],[2.5,.4547],[3,.4048],[4,.35]];
 const TREF=15,DAY=864e5;
-function cdx(t,m){if(m>=t[t.length-1][0])return t[t.length-1][1];for(let i=1;i<t.length;i++)if(m<t[i][0]){const[a,b]=t[i-1],[c,d]=t[i];return b+(d-b)*(m-a)/(c-a)}}
+// v99 : même segment et même calcul qu'avant, mais on repart du segment précédent (la vitesse varie peu d'un pas à l'autre) au lieu de parcourir la table
+const CDXH=new Map();
+function cdx(t,m){const n=t.length;if(m>=t[n-1][0])return t[n-1][1];let h=CDXH.get(t)|0;if(!(h>=1&&h<n&&(h===1||t[h-1][0]<=m)&&m<t[h][0])){h=1;while(h<n&&!(m<t[h][0]))h++;if(h>=n)return undefined;CDXH.set(t,h)}const[a,b]=t[h-1],[c,d]=t[h];return b+(d-b)*(m-a)/(c-a)}
 // Densite de l'air humide (kg/m3) : T en degres C, P pression au stand en hPa, RH en %
 function rhoAir(T,P,RH){const Tk=T+273.15,ps=6.1078*Math.pow(10,7.5*T/(T+237.3)),pv=Math.max(0,Math.min(100,RH||0))/100*ps,pd=P-pv;return pd*100/(287.058*Tk)+pv*100/(461.495*Tk)}
 function sosAir(T){return 331.3*Math.sqrt(1+T/273.15)}
@@ -831,11 +845,15 @@ function trajV(w,a,c,el,dmax,v0){const rho=rhoAir(c.T,c.P,c.RH),so=sosAir(c.T),t
  let x=0,y=-w.sh/100,vx=v0*Math.cos(el),vy=v0*Math.sin(el),t=0,dt=.0005,pts=[],n=0;
  while(n<=dmax&&t<25){while(x>=n&&n<=dmax){pts[n]={y,t};n++}const v=Math.hypot(vx,vy),ad=rho*v*v*cdx(tab,v/so)*k;vx-=ad*vx/v*dt;vy-=(ad*vy/v+9.80665)*dt;x+=vx*dt;y+=vy*dt;t+=dt}
  return pts}
-function zeroV(w,a,c,v0){let lo=-.01,hi=.03;for(let i=0;i<36;i++){const m=(lo+hi)/2,p=trajV(w,a,c,m,w.zero,v0)[w.zero];if(p&&p.y>0)hi=m;else lo=m}return(lo+hi)/2}
+// v99 : angle du zéro par la méthode de la sécante (3 à 5 trajectoires au lieu de 36) ; même racine, plus précise (la dichotomie s'arrêtait à ±3e-13 rad).
+// Si elle ne converge pas ou sort de l'intervalle d'origine, on revient à la dichotomie d'origine, inchangée.
+function zeroV(w,a,c,v0){const Y=m=>{const p=trajV(w,a,c,m,w.zero,v0)[w.zero];return p?p.y:NaN};let x0=0,y0=Y(x0),x1=.002,y1=Y(x1);
+ for(let i=0;i<10&&isFinite(y0)&&isFinite(y1);i++){if(y1===0)return x1;if(y1===y0)break;const x2=x1-y1*(x1-x0)/(y1-y0);if(!(x2>-.01&&x2<.03))break;x0=x1;y0=y1;x1=x2;y1=Y(x1);if(isFinite(y1)&&Math.abs(x1-x0)<1e-15)return x1}
+ let lo=-.01,hi=.03;for(let i=0;i<36;i++){const m=(lo+hi)/2,p=trajV(w,a,c,m,w.zero,v0)[w.zero];if(p&&p.y>0)hi=m;else lo=m}return(lo+hi)/2}
 // Conditions dans lesquelles le zero de l'arme a ete fait (par defaut : atmosphere standard, sans vent)
 function zeroCond(w){const z=w.zc||{};return{T:z.T??15,P:z.P??1013,RH:z.RH??50,cross:z.cross??0,date:z.date||null,set:!!w.zc}}
 const ZC=new Map();
-function zeroAng(w,a,zc,vz){const k=[w.sh,w.zero,a.bc,a.mod,zc.T,zc.P,zc.RH,vz.toFixed(4)].join('|');if(!ZC.has(k)){if(ZC.size>400)ZC.clear();ZC.set(k,zeroV(w,a,zc,vz))}return ZC.get(k)}
+function zeroAng(w,a,zc,vz){const k=[w.sh,w.zero,a.bc,a.mod,zc.T,zc.P,zc.RH,vz.toFixed(4)].join('|');if(!ZC.has(k)){if(ZC.size>20000)ZC.clear();/* v99 : 400 → 20000, comme VC */ZC.set(k,zeroV(w,a,zc,vz))}return ZC.get(k)}
 // Trajectoire relative au zero : angle de hausse fixe (regle dans les conditions du zero), ecart ramene a 0 a la distance du zero dans ces conditions
 // Munition du zero : si le zero a ete fait avec une autre munition, l'angle du canon est celui de cette munition-la
 let PBASE=false;
@@ -1589,7 +1607,7 @@ function rFusion(x,y,k,pxMax,pxMin){return Math.min(pxMax*SC,Math.max(pxMin,k*tr
 // v96 : nouveautés de détection, chacune débrayable dans les réglages (demande de Flo : les couper au stand sans attendre une version)
 const OPT96=['optRecal','optTrou','optRelire','optFluide'];
 function opt96(id){const e=$(id);return!e||e.checked}
-function memoOpt96(){fluideReset();try{localStorage.setItem('deOpt96',JSON.stringify(Object.fromEntries(OPT96.map(k=>[k,opt96(k)]))))}catch(e){}}
+function memoOpt96(){/* v100 (W2) : seule la case « Analyse fluide » repart à neuf ; les autres options s'appliquent à la photo suivante */let av=null;try{av=JSON.parse(localStorage.getItem('deOpt96')||'{}').optFluide}catch(e){}if((av==null?true:!!av)!==!!opt96('optFluide'))fluideReset();/* rien d'enregistré = case cochée par défaut */try{localStorage.setItem('deOpt96',JSON.stringify(Object.fromEntries(OPT96.map(k=>[k,opt96(k)]))))}catch(e){}}
 function chargerOpt96(){try{const o=JSON.parse(localStorage.getItem('deOpt96')||'{}');OPT96.forEach(k=>{if(k in o&&$(k))$(k).checked=!!o[k]})}catch(e){}}
 function dansTrouOn(){return opt96('optTrou')}
 // v96 : tir dans un trou déjà compté. Seul le croissant ajouté change entre les deux photos ; on cherche le disque de la taille d'un trou
@@ -1766,8 +1784,10 @@ function recevoir(d){if(d.type==='info'){if(/^⚠ Caméra/.test(d.txt||''))finAt
   await pause(0);/* v96 : l'écran respire */if(!ref||!calOk()){lastIm=im;rendu();return}
   let RA=null,modeA='écran',repli=null;const t0=performance.now();
   if(typeof fluideActif==='function'&&fluideActif()){try{RA=await analyseFluide(refIm,im,H,dx,dy,blobRecu,i0);modeA='fluide'}catch(e){RA=null;repli=String(e&&e.message||e).slice(0,160);fluideEchec(repli)}
-   if(RA&&RA.abandon){lastIm=im;rendu();return}}
-  if(!RA){RA=await analyseHR(refIm,im,H,dx,dy,async()=>{await pause(0);return!!ref&&calOk()});if(RA.abandon){lastIm=im;rendu();return}}
+   if(RA&&RA.abandon){lastIm=im;rendu();return}if(RA&&RA.refaire){RA=null;modeA='écran (option changée pendant l\'analyse)'}}
+  /* v100 (W13) : l'analyse à l'écran découpe depuis la même image décodée que le travailleur (ImageBitmap) : mêmes résultats dans les deux modes */
+  if(!RA){let bR=null,bI=null;try{bR=await createImageBitmap(refIm);bI=await createImageBitmap(blobRecu||im);bR.__id=refIm.__id;bI.__id=im.__id}catch(e){bR=bI=null}
+   try{RA=await analyseHR(bR||refIm,bI||im,H,dx,dy,async()=>{await pause(0);return!!ref&&calOk()})}finally{try{bR&&bR.close();bI&&bI.close()}catch(_){}}if(RA.abandon){lastIm=im;rendu();return}}
   analyseHR.info={mode:modeA,ms:Math.round(performance.now()-t0),repli:repli||undefined};
   if(RA.noHR)n=detecter(ref,g,W,H,dx,dy);else n=RA.n;
   ref=g;refIm=im;if(blobRecu)refBlob=blobRecu;else if(d.img)fetch(d.img).then(r=>r.blob()).then(b=>{refBlob=b;sauverReprise(true)}).catch(()=>{});let auto='';
@@ -1829,7 +1849,7 @@ async function analyseFluide(ra,im,H,dx,dy,blob,i0){const gen=fluide.gen,base={c
  let b=await createImageBitmap(blob||im),r=await fluideDemande(Object.assign({},base,{im:b}),[b]);
  if(r.besoinRef){const b1=await createImageBitmap(ra),b2=await createImageBitmap(blob||im);r=await fluideDemande(Object.assign({},base,{im:b2,ra:b1}),[b1,b2])}
  if(r.besoinRef)throw new Error('référence refusée');
- if(gen!==fluide.gen||!ref||!calOk())return{abandon:true};
+ if(!ref||!calOk())return{abandon:true};if(gen!==fluide.gen)return{refaire:true};/* v100 (W1) : option changée pendant l'analyse → la photo est refaite à l'écran, jamais jetée */
  const W2=r.etat;for(let k=0;k<i0&&k<impacts.length&&k<W2.impacts.length;k++){const o=impacts[k],w=W2.impacts[k];o.x=w.x;o.y=w.y;if('abs' in w)o.abs=w.abs;if(w.retire&&!o.retire){o.retire=w.retire;o.ex=true}}
  for(let k=i0;k<W2.impacts.length;k++)impacts.push(W2.impacts[k]);
  fantomes=W2.fantomes||[];cand0=W2.cand0||[];if(aim&&W2.aim){aim.x=W2.aim.x;aim.y=W2.aim.y}if(cal&&W2.cal&&W2.cal.q)cal.q=W2.cal.q;photoN=W2.photoN;
@@ -2284,6 +2304,8 @@ function modeTap(m){if(m==='cal'||m==='vis'||m==='visdel'){zoomVue(0);zoneCentre
 async function ajouterImpact(p){const bloque=()=>PREP.on?'Termine d\'abord la préparation (« Valider ») : les impacts se comptent ensuite.':nAnalyses>0?'Analyse d\'une photo en cours : attends la fin pour ajouter un impact.':null;
  if(bloque())return status(bloque());if(!calOk()||!dansPoly(cal.q,p.x,p.y))return status('Touche un point DANS la feuille : seuls les impacts dans la feuille comptent.');
  // v97 : le point touché est posé sur le trou visible le plus proche (sinon la persistance pourrait le recompter à côté)
+ {const mm=(u,v)=>{try{const A=imgVersCm(u),B=imgVersCm(v);return A&&B?Math.hypot(A.x-B.x,A.y-B.y)*10:1e9}catch(e){return 1e9}},dj=impacts.find(q=>!q.ex&&mm(q,p)<.5*calibreMm());/* v100 (W4) : à moins d'½ calibre d'un impact compté */
+  if(dj&&!confirm('Un impact est déjà compté ici (n°'+(impacts.indexOf(dj)+1)+'). Ajouter quand même un 2e tir dans le même trou ?'))return status('Rien ajouté : l\'impact n°'+(impacts.indexOf(dj)+1)+' est déjà compté à cet endroit.')}
  let a=null;try{a=await aimanter(p)}catch(e){a=null}if(a&&!dansPoly(cal.q,a.x,a.y))a=null;if(bloque())return status(bloque());
  const i0=impacts.length,q={x:a?a.x:p.x,y:a?a.y:p.y,ph:photoN,src:'m',man:true};if(a){q.aimante=+a.dep.toFixed(1);q.tap={x:+p.x.toFixed(1),y:+p.y.toFixed(1)}}impacts.push(q);
  if(!serieOn)ouvrirSerie(enAttente&&Date.now()-enAttente.t<15*60e3&&enAttente.i0<i0?enAttente.i0:i0,true);/* comme un impact détecté « sûr » */
@@ -2465,7 +2487,7 @@ function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d
 // une sauvegarde qui échoue (stockage du navigateur plein) est signalée une fois, au lieu d'être perdue sans bruit
 let lsAlerte=false;
 function lsSet(k,v){if(!INSTANCE_OK)return;/* v92 : un onglet arrêté n'écrit plus rien */try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(lsAlerte)return;lsAlerte=true;const m='⚠ Enregistrement impossible : le stockage du navigateur est plein. Les dernières modifications seront perdues à la fermeture. Exporte une sauvegarde (carte « Sauvegarde des données ») puis libère de la place.';try{$('err').textContent=m}catch(x){}try{status(m)}catch(x){}}}
-var MODE=lsGet('deMode',null),APPV='v98',INSTANCE_OK=true;
+var MODE=lsGet('deMode',null),APPV='v100',INSTANCE_OK=true;
 const nz=(x,n)=>{const s=x.toFixed(n);return +s===0?(0).toFixed(n):s},fx=(x,n)=>{const s=nz(x,n);return(+s>0?'+':'')+s};
 const CIBLES_DEFAUT=[
  {id:'c50',name:'C50',w:53,h:53,zones:[{n:'Visuel',x:26.5,y:26.5,d:20}]},
@@ -2529,10 +2551,10 @@ async function viser(){const info=$('azInfo');info.textContent='Tiens le télép
  try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function')await DeviceOrientationEvent.requestPermission()}catch(e){}
  const S=[],ev='ondeviceorientationabsolute' in window?'deviceorientationabsolute':'deviceorientation';
  const h=e=>{let d=null;if(e.webkitCompassHeading!=null)d=e.webkitCompassHeading;else if(e.alpha!=null&&(e.absolute||ev=='deviceorientationabsolute'))d=(360-e.alpha)%360;if(d!=null)S.push(d)};
- window.addEventListener(ev,h);setTimeout(()=>{window.removeEventListener(ev,h);
+ window.addEventListener(ev,h);const t0=Date.now(),fin=()=>{/* v100 : un capteur lent a jusqu'à 5 s (fini dès 2,5 s si les mesures sont là) */if(S.length<3&&Date.now()-t0<5000)return setTimeout(fin,250);window.removeEventListener(ev,h);
   if(S.length<3){info.textContent='Boussole indisponible sur ce téléphone : saisis l\'azimut à la main.';return}
   let sx=0,sy=0;S.forEach(d=>{sx+=Math.cos(d*Math.PI/180);sy+=Math.sin(d*Math.PI/180)});const m=(Math.atan2(sy,sx)*180/Math.PI+360)%360;
-  azGot=Date.now();$('cAz').value=Math.round(m);info.textContent='Azimut enregistré : '+Math.round(m)+'° ('+S.length+' mesures). Éloigne-toi des objets métalliques.';saveCond();majTout();verifierSeance()},2500)}
+  azGot=Date.now();$('cAz').value=Math.round(m);info.textContent='Azimut enregistré : '+Math.round(m)+'° ('+S.length+' mesures). Éloigne-toi des objets métalliques.';saveCond();majTout();verifierSeance()};setTimeout(fin,2500)}
 
 // ===== Profils : armes, munitions, cibles, lieux =====
 function curW(){return db.w.find(x=>x.id==$('selW').value)}
@@ -3120,7 +3142,7 @@ function basculer(id){const x=tousGroupes().find(x=>x.g.id==id);if(!x)return;con
 // Vider la liste « Dernières séries » : affichage seulement, les séries envoyées restent dans l'apprentissage
 function purgerListe(){if(!confirm('Vider les listes de tirs affichées (écran Tir et écran Calcul) ?\nC\'est seulement l\'affichage : les séries envoyées restent prises en compte par le calculateur (apprentissage inchangé).'))return;lsSet('deHistMasque',new Date().toISOString());majBarre();showLearn();flash('Listes vidées (apprentissage inchangé).')}
 function tabGroupes(L,heure){if(!L.length)return'<p class="small">Aucun groupement enregistré.</p>';
- return'<table class="rTab"><tr><th>Quand</th><th>Munition</th><th>m</th><th>Tirs</th><th>V/H cm</th><th></th></tr>'+L.map(({g,a})=>'<tr'+(envoye(g)?'':' class="off"')+'><td>'+(g.date.slice(0,10)==new Date().toISOString().slice(0,10)?hm(g.date):g.date.slice(8,10)+'/'+g.date.slice(5,7))+'</td><td>'+esc(a.name.slice(0,14))+(g.note?'<br><span class="small"><i>'+esc(g.note)+'</i></span>':'')+'</td><td>'+g.d+'</td><td>'+g.n+(g.size!=null?'<br><span class="small">'+g.size.toFixed(1)+' cm</span>':'')+'</td><td>'+fx(g.dy,1)+'<br>'+fx(g.dx,1)+'</td><td>'+inter(g)+'</td></tr>').join('')+'</table>'}
+ return'<div class="tdef"><table class="rTab"><tr><th>Quand</th><th>Munition</th><th>m</th><th>Tirs</th><th>V/H cm</th><th></th></tr>'+L.map(({g,a})=>'<tr'+(envoye(g)?'':' class="off"')+'><td>'+(g.date.slice(0,10)==new Date().toISOString().slice(0,10)?hm(g.date):g.date.slice(8,10)+'/'+g.date.slice(5,7))+'</td><td>'+esc(a.name.slice(0,14))+(g.note?'<br><span class="small"><i>'+esc(g.note)+'</i></span>':'')+'</td><td>'+g.d+'</td><td>'+g.n+(g.size!=null?'<br><span class="small">'+g.size.toFixed(1)+' cm</span>':'')+'</td><td>'+fx(g.dy,1)+'<br>'+fx(g.dx,1)+'</td><td>'+inter(g)+'</td></tr>').join('')+'</table></div>'/* v99 (K3) : cadre qui défile si l'écran est trop étroit */}
 // ===== Deux reglages toujours affiches : base (sans apprentissage) et optimise (avec) =====
 function clics(w,d,p){const uc=unitCm(w,d);return{kv:Math.round(-p.cm/uc/w.click),kh:Math.round(-p.drift/uc/w.click),mv:-p.cm/moaCm(d),mh:-p.drift/moaCm(d)}}
 function deuxReglages(w,a,c,d){const L=a&&a.learn,Ll=c&&c.loc&&c.loc.learn,dMax=L&&(L.vOk||L.vbOk)?(a.groups||[]).filter(g=>!g.ign&&!g.off&&!g.avantZero&&memeLunette(w,g)).reduce((m,g)=>Math.max(m,g.d),0):0;return{extrap:dMax&&d>1.3*dMax?dMax:0,b:clics(w,d,predictBase(w,a,c,d)),o:clics(w,d,predict(w,a,c,d)),appris:appris(a,c),cor:corMsg(w,a,c,d)+gyroMsg(w,a,c,d),
@@ -3197,7 +3219,7 @@ function clore(){if(!seanceActive())return;const H=lsGet('deHist',[]),L=tousGrou
  sess=null;lsSet('deSession',null);fermerAlerte();majSeance();majBarre()}
 // ===== Demarrage : mode d'utilisation, puis meteo et orientation (chaque etape peut etre passee) =====
 let dmT=null,dm0={};
-function appliquerMode(){document.body.dataset.mode=MODE||'';const L={tir:'avec caméra',sans:'sans caméra',cam:'téléphone caméra'};$('sub').textContent=APPV+(L[MODE]?' · '+L[MODE]:'');majBarre();
+function appliquerMode(){document.body.dataset.mode=MODE||'';const L={tir:'avec caméra',sans:'sans caméra',cam:'téléphone caméra'};$('sub').textContent=APPV+(L[MODE]?' · '+L[MODE]:'');if($('fVer'))$('fVer').textContent=APPV;/* v99 (K1) : pied de page = APPV */majBarre();
  $('tbC').hidden=MODE=='sans';$('tabs').hidden=MODE=='sans'||MODE=='cam'}
 function demarrage(){clearInterval(dmT);$('demar').hidden=false;etape(1);document.querySelectorAll('#dm1 button[data-m]').forEach(b=>b.classList.toggle('der',b.dataset.m==MODE))}
 function choixMode(m){if(m!==MODE&&bloqueSerie('changer de mode'))return;MODE=m;lsSet('deMode',m);if(m=='tir'){tourW=null;try{chargerTour()}catch(e){}}if(m=='cam')instLiberer();else verrouInstance();appliquerMode();if(m=='cam'){$('demar').hidden=true;tab('c');modeCamera();return}finDemar()}
