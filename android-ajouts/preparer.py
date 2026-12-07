@@ -28,13 +28,27 @@ def gradle(t):
 maj(G,gradle)
 A=[os.path.join(r,f) for r,_,F in os.walk('android/app/src/main/java') for f in F if f=='MainActivity.java'][0]
 def act(t):
-    t=t.replace('import com.getcapacitor.BridgeActivity;','import com.getcapacitor.BridgeActivity;\nimport android.os.Bundle;\nimport android.view.WindowManager;')
+    t=t.replace('import com.getcapacitor.BridgeActivity;','import com.getcapacitor.BridgeActivity;\nimport android.os.Bundle;\nimport android.view.WindowManager;\nimport android.view.View;\nimport android.view.ViewGroup;\nimport android.graphics.Color;\nimport androidx.core.graphics.Insets;\nimport androidx.core.view.ViewCompat;\nimport androidx.core.view.WindowCompat;\nimport androidx.core.view.WindowInsetsCompat;')
     return re.sub(r'public class MainActivity extends BridgeActivity \{\s*\}','''public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         // écran toujours allumé (téléphone caméra posé au stand, téléphone tireur entre deux tirs)
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        // la page ne passe plus sous la barre de notifications ni sous la barre de navigation :
+        // marges = hauteur exacte des barres du téléphone, fond sombre de l'accueil derrière, icônes des barres en clair
+        getWindow().getDecorView().setBackgroundColor(Color.parseColor("#06040d"));
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightStatusBars(false);
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightNavigationBars(false);
+        final View web = getBridge().getWebView();
+        ViewCompat.setOnApplyWindowInsetsListener(web, (v, ins) -> {
+            Insets b = ins.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
+            lp.setMargins(b.left, b.top, b.right, b.bottom);
+            v.setLayoutParams(lp);
+            return WindowInsetsCompat.CONSUMED;
+        });
+        ViewCompat.requestApplyInsets(web);
     }
 }''',t)
 maj(A,act)
