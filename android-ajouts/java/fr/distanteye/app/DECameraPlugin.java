@@ -332,7 +332,7 @@ public class DECameraPlugin extends Plugin {
                 }
                 if (d.has("zoom")) zoom = (float) d.getDouble("zoom");
                 if (d.has("x") && d.has("y")) { pointX = (float) d.getDouble("x"); pointY = (float) d.getDouble("y"); }
-                if (d.has("point") && !d.getBool("point", true)) { pointX = null; pointY = null; }
+                if (d.has("point") && !d.optBoolean("point", true)) { pointX = null; pointY = null; }
                 repeter();
                 JSObject r = new JSObject(); r.put("focus", focusM == null ? "auto" : String.valueOf(focusM)); r.put("ev", evPas); r.put("zoom", zoom);
                 call.resolve(r);
