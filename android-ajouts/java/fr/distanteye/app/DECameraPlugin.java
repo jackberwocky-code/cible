@@ -72,7 +72,9 @@ public class DECameraPlugin extends Plugin {
     private volatile long dernier = 0;
     private int fpsMax = 10, qualite = 70;
     // réglages en cours
-    private Float focusM = null;          // null = mise au point automatique continue
+    private Float focusDpt = null;        // null = mise au point automatique continue ; sinon distance en dioptries (unité de l'objectif)
+    private boolean afUnique = false;     // mise au point automatique ponctuelle (puis blocage)
+    private PluginCall afEnCours = null, demarrageEnCours = null;
     private int evPas = 0;
     private float zoom = 1f;
     private Float pointX = null, pointY = null;
@@ -172,6 +174,7 @@ public class DECameraPlugin extends Plugin {
         fpsMax = call.getInt("fps", 10);
         qualite = call.getInt("qualite", 70);
         h.post(() -> {
+            if (demarrageEnCours != null && demarrageEnCours != call) { try { demarrageEnCours.reject("Ouverture remplacée par une plus récente"); } catch (Exception x) {} demarrageEnCours = null; }
             fermer();
             try {
                 String cid = id;
@@ -193,12 +196,13 @@ public class DECameraPlugin extends Plugin {
                 jpeg = ImageReader.newInstance(sj.getWidth(), sj.getHeight(), ImageFormat.JPEG, 2);
                 apercu.setOnImageAvailableListener(this::imageApercu, h);
                 jpeg.setOnImageAvailableListener(this::imagePhoto, h);
-                focusM = null; evPas = 0; zoom = 1f; pointX = null; pointY = null;
+                focusDpt = null; afUnique = false; evPas = 0; zoom = 1f; pointX = null; pointY = null;
                 final int n = ++ouvertureN;
+                demarrageEnCours = call;
                 final Size fa = sa, fj = sj;
                 cm.openCamera(camId, new CameraDevice.StateCallback() {
                     @Override public void onOpened(CameraDevice d) {
-                        if (n != ouvertureN) { d.close(); return; }
+                        if (n != ouvertureN) { d.close(); try { call.reject("Ouverture remplacée par une plus récente"); } catch (Exception x) {} return; }
                         dev = d;
                         try { session(call, fa, fj); } catch (Exception e) { call.reject("Session caméra impossible : " + e.getMessage()); }
                     }
@@ -221,6 +225,7 @@ public class DECameraPlugin extends Plugin {
                 r.put("photoLargeur", sj.getWidth()); r.put("photoHauteur", sj.getHeight());
                 r.put("rotation", rotation());
                 r.put("caps", capacites());
+                if (demarrageEnCours == call) demarrageEnCours = null;
                 call.resolve(r);
             }
             @Override public void onConfigureFailed(CameraCaptureSession s) { call.reject("Configuration de la caméra refusée (objectif non utilisable ainsi)"); }
@@ -269,11 +274,12 @@ public class DECameraPlugin extends Plugin {
         b.set(CaptureRequest.CONTROL_MODE, CaptureRequest.CONTROL_MODE_AUTO);
         b.set(CaptureRequest.CONTROL_AE_MODE, CaptureRequest.CONTROL_AE_MODE_ON);
         b.set(CaptureRequest.CONTROL_AE_EXPOSURE_COMPENSATION, evPas);
-        if (focusM == null) b.set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE);
+        if (afUnique) b.set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_AUTO);
+        else if (focusDpt == null) b.set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE);
         else {
             b.set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_OFF);
             Float mf = car.get(CameraCharacteristics.LENS_INFO_MINIMUM_FOCUS_DISTANCE);
-            float dpt = focusM <= 0 || Float.isInfinite(focusM) ? 0f : 1f / focusM;
+            float dpt = Math.max(0f, focusDpt);
             if (mf != null) dpt = Math.min(dpt, mf);
             b.set(CaptureRequest.LENS_FOCUS_DISTANCE, dpt);
         }
@@ -325,7 +331,8 @@ public class DECameraPlugin extends Plugin {
         final JSObject d = call.getData();
         h.post(() -> {
             try {
-                if (d.has("focus")) { Object f = d.get("focus"); if (f == null || "auto".equals(String.valueOf(f)) || JSObject.NULL.equals(f)) focusM = null; else { double v = d.getDouble("focus"); focusM = v <= 0 ? Float.POSITIVE_INFINITY : (float) v; } }
+                if (d.has("focus")) { Object f = d.get("focus"); if (f == null || "auto".equals(String.valueOf(f)) || JSObject.NULL.equals(f)) focusDpt = null; else { double v = d.getDouble("focus"); focusDpt = v <= 0 ? 0f : (float) (1.0 / v); } afUnique = false; }
+                if (d.has("dpt")) { focusDpt = (float) Math.max(0, d.getDouble("dpt")); afUnique = false; }
                 if (d.has("ev")) {
                     Rational st = car.get(CameraCharacteristics.CONTROL_AE_COMPENSATION_STEP); Range<Integer> ev = car.get(CameraCharacteristics.CONTROL_AE_COMPENSATION_RANGE);
                     if (st != null && ev != null) evPas = Math.max(ev.getLower(), Math.min(ev.getUpper(), (int) Math.round(d.getDouble("ev") / st.doubleValue())));
@@ -334,9 +341,47 @@ public class DECameraPlugin extends Plugin {
                 if (d.has("x") && d.has("y")) { pointX = (float) d.getDouble("x"); pointY = (float) d.getDouble("y"); }
                 if (d.has("point") && !d.optBoolean("point", true)) { pointX = null; pointY = null; }
                 repeter();
-                JSObject r = new JSObject(); r.put("focus", focusM == null ? "auto" : String.valueOf(focusM)); r.put("ev", evPas); r.put("zoom", zoom);
+                JSObject r = new JSObject(); r.put("focus", focusDpt == null ? "auto" : String.valueOf(focusDpt)); r.put("dpt", focusDpt == null ? -1 : focusDpt); r.put("ev", evPas); r.put("zoom", zoom);
                 call.resolve(r);
             } catch (Exception e) { call.reject("Réglage refusé : " + e.getMessage()); }
+        });
+    }
+
+    // ---------- mise au point automatique ponctuelle, puis blocage ----------
+    // l'autofocus du téléphone fait le point sur le point visé (méthode fiable, celle de l'appareil photo de Samsung) ; la distance
+    // trouvée est relue et gardée : la mise au point ne bouge plus ensuite (tirs, lumière qui change, etc.)
+    @PluginMethod
+    public void autofocus(PluginCall call) {
+        final float x = call.getFloat("x", .5f), y = call.getFloat("y", .5f);
+        h.post(() -> {
+            if (dev == null || ses == null) { call.reject("Caméra fermée"); return; }
+            if (afEnCours != null) { try { afEnCours.reject("Remplacée"); } catch (Exception e) {} }
+            afEnCours = call; pointX = x; pointY = y; afUnique = true; focusDpt = null;
+            final long t0 = System.currentTimeMillis();
+            CameraCaptureSession.CaptureCallback suivi = new CameraCaptureSession.CaptureCallback() {
+                @Override public void onCaptureCompleted(CameraCaptureSession s, CaptureRequest rq, TotalCaptureResult res) {
+                    if (afEnCours != call) return;
+                    Integer st = res.get(android.hardware.camera2.CaptureResult.CONTROL_AF_STATE);
+                    Float fd = res.get(android.hardware.camera2.CaptureResult.LENS_FOCUS_DISTANCE);
+                    boolean fini = st != null && (st == CameraMetadata.CONTROL_AF_STATE_FOCUSED_LOCKED || st == CameraMetadata.CONTROL_AF_STATE_NOT_FOCUSED_LOCKED);
+                    boolean trop = System.currentTimeMillis() - t0 > 4000;
+                    if (!fini && !trop) return;
+                    afEnCours = null; afUnique = false; focusDpt = fd != null ? fd : focusDpt;
+                    try { repeter(); } catch (Exception e) {}
+                    JSObject o = new JSObject();
+                    o.put("ok", st != null && st == CameraMetadata.CONTROL_AF_STATE_FOCUSED_LOCKED);
+                    o.put("etat", st == null ? -1 : st); o.put("dpt", focusDpt == null ? -1 : focusDpt); o.put("delai", System.currentTimeMillis() - t0);
+                    call.resolve(o);
+                }
+            };
+            try {
+                CaptureRequest.Builder b = dev.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
+                b.addTarget(apercu.getSurface()); appliquer(b);
+                ses.setRepeatingRequest(b.build(), suivi, h);
+                b.set(CaptureRequest.CONTROL_AF_TRIGGER, CaptureRequest.CONTROL_AF_TRIGGER_START);
+                ses.capture(b.build(), suivi, h);
+            } catch (Exception e) { afEnCours = null; afUnique = false; call.reject("Mise au point impossible : " + e.getMessage()); }
+            h.postDelayed(() -> { if (afEnCours == call) { afEnCours = null; afUnique = false; try { repeter(); } catch (Exception e) {} call.reject("Pas de mise au point en 5 s"); } }, 5000);
         });
     }
 
