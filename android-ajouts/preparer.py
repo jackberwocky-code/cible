@@ -32,6 +32,7 @@ def act(t):
     return re.sub(r'public class MainActivity extends BridgeActivity \{\s*\}','''public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(DECameraPlugin.class); // module caméra natif (étape 2)
         super.onCreate(savedInstanceState);
         // écran toujours allumé (téléphone caméra posé au stand, téléphone tireur entre deux tirs)
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -58,5 +59,8 @@ RES='android/app/src/main/res'
 for f in glob.glob(RES+'/drawable*/splash.png'):os.remove(f)   # remplacé par drawable/splash.xml (fond + logo)
 for f in glob.glob(RES+'/mipmap-*/ic_launcher*'):os.remove(f)
 shutil.copytree('android-ajouts/res',RES,dirs_exist_ok=True)
+# module caméra natif (Java) à côté de MainActivity
+shutil.copytree('android-ajouts/java','android/app/src/main/java',dirs_exist_ok=True)
+print('module caméra natif ajouté')
 print('icône et écran de démarrage Distant Eye en place')
 print('Android prêt : version v%d'%V)
