@@ -1,0 +1,12 @@
+{
+  "name": "distant-eye",
+  "private": true,
+  "description": "Distant Eye : la page index.html emballée en appli Android (Capacitor). Même code que le site.",
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/share": "^7.0.0"
+  }
+}

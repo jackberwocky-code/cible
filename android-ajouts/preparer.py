@@ -1,0 +1,41 @@
+# Réglages du projet Android généré par « npx cap add android » (lancé par GitHub à chaque compilation) :
+# permission caméra, écran toujours allumé, numéro de version tiré de index.html, signature avec la clé chiffrée du dépôt.
+import os,re,sys
+V=int(os.environ['V'])
+def maj(p,f):
+    t=open(p,encoding='utf-8').read();n=f(t)
+    if n==t:sys.exit('rien changé dans '+p)
+    open(p,'w',encoding='utf-8').write(n)
+M='android/app/src/main/AndroidManifest.xml'
+maj(M,lambda t:t.replace('</manifest>','    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n</manifest>') if 'permission.CAMERA' not in t else t+' ')
+G='android/app/build.gradle'
+def gradle(t):
+    t=re.sub(r'versionCode \d+','versionCode %d'%V,t)
+    t=re.sub(r'versionName "[^"]*"','versionName "v%d"'%V,t)
+    sign='''    signingConfigs {
+        release {
+            storeFile file("distanteye.jks")
+            storePassword System.getenv("DE_CLE")
+            keyAlias "distanteye"
+            keyPassword System.getenv("DE_CLE")
+        }
+    }
+    buildTypes {'''
+    t=t.replace('    buildTypes {',sign,1)
+    t=re.sub(r'(release \{\s*\n\s*minifyEnabled false)',r'\1\n            signingConfig signingConfigs.release',t,1)
+    if 'signingConfig signingConfigs.release' not in t:sys.exit('bloc release introuvable dans build.gradle')
+    return t
+maj(G,gradle)
+A=[os.path.join(r,f) for r,_,F in os.walk('android/app/src/main/java') for f in F if f=='MainActivity.java'][0]
+def act(t):
+    t=t.replace('import com.getcapacitor.BridgeActivity;','import com.getcapacitor.BridgeActivity;\nimport android.os.Bundle;\nimport android.view.WindowManager;')
+    return re.sub(r'public class MainActivity extends BridgeActivity \{\s*\}','''public class MainActivity extends BridgeActivity {
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // écran toujours allumé (téléphone caméra posé au stand, téléphone tireur entre deux tirs)
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    }
+}''',t)
+maj(A,act)
+print('Android prêt : version v%d'%V)

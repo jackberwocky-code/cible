@@ -1,0 +1,6 @@
+
+# fichiers générés par la compilation de l appli
+node_modules/
+android/
+www/
+*.apk

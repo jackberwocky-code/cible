@@ -1,0 +1,7 @@
+{
+  "appId": "fr.distanteye.app",
+  "appName": "Distant Eye",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false, "captureInput": true }
+}

@@ -1,0 +1,48 @@
+# Compile l'appli Android à chaque nouvelle version de index.html et la publie dans « Releases ».
+# Lien fixe vers la dernière version : https://github.com/jackberwocky-code/cible/releases/latest/download/DistantEye.apk
+name: Appli Android
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'package.json', 'capacitor.config.json', 'android-ajouts/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: apk, cancel-in-progress: true }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clé de signature présente ?
+        env: { DE_CLE: '${{ secrets.DE_CLE }}' }
+        run: |
+          if [ -z "$DE_CLE" ]; then echo "::error::Secret DE_CLE absent : ajoute-le dans Settings > Secrets and variables > Actions"; exit 1; fi
+      - name: Version (lue dans index.html)
+        run: |
+          V=$(grep -o "APPV='v[0-9]*'" index.html | head -1 | grep -o '[0-9]*')
+          test -n "$V" && echo "V=$V" >> "$GITHUB_ENV" && echo "Version v$V"
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Projet Android
+        run: |
+          npm install --no-audit --no-fund
+          mkdir -p www && cp index.html www/
+          npx cap add android
+          python3 android-ajouts/preparer.py
+          npx cap sync android
+      - name: Clé de signature (déchiffrée)
+        env: { DE_CLE: '${{ secrets.DE_CLE }}' }
+        run: openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in android-ajouts/cle.jks.chiffre -out android/app/distanteye.jks -pass env:DE_CLE
+      - name: Compilation
+        env: { DE_CLE: '${{ secrets.DE_CLE }}' }
+        working-directory: android
+        run: ./gradlew --no-daemon assembleRelease && cp app/build/outputs/apk/release/app-release.apk ../DistantEye.apk
+      - name: Publication (Releases)
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          T="app-v$V"
+          if gh release view "$T" >/dev/null 2>&1; then gh release upload "$T" DistantEye.apk --clobber; gh release edit "$T" --latest
+          else gh release create "$T" DistantEye.apk --latest --title "Distant Eye v$V" --notes "Appli Android de Distant Eye v$V (même code que la page). Installer : télécharger DistantEye.apk sur le téléphone."; fi
