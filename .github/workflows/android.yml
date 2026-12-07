@@ -33,9 +33,16 @@ jobs:
           npx cap add android
           python3 android-ajouts/preparer.py
           npx cap sync android
-      - name: Clé de signature (déchiffrée)
+      - name: Clé de signature (créée à la 1re compilation avec le secret DE_CLE, gardée chiffrée dans le dépôt)
         env: { DE_CLE: '${{ secrets.DE_CLE }}' }
-        run: openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in android-ajouts/cle.jks.chiffre -out android/app/distanteye.jks -pass env:DE_CLE
+        run: |
+          if [ ! -f android-ajouts/cle.jks.chiffre ]; then
+            keytool -genkeypair -keystore cle.jks -alias distanteye -keyalg RSA -keysize 2048 -validity 36500 -storepass:env DE_CLE -keypass:env DE_CLE -dname "CN=Distant Eye, C=FR"
+            openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in cle.jks -out android-ajouts/cle.jks.chiffre -pass env:DE_CLE && rm cle.jks
+            git config user.name "github-actions" && git config user.email "github-actions@users.noreply.github.com"
+            git add android-ajouts/cle.jks.chiffre && git commit -m "Clé de signature de l'appli (chiffrée) [skip ci]" && git push
+          fi
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in android-ajouts/cle.jks.chiffre -out android/app/distanteye.jks -pass env:DE_CLE
       - name: Compilation
         env: { DE_CLE: '${{ secrets.DE_CLE }}' }
         working-directory: android
