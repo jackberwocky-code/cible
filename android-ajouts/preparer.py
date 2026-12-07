@@ -38,4 +38,11 @@ def act(t):
     }
 }''',t)
 maj(A,act)
+# icône (logo Distant Eye) et écran de démarrage : les images de android-ajouts/res remplacent celles de Capacitor
+import shutil,glob
+RES='android/app/src/main/res'
+for f in glob.glob(RES+'/drawable*/splash.png'):os.remove(f)   # remplacé par drawable/splash.xml (fond + logo)
+for f in glob.glob(RES+'/mipmap-*/ic_launcher*'):os.remove(f)
+shutil.copytree('android-ajouts/res',RES,dirs_exist_ok=True)
+print('icône et écran de démarrage Distant Eye en place')
 print('Android prêt : version v%d'%V)

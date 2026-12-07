@@ -1,0 +1,1 @@
+- 07/12 ~17:20 v105 : Flo trouvait le bouton d'installation « très moche » → pastille discrète centrée sous la note de l'accueil (icône dessinée, lettres espacées), mise à jour = pastille jaune « Mettre à jour · vNNN ». c_appli 12/12, affichage 25/25. Poussée (compilation APK app-v105 lancée).
