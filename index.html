@@ -489,7 +489,7 @@ header{position:relative;overflow-x:clip}
 <circle cx="60" cy="60" r="5.5" stroke="#ff2a6d" stroke-width="2.2"/>
 <path d="M60 37V49M60 71V83M37 60H49M71 60H83" stroke="#fff" stroke-width="1.6"/>
 </g></svg>
-<div><h1>Distant <span>Eye</span></h1><div class="h2">Calculateur balistique</div><small id="sub">v107</small></div>
+<div><h1>Distant <span>Eye</span></h1><div class="h2">Calculateur balistique</div><small id="sub">v108</small></div>
 <button class="home" onclick="accueil()">Mode</button>
 </header>
 <div id="connexion" class="card tirOnly"><h3>Connexion</h3>
@@ -811,7 +811,7 @@ header{position:relative;overflow-x:clip}
 </div>
 <p class="anote" data-en="The &lt;b&gt;With camera&lt;/b&gt; mode requires &lt;b&gt;two Android phones&lt;/b&gt;: the shooter's phone, and a second one placed near the target in &lt;b&gt;Camera phone&lt;/b&gt; mode.">Le mode <b>Avec caméra</b> nécessite <b>deux téléphones Android</b> : celui du tireur, et un second posé près de la cible en mode <b>Téléphone caméra</b>.</p>
 <div class="apkz"><a id="apkLien" class="apk" hidden href="https://github.com/jackberwocky-code/cible/releases/latest/download/DistantEye.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Appli Android</span></a><button id="majAppli" class="apk maj" hidden></button></div>
-<div class="aver">v107</div>
+<div class="aver">v108</div>
 </div></div>
 <div id="zModal" class="modal" hidden><div class="box"><h3>Valider le zéro</h3>
 <p id="zMArme"></p>
@@ -853,7 +853,7 @@ header{position:relative;overflow-x:clip}
 <button class="big pri" onclick="viser()">&#129517; Viser la cible</button>
 <div class="btns"><button onclick="etape(2)">&#8592; Retour</button><button id="dN3" onclick="finDemar()">Passer</button></div></div>
 </div></div>
-<footer><span class="nom2">DISTANT <span>EYE</span></span> · CALCULATEUR BALISTIQUE <span id="fVer">v107</span></footer>
+<footer><span class="nom2">DISTANT <span>EYE</span></span> · CALCULATEUR BALISTIQUE <span id="fVer">v108</span></footer>
 </div>
 <script>
 // ===== v106 : module caméra natif (appli Android, étape 2) =====
@@ -2646,7 +2646,7 @@ function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d
 // une sauvegarde qui échoue (stockage du navigateur plein) est signalée une fois, au lieu d'être perdue sans bruit
 let lsAlerte=false;
 function lsSet(k,v){if(!INSTANCE_OK)return;/* v92 : un onglet arrêté n'écrit plus rien */try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(lsAlerte)return;lsAlerte=true;const m='⚠ Enregistrement impossible : le stockage du navigateur est plein. Les dernières modifications seront perdues à la fermeture. Exporte une sauvegarde (carte « Sauvegarde des données ») puis libère de la place.';try{$('err').textContent=m}catch(x){}try{status(m)}catch(x){}}}
-var MODE=lsGet('deMode',null),APPV='v107',INSTANCE_OK=true;
+var MODE=lsGet('deMode',null),APPV='v108',INSTANCE_OK=true;
 const nz=(x,n)=>{const s=x.toFixed(n);return +s===0?(0).toFixed(n):s},fx=(x,n)=>{const s=nz(x,n);return(+s>0?'+':'')+s};
 const CIBLES_DEFAUT=[
  {id:'c50',name:'C50',w:53,h:53,zones:[{n:'Visuel',x:26.5,y:26.5,d:20}]},
@@ -3513,7 +3513,10 @@ function exporterDonnees(){const cles={};clesSauvees().forEach(k=>cles[k]=localS
 async function importerDonnees(f){if(!f||bloqueSerie('restaurer une sauvegarde'))return;let o;try{o=JSON.parse(await f.text())}catch(e){return majSauvInfo('⚠ Ce fichier n\'est pas une sauvegarde Distant Eye lisible : rien n\'a été modifié.')}
  if(!o||o.app!=='Distant Eye'||o.type!=='sauvegarde'||!o.cles||typeof o.cles!=='object')return majSauvInfo('⚠ Ce fichier n\'est pas une sauvegarde Distant Eye : rien n\'a été modifié.');
  const K=Object.keys(o.cles).filter(k=>SAUV_CLE.test(k)&&!SAUV_EXCLUES.includes(k)&&typeof o.cles[k]==='string');
- try{K.forEach(k=>JSON.parse(o.cles[k]));const b=JSON.parse(o.cles.balDB||'null');if(!b||!Array.isArray(b.w)||!Array.isArray(b.a))throw 0}catch(e){return majSauvInfo('⚠ Sauvegarde incomplète ou abîmée : rien n\'a été modifié.')}
+ /* v108 (bug du 08/12) : seule la liste des armes et munitions est exigée ; les autres réglages sont remis tels qu'ils ont été sauvés
+    (avant : un seul ancien réglage en texte brut, laissé par une version précédente, faisait refuser toute la sauvegarde) */
+ {let b=null;try{b=JSON.parse(o.cles.balDB||'null')}catch(e){b=undefined}
+  if(!b||!Array.isArray(b.w)||!Array.isArray(b.a))return majSauvInfo(b!==null?'⚠ Sauvegarde abîmée : la liste des armes et munitions est illisible. Rien n\'a été modifié.':'⚠ Ce fichier ne contient pas la liste des armes et munitions (sauvegarde vide ou d\'une autre appli). Rien n\'a été modifié.')}
  const r=o.resume||{},dt=new Date(o.date);
  if(!confirm('Restaurer la sauvegarde du '+(isNaN(dt)?'?':dt.toLocaleString('fr-FR'))+' ('+(o.v||'?')+') : '+(r.armes??'?')+' arme(s), '+(r.munitions??'?')+' munition(s), '+(r.groupements??'?')+' groupement(s) ?\n\nToutes les données actuelles de ce téléphone seront remplacées. Pour pouvoir revenir en arrière, exporte d\'abord une sauvegarde des données actuelles.'))return;
  const avant={};clesSauvees().forEach(k=>avant[k]=localStorage.getItem(k));
