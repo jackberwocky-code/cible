@@ -77,7 +77,8 @@ public class DECameraPlugin extends Plugin {
     private PluginCall afEnCours = null, demarrageEnCours = null;
     private int evPas = 0;
     private float zoom = 1f;
-    private Float pointX = null, pointY = null;
+    private Float pointX = null, pointY = null, zoneL = null, zoneH = null; // point visé (centre) et taille de la zone (fractions de l'image affichée)
+    private int[] derniereZone = null;
     private PluginCall photoEnCours = null;
     private int ouvertureN = 0;
 
@@ -293,9 +294,13 @@ public class DECameraPlugin extends Plugin {
             // point donné dans l'image affichée (tournée) → repère du capteur
             float u = pointX, v = pointY, su, sv; int r = rotation();
             if (r == 90) { su = v; sv = 1 - u; } else if (r == 270) { su = 1 - v; sv = u; } else if (r == 180) { su = 1 - u; sv = 1 - v; } else { su = u; sv = v; }
-            int rw = actif.width() / 8, rh = actif.height() / 8;
+            // taille de la zone : celle demandée (la feuille), sinon 1/8 de l'image ; image affichée tournée de 90° → largeur et hauteur échangées
+            float zl = zoneL != null ? zoneL : .125f, zh = zoneH != null ? zoneH : .125f;
+            if (r == 90 || r == 270) { float tmp = zl; zl = zh; zh = tmp; }
+            int rw = Math.max(16, Math.round(Math.min(1f, zl) * actif.width())), rh = Math.max(16, Math.round(Math.min(1f, zh) * actif.height()));
             int cx = actif.left + Math.round(su * actif.width()), cy = actif.top + Math.round(sv * actif.height());
             int x0 = Math.max(actif.left, Math.min(actif.right - rw, cx - rw / 2)), y0 = Math.max(actif.top, Math.min(actif.bottom - rh, cy - rh / 2));
+            derniereZone = new int[] { x0, y0, rw, rh, actif.width(), actif.height() };
             MeteringRectangle[] mr = { new MeteringRectangle(x0, y0, rw, rh, MeteringRectangle.METERING_WEIGHT_MAX - 1) };
             Integer naf = car.get(CameraCharacteristics.CONTROL_MAX_REGIONS_AF), nae = car.get(CameraCharacteristics.CONTROL_MAX_REGIONS_AE);
             if (naf != null && naf > 0) b.set(CaptureRequest.CONTROL_AF_REGIONS, mr);
@@ -352,11 +357,11 @@ public class DECameraPlugin extends Plugin {
     // trouvée est relue et gardée : la mise au point ne bouge plus ensuite (tirs, lumière qui change, etc.)
     @PluginMethod
     public void autofocus(PluginCall call) {
-        final float x = call.getFloat("x", .5f), y = call.getFloat("y", .5f);
+        final float x = call.getFloat("x", .5f), y = call.getFloat("y", .5f), zl = call.getFloat("l", .125f), zh = call.getFloat("h", .125f);
         h.post(() -> {
             if (dev == null || ses == null) { call.reject("Caméra fermée"); return; }
             if (afEnCours != null) { try { afEnCours.reject("Remplacée"); } catch (Exception e) {} }
-            afEnCours = call; pointX = x; pointY = y; afUnique = true; focusDpt = null;
+            afEnCours = call; pointX = x; pointY = y; zoneL = zl; zoneH = zh; afUnique = true; focusDpt = null;
             final long t0 = System.currentTimeMillis();
             CameraCaptureSession.CaptureCallback suivi = new CameraCaptureSession.CaptureCallback() {
                 @Override public void onCaptureCompleted(CameraCaptureSession s, CaptureRequest rq, TotalCaptureResult res) {
@@ -371,6 +376,8 @@ public class DECameraPlugin extends Plugin {
                     JSObject o = new JSObject();
                     o.put("ok", st != null && st == CameraMetadata.CONTROL_AF_STATE_FOCUSED_LOCKED);
                     o.put("etat", st == null ? -1 : st); o.put("dpt", focusDpt == null ? -1 : focusDpt); o.put("delai", System.currentTimeMillis() - t0);
+                    // zone réellement visée, en fractions du capteur (contrôle : doit tomber sur la feuille)
+                    if (derniereZone != null) try { JSArray z = new JSArray(); for (int k = 0; k < 4; k++) z.put(derniereZone[k] / (double) (k % 2 == 0 ? derniereZone[4] : derniereZone[5])); o.put("zoneCapteur", z); o.put("rotation", rotation()); } catch (Exception e) { /* contrôle seulement */ }
                     call.resolve(o);
                 }
             };
