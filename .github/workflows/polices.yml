@@ -1,0 +1,31 @@
+# Récupère les polices officielles (Google Fonts, licence OFL) dans polices/ pour les intégrer à la page.
+name: Polices
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/polices.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  polices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Télécharger
+        run: |
+          mkdir -p polices && cd polices
+          B=https://raw.githubusercontent.com/google/fonts/main/ofl
+          for f in sairacondensed/SairaCondensed-Bold.ttf sairacondensed/SairaCondensed-SemiBold.ttf sairacondensed/OFL.txt \
+                   ibmplexsans/OFL.txt sharetechmono/ShareTechMono-Regular.ttf sharetechmono/OFL.txt; do
+            d=$(dirname $f); mkdir -p $d; curl -fsSL -o $f "$B/$f"; done
+          # IBM Plex Sans : fichiers statiques du dépôt officiel d'IBM (le dépôt Google n'a qu'une version variable)
+          P=https://raw.githubusercontent.com/IBM/plex/master/packages/plex-sans/fonts/complete/ttf
+          curl -fsSL -o ibmplexsans/IBMPlexSans-Regular.ttf $P/IBMPlexSans-Regular.ttf || true
+          curl -fsSL -o ibmplexsans/IBMPlexSans-SemiBold.ttf $P/IBMPlexSans-SemiBold.ttf || true
+          if [ ! -s ibmplexsans/IBMPlexSans-Regular.ttf ]; then curl -fsSL -o "ibmplexsans/IBMPlexSans[wdth,wght].ttf" "$B/ibmplexsans/IBMPlexSans%5Bwdth,wght%5D.ttf"; fi
+          find . -type f -exec ls -la {} \;
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add polices && git commit -m "Polices Saira Condensed, IBM Plex Sans, Share Tech Mono (OFL)" && git push || echo "rien de nouveau"
