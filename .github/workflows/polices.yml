@@ -17,7 +17,8 @@ jobs:
           mkdir -p polices && cd polices
           B=https://raw.githubusercontent.com/google/fonts/main/ofl
           for f in sairacondensed/SairaCondensed-Bold.ttf sairacondensed/SairaCondensed-SemiBold.ttf sairacondensed/OFL.txt \
-                   ibmplexsans/OFL.txt sharetechmono/ShareTechMono-Regular.ttf sharetechmono/OFL.txt; do
+                   ibmplexsans/OFL.txt sharetechmono/ShareTechMono-Regular.ttf sharetechmono/OFL.txt \
+                   michroma/Michroma-Regular.ttf michroma/OFL.txt; do
             d=$(dirname $f); mkdir -p $d; curl -fsSL -o $f "$B/$f"; done
           # IBM Plex Sans : fichiers statiques du dépôt officiel d'IBM (le dépôt Google n'a qu'une version variable)
           P=https://raw.githubusercontent.com/IBM/plex/master/packages/plex-sans/fonts/complete/ttf
