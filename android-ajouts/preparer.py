@@ -10,6 +10,9 @@ M='android/app/src/main/AndroidManifest.xml'
 maj(M,lambda t:t.replace('</manifest>','    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n</manifest>') if 'permission.CAMERA' not in t else t+' ')
 # v116 : localisation pour « Météo ici » (la WebView de Capacitor demande ces permissions à Android au 1er appel de la position)
 maj(M,lambda t:t.replace('</manifest>','    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />\n</manifest>') if 'ACCESS_FINE_LOCATION' not in t else t+' ')
+# v117 : photos enregistrées dans Documents/Distant Eye ; Android 10 et avant : permission d'écriture et stockage « ancien »
+maj(M,lambda t:t.replace('</manifest>','    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />\n</manifest>') if 'WRITE_EXTERNAL_STORAGE' not in t else t+' ')
+maj(M,lambda t:t.replace('<application','<application android:requestLegacyExternalStorage="true"',1) if 'requestLegacyExternalStorage' not in t else t+' ')
 G='android/app/build.gradle'
 def gradle(t):
     t=re.sub(r'versionCode \d+','versionCode %d'%V,t)
