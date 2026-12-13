@@ -1,5 +1,5 @@
 # Réglages du projet Android généré par « npx cap add android » (lancé par GitHub à chaque compilation) :
-# permission caméra, écran toujours allumé, numéro de version tiré de index.html, signature avec la clé chiffrée du dépôt.
+# permissions caméra et localisation, écran toujours allumé, numéro de version tiré de index.html, signature avec la clé chiffrée du dépôt.
 import os,re,sys
 V=int(os.environ['V'])
 def maj(p,f):
@@ -8,6 +8,8 @@ def maj(p,f):
     open(p,'w',encoding='utf-8').write(n)
 M='android/app/src/main/AndroidManifest.xml'
 maj(M,lambda t:t.replace('</manifest>','    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n</manifest>') if 'permission.CAMERA' not in t else t+' ')
+# v116 : localisation pour « Météo ici » (la WebView de Capacitor demande ces permissions à Android au 1er appel de la position)
+maj(M,lambda t:t.replace('</manifest>','    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />\n</manifest>') if 'ACCESS_FINE_LOCATION' not in t else t+' ')
 G='android/app/build.gradle'
 def gradle(t):
     t=re.sub(r'versionCode \d+','versionCode %d'%V,t)
