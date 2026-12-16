@@ -1,12 +1,12 @@
 {
   "name": "distant-eye",
   "private": true,
-  "description": "Distant Eye : la page index.html emballée en appli Android (Capacitor). Même code que le site.",
+  "description": "Distant Eye : la page index.html emballée en appli Android (Capacitor). Même code que le site. Versions figées (v118) : celles de la compilation v117 qui marche.",
   "dependencies": {
-    "@capacitor/android": "^7.0.0",
-    "@capacitor/cli": "^7.0.0",
-    "@capacitor/core": "^7.0.0",
-    "@capacitor/filesystem": "^7.0.0",
-    "@capacitor/share": "^7.0.0"
+    "@capacitor/android": "7.6.11",
+    "@capacitor/cli": "7.6.11",
+    "@capacitor/core": "7.6.11",
+    "@capacitor/filesystem": "7.1.9",
+    "@capacitor/share": "7.0.4"
   }
 }

@@ -29,6 +29,7 @@ jobs:
       - name: Projet Android
         run: |
           npm install --no-audit --no-fund
+          npm ls --depth=0   # versions réellement installées, visibles dans le journal
           mkdir -p www && cp index.html www/
           npx cap add android
           python3 android-ajouts/preparer.py
