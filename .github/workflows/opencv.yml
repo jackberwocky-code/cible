@@ -1,0 +1,29 @@
+# Récupère OpenCV.js OFFICIEL (site d'OpenCV, version figée) dans opencv/ pour la vérification des impacts.
+# Autorisé par Flo le 16/12/2026. Version stable 4.13.0 (la 5.0 n'est qu'en préversion).
+name: OpenCV
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/opencv.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  opencv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Télécharger
+        run: |
+          V=4.13.0
+          mkdir -p opencv && cd opencv
+          curl -fsSL -o opencv.js "https://docs.opencv.org/$V/opencv.js"
+          curl -fsSL -o LICENSE "https://raw.githubusercontent.com/opencv/opencv/$V/LICENSE"
+          head -c 300 opencv.js; echo
+          S=$(sha256sum opencv.js | cut -d' ' -f1)
+          printf 'OpenCV.js %s\nsource : https://docs.opencv.org/%s/opencv.js\nsha256 : %s\ntaille : %s octets\ntéléchargé : %s\n' "$V" "$V" "$S" "$(stat -c %s opencv.js)" "$(date -u +%FT%TZ)" > VERSION
+          cat VERSION; ls -la
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add opencv && git commit -m "OpenCV.js 4.13.0 officiel (docs.opencv.org, Apache 2.0)" && git push || echo "rien de nouveau"
