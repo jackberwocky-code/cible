@@ -4,7 +4,7 @@ name: Appli Android
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'package.json', 'capacitor.config.json', 'android-ajouts/**', '.github/workflows/android.yml']
+    paths: ['index.html', 'opencv/**', 'package.json', 'capacitor.config.json', 'android-ajouts/**', '.github/workflows/android.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -30,7 +30,7 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           npm ls --depth=0   # versions réellement installées, visibles dans le journal
-          mkdir -p www && cp index.html www/
+          mkdir -p www/opencv && cp index.html www/ && cp opencv/opencv.js opencv/LICENSE opencv/VERSION www/opencv/   # v119 : OpenCV.js officiel dans l'appli
           npx cap add android
           python3 android-ajouts/preparer.py
           npx cap sync android
