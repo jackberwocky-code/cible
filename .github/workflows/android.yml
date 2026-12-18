@@ -4,7 +4,7 @@ name: Appli Android
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'opencv/**', 'peerjs/**', 'package.json', 'capacitor.config.json', 'android-ajouts/**', '.github/workflows/android.yml']
+    paths: ['index.html', 'opencv/**', 'peerjs/**', 'ci/**', 'package.json', 'capacitor.config.json', 'android-ajouts/**', '.github/workflows/android.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,6 +22,13 @@ jobs:
         run: |
           V=$(grep -o "APPV='v[0-9]*'" index.html | head -1 | grep -o '[0-9]*')
           test -n "$V" && echo "V=$V" >> "$GITHUB_ENV" && echo "Version v$V"
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Tests principaux (v126 : si un seul échoue, pas d'APK)
+        run: |
+          pip install --quiet "playwright>=1.49"
+          python -m playwright install --with-deps chromium
+          python ci/fumee.py
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: actions/setup-java@v4
