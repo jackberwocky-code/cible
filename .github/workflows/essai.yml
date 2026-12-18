@@ -1,0 +1,17 @@
+# Essai temporaire (branche essai-ci) : les tests principaux de la v126 tournent-ils sur GitHub ? Aucune compilation, aucune publication.
+name: Essai tests
+on:
+  push:
+    branches: [essai-ci]
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Tests principaux
+        run: |
+          pip install --quiet "playwright>=1.49"
+          python -m playwright install --with-deps chromium
+          python ci/fumee.py
