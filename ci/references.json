@@ -1169,7 +1169,7 @@
 },
 "vecteurs": {
 "source": "py_ballisticcalc tests/test_trajectory.py (test_path_g1, test_path_g7, test_zero1, test_zero2) ; OACI 15 °C, 1013,25 hPa, 0 %",
-"note": "Ces vecteurs incluent un vent de 5 mph à 45° de l'arrière (1,58 m/s de vent arrière) que l'appli ne modélise pas : +0,4 in à 500 yd et +9 in à 1000 yd en G1. La ligne G1 à 1000 yd n'est donc pas testée ; tolérance G1 à 500 yd portée à 1,5 in.",
+"note": "Ces vecteurs incluent un vent de 5 mph venant de 45° vers l'arrière : composante de dos 1,58 m/s, passée au moteur (head = −1,58) depuis la v129 (vent de face et de dos). Tolérances publiées.",
 "traj": [
 {
 "nom": "test_path_g1",
@@ -1189,9 +1189,16 @@
 500,
 -87.9,
 0.857,
-1.5
+1
+],
+[
+1000,
+-823.9,
+2.495,
+4
 ]
-]
+],
+"head": -1.5805
 },
 {
 "nom": "test_path_g7",
@@ -1219,7 +1226,8 @@
 1.748,
 4
 ]
-]
+],
+"head": -1.5805
 }
 ],
 "zero": [

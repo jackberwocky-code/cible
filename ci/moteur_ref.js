@@ -18,7 +18,7 @@ function verifierMoteur(REF){
   ok(pire<=.25,'trajectoire '+c.nom+' : écart maximal '+pire.toFixed(2)+' clic (à '+dp+' m) avec la référence Runge-Kutta 4')}
  // 4) vecteurs publiés (py_ballisticcalc), hauteur et temps de vol
  const at=(p,x)=>{const i=Math.floor(x),f=x-i;return{y:p[i].y+(p[i+1].y-p[i].y)*f,t:p[i].t+(p[i+1].t-p[i].t)*f}},icao={T:15,P:1013.25,RH:0};
- for(const v of REF.vecteurs.traj){const el=v.el_rad!=null?v.el_rad:v.el_moa*Math.PI/10800,P=trajV({sh:v.sh_in*IN*100,zero:100},{mod:v.mod,bc:v.bc},icao,el,920,v.v0_fps*FPS);
+ for(const v of REF.vecteurs.traj){const el=v.el_rad!=null?v.el_rad:v.el_moa*Math.PI/10800,P=trajV({sh:v.sh_in*IN*100,zero:100},{mod:v.mod,bc:v.bc},Object.assign({},icao,{head:v.head||0}),el,920,v.v0_fps*FPS);
   for(const [yd,path,t,tol] of v.rows){const r=at(P,yd*YD),e=r.y/IN-path;ok(Math.abs(e)<=tol&&Math.abs(r.t-t)<=.06,v.nom+' à '+yd+' yd : hauteur '+(r.y/IN).toFixed(1)+' in (publié '+path+', tolérance '+tol+'), temps '+r.t.toFixed(3)+' s (publié '+t+')')}}
  for(const z of REF.vecteurs.zero){const A=d=>zeroV({sh:z.sh_in*IN*100,zero:d},{mod:z.mod,bc:z.bc},icao,z.v0_fps*FPS),a=A(91)+(A(92)-A(91))*.44;
   ok(Math.abs(a-z.ref_rad)<=1e-4,z.nom+' : angle du zéro à 100 yd '+a.toFixed(7)+' rad (publié '+z.ref_rad+')')}
