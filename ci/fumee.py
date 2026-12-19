@@ -1,4 +1,4 @@
-# Tests principaux lancés par GitHub AVANT chaque compilation de l'APK (v126, audit v123).
+# Tests principaux lancés par GitHub AVANT chaque compilation de l'APK (v126, audit v123 ; v127 : moteur contre références indépendantes).
 # Si un seul échoue, la compilation s'arrête : aucune nouvelle version n'est publiée.
 # L'appli (index.html + opencv/ + peerjs/) est servie depuis le dépôt ; tout autre site est bloqué (météo simulée).
 import json, os, re, sys, mimetypes
@@ -54,6 +54,11 @@ with sync_playwright() as P:
     with pg.expect_download() as d:
         pg.evaluate("telechargerManuel('fr')")
     ok(d.value.suggested_filename.endswith('.html'), 'manuel téléchargeable (%s)' % d.value.suggested_filename)
+    # 1 bis (v127). moteur contre des références INDÉPENDANTES de l'appli (tables standard recoupées, Runge-Kutta 4, vecteurs publiés)
+    REF = json.load(open(os.path.join(RACINE, 'ci', 'references.json'), encoding='utf-8'))
+    MREF = open(os.path.join(RACINE, 'ci', 'moteur_ref.js'), encoding='utf-8').read()
+    for c_, m_ in pg.evaluate("(REF)=>{" + MREF + "\nreturn verifierMoteur(REF)}", REF):
+        ok(c_, 'moteur : ' + m_)
     # 2. apprentissage : calcul direct et travailleur donnent le même résultat
     r = pg.evaluate("""async()=>{const w={id:'wf',name:'F',sh:5,zero:100,unit:'MOA',click:.25,bl:61,zc:{T:15,P:1013,RH:50,cross:0,date:'2026-01-01',aid:'af'}};db.w.push(w);lidCourant(w);zidCourant(w);
       const a={id:'af',wid:'wf',name:'FA',wt:168,mod:'G7',bc:.218,v0:800,groups:[]};db.a.push(a);let s=5;const R=()=>{s=(s*16807)%2147483647;return s/2147483647};

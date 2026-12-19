@@ -24,7 +24,7 @@ jobs:
           test -n "$V" && echo "V=$V" >> "$GITHUB_ENV" && echo "Version v$V"
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - name: "Tests principaux (v126, si un seul échoue : pas d'APK)"
+      - name: "Tests principaux (moteur contre références indépendantes, apprentissage, détection ; si un seul échoue : pas d'APK)"
         run: |
           pip install --quiet "playwright>=1.49"
           python -m playwright install --with-deps chromium
