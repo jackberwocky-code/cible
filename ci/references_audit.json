@@ -1,0 +1,3147 @@
+{
+ "note": "Audit du 19/12/2026 sur sources indépendantes. Ne jamais régénérer ces valeurs avec l'appli. Corrections livrées en v130 : tous les tests sont actifs.",
+ "bibliotheque": {
+  "source": "sites des fabricants (liens par référence), relevés le 19/12/2026 ; seconde source par marque",
+  "refs": [
+   {
+    "marque": "Eley",
+    "nom": "team",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g1": null,
+     "g7": null,
+     "ra4": 0.112,
+     "v0": 324,
+     "canon_mm": null
+    },
+    "source": "https://eley.co.uk/eley-team-2/",
+    "seconde_source": "eley.co.uk (toutes les .22 LR)",
+    "actif": true
+   },
+   {
+    "marque": "Eley",
+    "nom": "tenex",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g1": null,
+     "g7": null,
+     "ra4": 0.112,
+     "v0": 326,
+     "canon_mm": null
+    },
+    "source": "https://eley.co.uk/?p=10153",
+    "seconde_source": "eley.co.uk (toutes les .22 LR)",
+    "actif": true
+   },
+   {
+    "marque": "Fiocchi",
+    "ref": "302604",
+    "statut": "introuvable",
+    "note": "fiche du fabricant non trouvée le 19/12/2026 : rien à figer"
+   },
+   {
+    "marque": "Fiocchi",
+    "ref": "302205",
+    "statut": "introuvable",
+    "note": "fiche du fabricant non trouvée le 19/12/2026 : rien à figer"
+   },
+   {
+    "marque": "Lapua",
+    "ref": "420163",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g1": 0.172,
+     "g7": null,
+     "ra4": null,
+     "v0": 327,
+     "canon_mm": 660
+    },
+    "source": "https://www.lapua.com/product/22-lr-lapua-center-x-rimfire-ammo/",
+    "seconde_source": "catalogues Lapua 2023-2026 et revendeurs",
+    "actif": true
+   },
+   {
+    "marque": "Lapua",
+    "ref": "420168",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g7": null,
+     "ra4": null,
+     "v0": 337,
+     "canon_mm": 660
+    },
+    "source": "https://lapua.com/product/22-lr-lapua-long-range-rimfire-ammo",
+    "seconde_source": "catalogues Lapua 2023-2026 et revendeurs",
+    "actif": true,
+    "correction": {
+     "g1": 0.16
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "Lapua",
+    "ref": "420162",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g1": 0.172,
+     "g7": null,
+     "ra4": null,
+     "v0": 327,
+     "canon_mm": 660
+    },
+    "source": "https://www.lapua.com/product/22-lr-lapua-midas-plus-rimfire-ammo/",
+    "seconde_source": "catalogues Lapua 2023-2026 et revendeurs",
+    "actif": true
+   },
+   {
+    "marque": "Lapua",
+    "ref": "420161",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g1": 0.172,
+     "g7": null,
+     "ra4": null,
+     "v0": 327,
+     "canon_mm": 660
+    },
+    "source": "https://www.lapua.com/product/22-lr-lapua-x-act-rimfire-ammo/",
+    "seconde_source": "catalogues Lapua 2023-2026 et revendeurs",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2414034",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g7": null,
+     "ra4": null,
+     "v0": 320,
+     "canon_mm": 650
+    },
+    "source": "https://rws-ammunition.com/en/products/rimfire-cartridges/rws-biathlon-competition",
+    "seconde_source": "catalogue RWS et revendeurs",
+    "actif": true,
+    "correction": {
+     "g1": 0.14
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2132494",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g7": null,
+     "ra4": null,
+     "v0": 385,
+     "canon_mm": 650
+    },
+    "source": "https://rws-ammunition.com/en/products/rimfire-cartridges/rws-high-velocity-hp",
+    "seconde_source": "catalogue RWS et revendeurs",
+    "actif": true,
+    "correction": {
+     "g1": 0.111
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2433398",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g7": null,
+     "ra4": null,
+     "v0": 345,
+     "canon_mm": 650
+    },
+    "source": "https://rws-ammunition.com/en/products/rimfire-cartridges/rws-long-range-match",
+    "seconde_source": "catalogue RWS et revendeurs",
+    "actif": true,
+    "correction": {
+     "g1": 0.11
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2134195",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g7": null,
+     "ra4": null,
+     "v0": 345,
+     "canon_mm": 650
+    },
+    "source": "https://rws-ammunition.com/en/products/rimfire-cartridges/rws-r-100",
+    "seconde_source": "catalogue RWS et revendeurs",
+    "actif": true,
+    "correction": {
+     "g1": 0.11
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2134187",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g1": 0.136,
+     "g7": null,
+     "ra4": null,
+     "v0": 330,
+     "canon_mm": 650
+    },
+    "source": "https://rws-ammunition.com/en/products/rimfire-cartridges/rws-r-50",
+    "seconde_source": "catalogue RWS et revendeurs",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2134225",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g7": null,
+     "ra4": null,
+     "v0": 330,
+     "canon_mm": 650
+    },
+    "source": "https://rws-ammunition.com/en/products/rimfire-cartridges/rws-rifle-match",
+    "seconde_source": "catalogue RWS et revendeurs",
+    "actif": true,
+    "correction": {
+     "g1": 0.109
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2314372",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g7": null,
+     "ra4": null,
+     "v0": 345,
+     "canon_mm": 650
+    },
+    "source": "https://rws-ammunition.com/en/products/rimfire-cartridges/rws-rifle-match-s",
+    "seconde_source": "catalogue RWS et revendeurs",
+    "actif": true,
+    "correction": {
+     "g1": 0.11
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2134233",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g7": null,
+     "ra4": null,
+     "v0": 330,
+     "canon_mm": 650
+    },
+    "source": "https://rws-ammunition.com/en/products/rimfire-cartridges/rws-special-match",
+    "seconde_source": "catalogue RWS et revendeurs",
+    "actif": true,
+    "correction": {
+     "g1": 0.109
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2132664",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g7": null,
+     "ra4": null,
+     "v0": 315,
+     "canon_mm": 650
+    },
+    "source": "https://rws-ammunition.com/en/products/rimfire-cartridges/rws-subsonic-hp",
+    "seconde_source": "catalogue RWS et revendeurs",
+    "actif": true,
+    "correction": {
+     "g1": 0.111
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2132478",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g7": null,
+     "ra4": null,
+     "v0": 330,
+     "canon_mm": 650
+    },
+    "source": "https://rws-ammunition.com/en/products/rimfire-cartridges/rws-target-rifle",
+    "seconde_source": "catalogue RWS et revendeurs",
+    "actif": true,
+    "correction": {
+     "g1": 0.109
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "SK",
+    "ref": "420137",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g7": null,
+     "ra4": null,
+     "v0": 385,
+     "canon_mm": 660
+    },
+    "source": "https://shootingsuppliesltd.co.uk/sk-22lr-high-velocity-match-40gr-ammo/8544",
+    "seconde_source": "revendeurs (fiches SK/Lapua)",
+    "actif": true,
+    "correction": {
+     "g1": 0.194
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "SK",
+    "ref": "420148",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g7": null,
+     "ra4": null,
+     "v0": 345,
+     "canon_mm": 660
+    },
+    "source": "https://www.hunting-sport.com/SK-Semi-Auto-22_2",
+    "seconde_source": "revendeurs (fiches SK/Lapua)",
+    "actif": true,
+    "correction": {
+     "g1": 0.183
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "SK",
+    "ref": "420101",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 40,
+     "g7": null,
+     "ra4": null,
+     "v0": 327,
+     "canon_mm": 660
+    },
+    "source": "https://selectshootingsupplies.com/sk-by-lapua-22lr-standard-plus",
+    "seconde_source": "revendeurs (fiches SK/Lapua)",
+    "actif": true,
+    "correction": {
+     "g1": 0.169
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "Federal",
+    "ref": "GM223M",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 69,
+     "g1": 0.301,
+     "g7": 0.165,
+     "ra4": null,
+     "v0": 899,
+     "canon_mm": 610
+    },
+    "source": "https://www.federalpremium.com/products/details/rifle.aspx?id=146",
+    "seconde_source": "catalogue Federal et revendeurs",
+    "actif": true,
+    "correction": {
+     "modele": "G1"
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "Federal",
+    "ref": "GM223M3",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 77,
+     "g1": 0.372,
+     "g7": 0.188,
+     "ra4": null,
+     "v0": 829,
+     "canon_mm": 610
+    },
+    "source": "https://www.federalpremium.com/rifle/gold-medal/gold-medal-sierra-matchking/11-GM223M3.html",
+    "seconde_source": "catalogue Federal et revendeurs",
+    "actif": true
+   },
+   {
+    "marque": "Fiocchi",
+    "ref": "705561",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 55,
+     "g1": 0.248,
+     "g7": null,
+     "ra4": null,
+     "v0": 995,
+     "canon_mm": null
+    },
+    "source": "https://fiocchi.com/en/705561.html",
+    "seconde_source": "fiches fiocchi.com et revendeurs",
+    "actif": true
+   },
+   {
+    "marque": "Fiocchi",
+    "ref": "705632",
+    "statut": "introuvable",
+    "note": "fiche du fabricant non trouvée le 19/12/2026 : rien à figer"
+   },
+   {
+    "marque": "Fiocchi",
+    "ref": "705609",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 69,
+     "g1": 0.305,
+     "g7": 0.169,
+     "ra4": null,
+     "v0": 900,
+     "canon_mm": null
+    },
+    "source": "https://fiocchi.com/en/705609.html",
+    "seconde_source": "fiches fiocchi.com et revendeurs",
+    "actif": true
+   },
+   {
+    "marque": "Fiocchi",
+    "ref": "705612",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 77,
+     "g1": 0.362,
+     "g7": 0.19,
+     "ra4": null,
+     "v0": 860,
+     "canon_mm": null
+    },
+    "source": "https://fiocchi.com/en/705612.html",
+    "seconde_source": "fiches fiocchi.com et revendeurs",
+    "actif": true
+   },
+   {
+    "marque": "GGG",
+    "ref": "GPR11",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 55,
+     "g1": 0.272,
+     "g7": null,
+     "ra4": null,
+     "v0": 1015,
+     "canon_mm": 600
+    },
+    "source": "https://ggg-ammo.lt/en/civil-ammunition/ggg-223-rem-design-gpr11-en",
+    "seconde_source": "fiches PIS GGG",
+    "actif": true
+   },
+   {
+    "marque": "GGG",
+    "ref": "GPR12",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 62,
+     "g1": 0.298,
+     "g7": null,
+     "ra4": null,
+     "v0": 950,
+     "canon_mm": 508
+    },
+    "source": "https://ggg-ammo.lt/en/civil-ammunition/ggg-223-rem-design-gpr12-en",
+    "seconde_source": "fiches PIS GGG",
+    "actif": true
+   },
+   {
+    "marque": "GGG",
+    "ref": "GPR13",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 69,
+     "g1": 0.301,
+     "g7": null,
+     "ra4": null,
+     "v0": 900,
+     "canon_mm": 600
+    },
+    "source": "https://ggg-ammo.lt/en/civil-ammunition/ggg-223-rem-design-gpr13-en",
+    "seconde_source": "fiches PIS GGG",
+    "actif": true
+   },
+   {
+    "marque": "GGG",
+    "ref": "GPR14",
+    "statut": "introuvable",
+    "note": "fiche du fabricant non trouvée le 19/12/2026 : rien à figer"
+   },
+   {
+    "marque": "Geco",
+    "ref": "2423805",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 55,
+     "g7": null,
+     "ra4": null,
+     "v0": 963,
+     "canon_mm": 600
+    },
+    "source": "https://geco-ammunition.com/en/ammunition/products-overview/centrefire-rifle-cartridges/geco-dtx/geco-223-rem-dtx-36g",
+    "seconde_source": "dépliant Geco 2026",
+    "actif": true,
+    "correction": {
+     "g1": 0.311
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "Geco",
+    "ref": "2317561",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 55,
+     "g1": 0.275,
+     "g7": null,
+     "ra4": null,
+     "v0": 1010,
+     "canon_mm": 600
+    },
+    "source": "https://geco-ammunition.com/en/ammunition/products-overview/centrefire-rifle-cartridges/geco-target-fmj/geco-223-rem-target-fmj-36g",
+    "seconde_source": "dépliant Geco 2026",
+    "actif": true
+   },
+   {
+    "marque": "Hornady",
+    "ref": "80269",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 73,
+     "g1": 0.398,
+     "g7": 0.2,
+     "ra4": null,
+     "v0": 850,
+     "canon_mm": 610
+    },
+    "source": "https://www.hornady.com/bc",
+    "seconde_source": "hornady.com/bc",
+    "actif": true
+   },
+   {
+    "marque": "Lapua",
+    "ref": "4315042",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 55,
+     "g1": 0.255,
+     "g7": null,
+     "ra4": null,
+     "v0": 955
+    },
+    "source": "https://lapua.com/product/223-rem-target-hunting-cartridge-fmj-36g-55gr-4315042",
+    "seconde_source": "catalogues Lapua 2023-2026 et revendeurs",
+    "actif": true,
+    "correction": {
+     "canon_mm": 660
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "Lapua",
+    "ref": "4315015",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 69,
+     "g1": 0.341,
+     "ra4": null,
+     "v0": 830
+    },
+    "source": "https://lapua.com/product/223-rem-target-cartridge-scenar-l-45g-69gr-4315015",
+    "seconde_source": "catalogues Lapua 2023-2026 et revendeurs",
+    "actif": true,
+    "correction": {
+     "canon_mm": 660,
+     "g7": 0.176
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "Norma",
+    "ref": "20157260",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 55,
+     "g1": 0.209,
+     "g7": null,
+     "ra4": null,
+     "v0": 990,
+     "canon_mm": 610
+    },
+    "source": "https://www.norma-ammunition.com/products/hunting/norma-jaktmatch/norma-jaktmatch-223-remington-55gr---20157260",
+    "seconde_source": "normausa.com / revendeurs",
+    "actif": true
+   },
+   {
+    "marque": "Norma",
+    "ref": "10157692",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 69,
+     "g1": 0.393,
+     "g7": null,
+     "ra4": null,
+     "v0": 895,
+     "canon_mm": 610
+    },
+    "source": "https://normausa.com/?p=678799",
+    "seconde_source": "normausa.com / revendeurs",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2411633",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 52,
+     "g1": 0.195,
+     "g7": null,
+     "ra4": null,
+     "v0": 1056,
+     "canon_mm": 600
+    },
+    "source": "https://rws-ammunition.com/en/products/centerfire-rifle-cartridges/rws-223-rem-target-elite-plus-3-4g",
+    "seconde_source": "catalogue RWS et revendeurs",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2411868",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 69,
+     "g1": 0.276,
+     "g7": null,
+     "ra4": null,
+     "v0": 855,
+     "canon_mm": 600
+    },
+    "source": "https://rws-ammunition.com/en/products/centerfire-rifle-cartridges/rws-223-rem-target-elite-plus-4-5g",
+    "seconde_source": "catalogue RWS et revendeurs",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2403868",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 77,
+     "g7": null,
+     "ra4": null,
+     "v0": 785,
+     "canon_mm": 600
+    },
+    "source": "https://rws-ammunition.com/en/products/centerfire-rifle-cartridges/rws-target-elite-plus-223-rem-5-0g",
+    "seconde_source": "catalogue RWS et revendeurs",
+    "actif": true,
+    "correction": {
+     "g1": 0.381
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "V342242",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 52,
+     "g1": 0.248,
+     "g7": 0.121,
+     "ra4": null,
+     "v0": 1040
+    },
+    "source": "https://www.sellierbellot.us/products/rifle-ammunition/rifle-ammunition-target-match/detail/193",
+    "seconde_source": "fiches PDF sellierbellot.us / sellier-bellot.cz",
+    "actif": true,
+    "correction": {
+     "canon_mm": 597
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "V341862",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 55,
+     "g1": 0.259,
+     "g7": 0.127,
+     "ra4": null,
+     "v0": 1006,
+     "canon_mm": 600
+    },
+    "source": "https://www.sellier-bellot.cz/produkty/kulove-naboje/kulove-naboje-fmj/detail/180/",
+    "seconde_source": "fiches PDF sellierbellot.us / sellier-bellot.cz",
+    "actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "SB223B",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 55,
+     "g1": 0.207,
+     "g7": 0.102,
+     "ra4": null,
+     "v0": 1006,
+     "canon_mm": null
+    },
+    "source": "https://www.sellierbellot.us/products/rifle-ammunition/rifle-ammunition-target-match/detail/193",
+    "seconde_source": "fiches PDF sellierbellot.us / sellier-bellot.cz",
+    "actif": true,
+    "correction": {
+     "url": "https://www.sellierbellot.us/products/rifle-ammunition/rifle-ammunition-sp/pdf/181/"
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "V342962",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 69,
+     "g1": 0.387,
+     "g7": 0.189,
+     "ra4": null,
+     "v0": 880,
+     "canon_mm": 508
+    },
+    "source": "https://www.sellier-bellot.cz/produkty/kulove-naboje/kulove-naboje-training-fmj/detail/764/",
+    "seconde_source": "fiches PDF sellierbellot.us / sellier-bellot.cz",
+    "actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "V330672",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 69,
+     "g1": 0.34,
+     "g7": 0.169,
+     "ra4": null,
+     "v0": 920,
+     "canon_mm": 508
+    },
+    "source": "https://sellierbellot.us/products/rifle-ammunition/rifle-ammunition-target-match/pdf/192",
+    "seconde_source": "fiches PDF sellierbellot.us / sellier-bellot.cz",
+    "actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "V342252",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 77,
+     "g1": 0.376,
+     "g7": 0.193,
+     "ra4": null,
+     "v0": 861,
+     "canon_mm": 508
+    },
+    "source": "https://www.sellierbellot.us/products/rifle-ammunition/rifle-ammunition-target-match/pdf/471/",
+    "seconde_source": "fiches PDF sellierbellot.us / sellier-bellot.cz",
+    "actif": true
+   },
+   {
+    "marque": "Federal",
+    "ref": "GM308M",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 168,
+     "g1": 0.462,
+     "g7": 0.224,
+     "ra4": null,
+     "v0": 808,
+     "canon_mm": 610
+    },
+    "source": "https://www.federalpremium.com/rifle/gold-medal/gold-medal-sierra-matchking/11-GM308M.html",
+    "seconde_source": "catalogue Federal et revendeurs",
+    "actif": true,
+    "correction": {
+     "modele": "G1"
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "Fiocchi",
+    "ref": "709967",
+    "statut": "introuvable",
+    "note": "fiche du fabricant non trouvée le 19/12/2026 : rien à figer"
+   },
+   {
+    "marque": "Fiocchi",
+    "ref": "709958",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 168,
+     "g1": 0.447,
+     "g7": 0.218,
+     "ra4": null,
+     "v0": 800,
+     "canon_mm": null
+    },
+    "source": "https://fiocchi.com/en/709958.html",
+    "seconde_source": "fiches fiocchi.com et revendeurs",
+    "actif": true
+   },
+   {
+    "marque": "Fiocchi",
+    "ref": "709959",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 175,
+     "g1": 0.496,
+     "g7": 0.243,
+     "ra4": null,
+     "v0": 800,
+     "canon_mm": null
+    },
+    "source": "https://fiocchi.com/en/709959.html",
+    "seconde_source": "fiches fiocchi.com et revendeurs",
+    "actif": true
+   },
+   {
+    "marque": "GGG",
+    "ref": "GPX11",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 147,
+     "g1": 0.401,
+     "g7": null,
+     "ra4": null,
+     "canon_mm": 568
+    },
+    "source": "https://ggg-ammo.lt/en/civil-ammunition/ggg-308-win-design-gpx11-en",
+    "seconde_source": "fiches PIS GGG",
+    "actif": true,
+    "correction": {
+     "v0": 842
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "GGG",
+    "ref": "GPX12",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 155,
+     "g1": 0.45,
+     "g7": null,
+     "ra4": null,
+     "v0": 860,
+     "canon_mm": 600
+    },
+    "source": "https://ggg-ammo.lt/en/civil-ammunition/ggg-308-win-design-gpx12-en",
+    "seconde_source": "fiches PIS GGG",
+    "actif": true
+   },
+   {
+    "marque": "GGG",
+    "ref": "GPX14",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 165,
+     "g1": 0.404,
+     "g7": null,
+     "ra4": null,
+     "v0": 805,
+     "canon_mm": 600
+    },
+    "source": "https://ggg-ammo.lt/en/civil-ammunition/ggg-308-win-design-gpx14-for-hunting-en",
+    "seconde_source": "fiches PIS GGG",
+    "actif": true
+   },
+   {
+    "marque": "GGG",
+    "ref": "GPX13",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 168,
+     "g7": null,
+     "ra4": null,
+     "v0": 805,
+     "canon_mm": 600
+    },
+    "source": "https://ggg-ammo.lt/en/civil-ammunition/ggg-308-win-design-gpx13-en",
+    "seconde_source": "fiches PIS GGG",
+    "actif": true,
+    "correction": {
+     "g1": 0.443
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "GGG",
+    "ref": "GPX15",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 175,
+     "g1": 0.496,
+     "g7": null,
+     "ra4": null,
+     "v0": 810,
+     "canon_mm": 600
+    },
+    "source": "https://ggg-ammo.lt/en/civil-ammunition/ggg-308-win-design-gpx15-en",
+    "seconde_source": "fiches PIS GGG",
+    "actif": true
+   },
+   {
+    "marque": "GGG",
+    "ref": "GPX18",
+    "statut": "introuvable",
+    "note": "fiche du fabricant non trouvée le 19/12/2026 : rien à figer"
+   },
+   {
+    "marque": "GGG",
+    "ref": "GPX19",
+    "statut": "introuvable",
+    "note": "fiche du fabricant non trouvée le 19/12/2026 : rien à figer"
+   },
+   {
+    "marque": "GGG",
+    "ref": "GPX17",
+    "statut": "introuvable",
+    "note": "fiche du fabricant non trouvée le 19/12/2026 : rien à figer"
+   },
+   {
+    "marque": "Lapua",
+    "ref": "4317076",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 155,
+     "g1": 0.46,
+     "g7": 0.23,
+     "ra4": null,
+     "v0": 860
+    },
+    "source": "https://lapua.com/product/308-win-target-cartridge-scenar-l-10g-155gr-4317076",
+    "seconde_source": "catalogues Lapua 2023-2026 et revendeurs",
+    "actif": true,
+    "correction": {
+     "canon_mm": 660
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "Lapua",
+    "ref": "4317515",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 167,
+     "g1": 0.446,
+     "g7": 0.223,
+     "ra4": null,
+     "v0": 820
+    },
+    "source": "https://lapua.com/product/308-win-10-85-g-167-gr-scenar",
+    "seconde_source": "catalogues Lapua 2023-2026 et revendeurs",
+    "actif": true,
+    "correction": {
+     "canon_mm": 660
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "Norma",
+    "ref": "10177422",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 155,
+     "g1": 0.45,
+     "g7": 0.221,
+     "ra4": null,
+     "v0": 810,
+     "canon_mm": 610
+    },
+    "source": "https://www.norma-ammunition.com/products/shooting/norma-golden-target/norma-golden-target-308-winchester-155gr---10177422",
+    "seconde_source": "normausa.com / revendeurs",
+    "actif": true,
+    "correction": {
+     "modele": "G1"
+    },
+    "correction_actif": true
+   },
+   {
+    "marque": "Norma",
+    "ref": "10176152",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 168,
+     "g1": 0.462,
+     "g7": 0.231,
+     "ra4": null,
+     "v0": 777,
+     "canon_mm": 610
+    },
+    "source": "https://www.norma-ammunition.com/products/shooting/norma-diamond-line/norma-diamond-line-match-308-winchester-168gr---10176152",
+    "seconde_source": "normausa.com / revendeurs",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2408632",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 154,
+     "g1": 0.412,
+     "g7": null,
+     "ra4": null,
+     "v0": 890,
+     "canon_mm": 600
+    },
+    "source": "https://rws-ammunition.com/en/products/centerfire-rifle-cartridges/rws-308-win-target-elite-plus-10-0g",
+    "seconde_source": "catalogue RWS et revendeurs",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2403867",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 168,
+     "g1": 0.438,
+     "g7": null,
+     "ra4": null,
+     "v0": 810,
+     "canon_mm": 600
+    },
+    "source": "https://rws-ammunition.com/en/products/centerfire-rifle-cartridges/rws-target-elite-plus-308-win-10-9g",
+    "seconde_source": "catalogue RWS et revendeurs",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2408633",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 190,
+     "g1": 0.528,
+     "g7": null,
+     "ra4": null,
+     "v0": 796,
+     "canon_mm": 650
+    },
+    "source": "https://rws-ammunition.com/en/products/centerfire-rifle-cartridges/rws-target-elite-plus-308-win-12-3g",
+    "seconde_source": "catalogue RWS et revendeurs",
+    "actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "SB308A",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 147,
+     "g1": 0.407,
+     "g7": 0.204,
+     "ra4": null,
+     "v0": 850,
+     "canon_mm": 597
+    },
+    "source": "https://www.sellierbellot.us/products/rifle-ammunition/rifle-ammunition-fmj/detail/145/",
+    "seconde_source": "fiches PDF sellierbellot.us / sellier-bellot.cz",
+    "actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "SB308G",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 168,
+     "g1": 0.458,
+     "g7": 0.231,
+     "ra4": null,
+     "v0": 801,
+     "canon_mm": 597
+    },
+    "source": "https://www.sellierbellot.us/products/rifle-ammunition/rifle-ammunition-target-match/detail/190/",
+    "seconde_source": "fiches PDF sellierbellot.us / sellier-bellot.cz",
+    "actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "SB308B",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 180,
+     "g1": 0.498,
+     "g7": 0.25,
+     "ra4": null,
+     "v0": 735,
+     "canon_mm": 597
+    },
+    "source": "https://www.sellierbellot.us/products/rifle-ammunition/rifle-ammunition-fmj/pdf/144/",
+    "seconde_source": "fiches PDF sellierbellot.us / sellier-bellot.cz",
+    "actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "V341132",
+    "statut": "verifie",
+    "attendu": {
+     "gr": 190,
+     "g1": 0.521,
+     "g7": 0.267,
+     "ra4": null,
+     "v0": 800,
+     "canon_mm": 597
+    },
+    "source": "https://sellierbellot.us/products/rifle-ammunition/rifle-ammunition-target-match/detail/473",
+    "seconde_source": "fiches PDF sellierbellot.us / sellier-bellot.cz",
+    "actif": true
+   }
+  ]
+ },
+ "tables_fabricant": {
+  "source": "tables de tir publiées (liens dans « source »), atmosphère OACI 15 °C, 1013,25 hPa",
+  "cas": [
+   {
+    "nom": "Lapua Scenar OTM 167 gr",
+    "source": "lapua.com 4317515 (lunette 40 mm)",
+    "bc": 0.223,
+    "mod": "G7",
+    "v0": 820,
+    "sh": 4.0,
+    "zero": 100,
+    "tol_clic": 0.6,
+    "lignes": [
+     [
+      200,
+      -13.2
+     ],
+     [
+      300,
+      -47.0
+     ],
+     [
+      600,
+      -321.2
+     ],
+     [
+      800,
+      -725.8
+     ]
+    ],
+    "note": "",
+    "actif": true
+   },
+   {
+    "nom": "Norma Golden Target HPBT 155 gr",
+    "source": "norma-ammunition.com 10177422 (lunette 40 mm)",
+    "bc": 0.45,
+    "mod": "G1",
+    "v0": 810,
+    "sh": 4.0,
+    "zero": 100,
+    "tol_clic": 0.5,
+    "lignes": [
+     [
+      200,
+      -13.8
+     ],
+     [
+      300,
+      -48.8
+     ],
+     [
+      400,
+      -109.3
+     ],
+     [
+      500,
+      -200.7
+     ],
+     [
+      600,
+      -329.8
+     ]
+    ],
+    "note": "table Norma faite en G1 0,450 (reproduite exactement)",
+    "actif": true
+   },
+   {
+    "nom": "GGG GPR12 FMJ 62 gr",
+    "source": "fiche GGG GPR12",
+    "bc": 0.298,
+    "mod": "G1",
+    "v0": 950,
+    "sh": 0.0,
+    "zero": 100,
+    "tol_clic": 0.6,
+    "lignes": [
+     [
+      200,
+      -14
+     ],
+     [
+      300,
+      -46
+     ],
+     [
+      400,
+      -102
+     ],
+     [
+      500,
+      -189
+     ]
+    ],
+    "note": "tables GGG faites avec une lunette à 0 cm",
+    "actif": true
+   },
+   {
+    "nom": "GGG GPR13 HPBT 69 gr",
+    "source": "fiche GGG GPR13",
+    "bc": 0.301,
+    "mod": "G1",
+    "v0": 900,
+    "sh": 0.0,
+    "zero": 100,
+    "tol_clic": 0.6,
+    "lignes": [
+     [
+      200,
+      -16
+     ],
+     [
+      300,
+      -51
+     ],
+     [
+      400,
+      -113
+     ],
+     [
+      500,
+      -210
+     ]
+    ],
+    "note": "tables GGG faites avec une lunette à 0 cm",
+    "actif": true
+   },
+   {
+    "nom": "GGG GPX11 FMJ 147 gr",
+    "source": "fiche GGG GPX11",
+    "bc": 0.401,
+    "mod": "G1",
+    "v0": 842,
+    "sh": 0.0,
+    "zero": 100,
+    "tol_clic": 0.6,
+    "lignes": [
+     [
+      200,
+      -17
+     ],
+     [
+      300,
+      -54
+     ],
+     [
+      400,
+      -116
+     ],
+     [
+      500,
+      -210
+     ]
+    ],
+    "note": "tables GGG faites avec une lunette à 0 cm ; v130 : V0 = 842 m/s (823 = vitesse à 24 m sur la fiche GGG)",
+    "actif": true
+   },
+   {
+    "nom": "GGG GPX13 HPBT 168 gr",
+    "source": "fiche GGG GPX13",
+    "bc": 0.443,
+    "mod": "G1",
+    "v0": 805,
+    "sh": 0.0,
+    "zero": 100,
+    "tol_clic": 0.6,
+    "lignes": [
+     [
+      200,
+      -18
+     ],
+     [
+      300,
+      -58
+     ],
+     [
+      400,
+      -123
+     ],
+     [
+      500,
+      -221
+     ]
+    ],
+    "note": "tables GGG faites avec une lunette à 0 cm ; v130 : BC 0,443 (tables GGG de vitesses et de chutes ; 0,462 publié ne les refait pas)",
+    "actif": true
+   },
+   {
+    "nom": "GGG GPX14 SBT 165 gr (chasse)",
+    "source": "fiche GGG GPX14",
+    "bc": 0.404,
+    "mod": "G1",
+    "v0": 805,
+    "sh": 0.0,
+    "zero": 100,
+    "tol_clic": 0.6,
+    "lignes": [
+     [
+      200,
+      -18
+     ],
+     [
+      300,
+      -60
+     ],
+     [
+      400,
+      -127
+     ],
+     [
+      500,
+      -230
+     ]
+    ],
+    "note": "tables GGG faites avec une lunette à 0 cm",
+    "actif": true
+   },
+   {
+    "nom": "GGG GPX15 HPBT 175 gr",
+    "source": "fiche GGG GPX15",
+    "bc": 0.496,
+    "mod": "G1",
+    "v0": 810,
+    "sh": 0.0,
+    "zero": 100,
+    "tol_clic": 0.6,
+    "lignes": [
+     [
+      200,
+      -17
+     ],
+     [
+      300,
+      -55
+     ],
+     [
+      400,
+      -118
+     ],
+     [
+      500,
+      -209
+     ]
+    ],
+    "note": "tables GGG faites avec une lunette à 0 cm",
+    "actif": true
+   },
+   {
+    "nom": "Fiocchi Classic FMJ 55 gr",
+    "source": "fiocchi.com 705561 (lunette 5 cm, OACI)",
+    "bc": 0.248,
+    "mod": "G1",
+    "v0": 995,
+    "sh": 5.0,
+    "zero": 100,
+    "tol_clic": 0.5,
+    "lignes": [
+     [
+      200,
+      -8
+     ],
+     [
+      300,
+      -35
+     ],
+     [
+      400,
+      -87
+     ],
+     [
+      500,
+      -174
+     ]
+    ],
+    "note": "distances étiquetées « yards » sur le site, lues en mètres",
+    "actif": true
+   },
+   {
+    "nom": "Fiocchi Perfecta HPBT Sierra MatchKing 69 gr",
+    "source": "fiocchi.com 705609",
+    "bc": 0.169,
+    "mod": "G7",
+    "v0": 900,
+    "sh": 5.0,
+    "zero": 100,
+    "tol_clic": 0.5,
+    "lignes": [
+     [
+      200,
+      -10
+     ],
+     [
+      300,
+      -39
+     ],
+     [
+      400,
+      -92
+     ],
+     [
+      500,
+      -177
+     ]
+    ],
+    "note": "idem",
+    "actif": true
+   },
+   {
+    "nom": "Fiocchi Perfecta HPBT Sierra MatchKing 77 gr",
+    "source": "fiocchi.com 705612",
+    "bc": 0.19,
+    "mod": "G7",
+    "v0": 860,
+    "sh": 5.0,
+    "zero": 100,
+    "tol_clic": 0.5,
+    "lignes": [
+     [
+      200,
+      -11
+     ],
+     [
+      300,
+      -42
+     ],
+     [
+      400,
+      -98
+     ],
+     [
+      500,
+      -185
+     ]
+    ],
+    "note": "idem",
+    "actif": true
+   },
+   {
+    "nom": "Fiocchi Perfecta HPBT Sierra MatchKing 175 gr",
+    "source": "fiocchi.com 709959",
+    "bc": 0.243,
+    "mod": "G7",
+    "v0": 800,
+    "sh": 5.0,
+    "zero": 100,
+    "tol_clic": 0.5,
+    "lignes": [
+     [
+      200,
+      -13
+     ],
+     [
+      300,
+      -47
+     ],
+     [
+      400,
+      -107
+     ],
+     [
+      500,
+      -196
+     ]
+    ],
+    "note": "idem",
+    "actif": true
+   },
+   {
+    "nom": "Lapua Midas+",
+    "source": "lapua.com Midas+ 420162 (zéro 50 m)",
+    "bc": 0.172,
+    "mod": "G1",
+    "v0": 327,
+    "sh": 4.0,
+    "zero": 50,
+    "tol_clic": 0.5,
+    "lignes": [
+     [
+      100,
+      -22.4
+     ]
+    ],
+    "note": "lunette 40 mm (fiche SK/Lapua)",
+    "actif": true
+   }
+  ]
+ },
+ "bc_tables": {
+  "source": "tables de vitesses (ou de chutes, lunette et zéro connus) publiées par les fabricants ; BC ajusté par le moteur indépendant rk4.py ; règle de Flo du 19/12 : la table fait foi",
+  "cas": [
+   {
+    "marque": "Lapua",
+    "ref": "420163",
+    "nom": "Center-X",
+    "modele": "G1",
+    "bc": 0.1693,
+    "tol": 0.02,
+    "source": "lapua.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Lapua",
+    "ref": "420168",
+    "nom": "Long Range",
+    "modele": "G1",
+    "bc": 0.1598,
+    "tol": 0.02,
+    "source": "lapua.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Lapua",
+    "ref": "420162",
+    "nom": "Midas+",
+    "modele": "G1",
+    "bc": 0.1693,
+    "tol": 0.02,
+    "source": "lapua.com (fiche produit)",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Lapua",
+    "ref": "420161",
+    "nom": "X-Act",
+    "modele": "G1",
+    "bc": 0.1693,
+    "tol": 0.02,
+    "source": "lapua.com (fiche produit)",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2414034",
+    "nom": "Biathlon Competition",
+    "modele": "G1",
+    "bc": 0.1399,
+    "tol": 0.02,
+    "source": "rws-ammunition.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2132494",
+    "nom": "High Velocity HP",
+    "modele": "G1",
+    "bc": 0.1107,
+    "tol": 0.02,
+    "source": "rws-ammunition.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2134195",
+    "nom": "R100",
+    "modele": "G1",
+    "bc": 0.1095,
+    "tol": 0.02,
+    "source": "rws-ammunition.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2134225",
+    "nom": "Rifle Match",
+    "modele": "G1",
+    "bc": 0.1091,
+    "tol": 0.02,
+    "source": "rws-ammunition.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2314372",
+    "nom": "Rifle Match S",
+    "modele": "G1",
+    "bc": 0.1095,
+    "tol": 0.02,
+    "source": "rws-ammunition.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2134233",
+    "nom": "Special Match",
+    "modele": "G1",
+    "bc": 0.1091,
+    "tol": 0.02,
+    "source": "fiche RWS reprise par hunting-sport.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2132664",
+    "nom": "Subsonic HP",
+    "modele": "G1",
+    "bc": 0.1113,
+    "tol": 0.02,
+    "source": "rws-ammunition.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2132478",
+    "nom": "Target Rifle",
+    "modele": "G1",
+    "bc": 0.1091,
+    "tol": 0.02,
+    "source": "rws-ammunition.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Federal",
+    "ref": "GM223M",
+    "nom": "Gold Medal Sierra MatchKing BTHP 69 gr",
+    "modele": "G1",
+    "bc": 0.301,
+    "tol": 0.02,
+    "source": "federalpremium.com",
+    "methode": "table calculée en G1 par le fabricant",
+    "actif": true
+   },
+   {
+    "marque": "Federal",
+    "ref": "GM223M3",
+    "nom": "Gold Medal Sierra MatchKing BTHP 77 gr",
+    "modele": "G7",
+    "bc": 0.1872,
+    "tol": 0.02,
+    "source": "le.vistaoutdoor.com (Federal LE)",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Fiocchi",
+    "ref": "705561",
+    "nom": "Classic FMJ 55 gr",
+    "modele": "G1",
+    "bc": 0.2478,
+    "tol": 0.02,
+    "source": "fiocchi.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Fiocchi",
+    "ref": "705609",
+    "nom": "Perfecta HPBT Sierra MatchKing 69 gr",
+    "modele": "G7",
+    "bc": 0.1692,
+    "tol": 0.02,
+    "source": "fiocchi.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Fiocchi",
+    "ref": "705612",
+    "nom": "Perfecta HPBT Sierra MatchKing 77 gr",
+    "modele": "G7",
+    "bc": 0.1916,
+    "tol": 0.02,
+    "source": "fiocchi.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "GGG",
+    "ref": "GPR12",
+    "nom": "GPR12 FMJ 62 gr",
+    "modele": "G1",
+    "bc": 0.2981,
+    "tol": 0.02,
+    "source": "fiche GGG (vollit.lt)",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "GGG",
+    "ref": "GPR13",
+    "nom": "GPR13 HPBT 69 gr",
+    "modele": "G1",
+    "bc": 0.3056,
+    "tol": 0.02,
+    "source": "fiche GGG (armurerie-gilles)",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Geco",
+    "ref": "2423805",
+    "nom": "DTX 3,6 g (55 gr)",
+    "modele": "G1",
+    "bc": 0.3109,
+    "tol": 0.02,
+    "source": "Geco (dépliant IPSC 2026)",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Geco",
+    "ref": "2317561",
+    "nom": "Target FMJ 3,6 g (55 gr)",
+    "modele": "G1",
+    "bc": 0.2802,
+    "tol": 0.02,
+    "source": "Geco (gunfinder)",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Hornady",
+    "ref": "80269",
+    "nom": "Match ELD Match 73 gr",
+    "modele": "G7",
+    "bc": 0.2003,
+    "tol": 0.02,
+    "source": "hornady.com (fiche produit)",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Lapua",
+    "ref": "4315042",
+    "nom": "FMJ 55 gr",
+    "modele": "G1",
+    "bc": 0.2552,
+    "tol": 0.02,
+    "source": "lapua.com (fiche produit)",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Lapua",
+    "ref": "4315015",
+    "nom": "Scenar-L OTM 69 gr",
+    "modele": "G7",
+    "bc": 0.1763,
+    "tol": 0.02,
+    "source": "lapua.com (fiche produit)",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Norma",
+    "ref": "20157260",
+    "nom": "Jaktmatch FMJ 55 gr",
+    "modele": "G1",
+    "bc": 0.2123,
+    "tol": 0.02,
+    "source": "norma-ammunition.com (vitesses tirées des énergies E100-E300 publiées, 3,6 g)",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Norma",
+    "ref": "10157692",
+    "nom": "Golden Target HPBT 69 gr",
+    "modele": "G1",
+    "bc": 0.393,
+    "tol": 0.02,
+    "source": "norma-ammunition.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2411633",
+    "nom": "Target Elite Plus 52 gr",
+    "modele": "G1",
+    "bc": 0.1925,
+    "tol": 0.02,
+    "source": "rws-ammunition.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2411868",
+    "nom": "Target Elite Plus 69 gr",
+    "modele": "G1",
+    "bc": 0.2771,
+    "tol": 0.02,
+    "source": "rws-ammunition.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2403868",
+    "nom": "Target Elite Plus 77 gr",
+    "modele": "G1",
+    "bc": 0.3805,
+    "tol": 0.02,
+    "source": "rws-ammunition.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "V342242",
+    "nom": "HPBT 52 gr (OTM)",
+    "modele": "G7",
+    "bc": 0.121,
+    "tol": 0.02,
+    "source": "sellierbellot.us",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "V341862",
+    "nom": "FMJ 55 gr",
+    "modele": "G7",
+    "bc": 0.1271,
+    "tol": 0.02,
+    "source": "sellier-bellot.cz (liste FMJ)",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "SB223B",
+    "nom": "SP 55 gr",
+    "modele": "G7",
+    "bc": 0.102,
+    "tol": 0.02,
+    "source": "S&B (deltamike.co.nz)",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "V342962",
+    "nom": "FMJ 69 gr",
+    "modele": "G7",
+    "bc": 0.1891,
+    "tol": 0.02,
+    "source": "sellier-bellot.cz (fiche produit)",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "V330672",
+    "nom": "HPBT 69 gr (OTM)",
+    "modele": "G7",
+    "bc": 0.1692,
+    "tol": 0.02,
+    "source": "sellierbellot.us",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "V342252",
+    "nom": "HPBT 77 gr (OTM)",
+    "modele": "G7",
+    "bc": 0.193,
+    "tol": 0.02,
+    "source": "sellierbellot.us (fiche PDF 471)",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Federal",
+    "ref": "GM308M",
+    "nom": "Gold Medal Sierra MatchKing BTHP 168 gr",
+    "modele": "G1",
+    "bc": 0.462,
+    "tol": 0.02,
+    "source": "le.vistaoutdoor.com (Federal)",
+    "methode": "table calculée en G1 par le fabricant",
+    "actif": true
+   },
+   {
+    "marque": "Fiocchi",
+    "ref": "709958",
+    "nom": "Perfecta HPBT Sierra MatchKing 168 gr",
+    "modele": "G7",
+    "bc": 0.2168,
+    "tol": 0.02,
+    "source": "fiocchi.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Fiocchi",
+    "ref": "709959",
+    "nom": "Perfecta HPBT Sierra MatchKing 175 gr",
+    "modele": "G7",
+    "bc": 0.2429,
+    "tol": 0.02,
+    "source": "fiocchi.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "GGG",
+    "ref": "GPX14",
+    "nom": "GPX14 SBT 165 gr (chasse)",
+    "modele": "G1",
+    "bc": 0.405,
+    "tol": 0.02,
+    "source": "fiche GGG (fondprodukter.se), 300 m (560) écarté",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "GGG",
+    "ref": "GPX13",
+    "nom": "GPX13 HPBT 168 gr",
+    "modele": "G1",
+    "bc": 0.443,
+    "tol": 0.02,
+    "source": "fiche GGG (armurerie-gilles)",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "GGG",
+    "ref": "GPX15",
+    "nom": "GPX15 HPBT 175 gr",
+    "modele": "G1",
+    "bc": 0.4981,
+    "tol": 0.02,
+    "source": "fiche GGG (armurerie-gilles), BC non lu",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Lapua",
+    "ref": "4317076",
+    "nom": "Scenar-L OTM 155 gr",
+    "modele": "G7",
+    "bc": 0.2333,
+    "tol": 0.02,
+    "source": "lapua.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Lapua",
+    "ref": "4317515",
+    "nom": "Scenar OTM 167 gr",
+    "modele": "G7",
+    "bc": 0.2235,
+    "tol": 0.02,
+    "source": "lapua.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Norma",
+    "ref": "10177422",
+    "nom": "Golden Target HPBT 155 gr",
+    "modele": "G1",
+    "bc": 0.45,
+    "tol": 0.02,
+    "source": "norma-ammunition.com",
+    "methode": "table calculée en G1 par le fabricant",
+    "actif": true
+   },
+   {
+    "marque": "Norma",
+    "ref": "10176152",
+    "nom": "Diamond Line Match HPBT 168 gr",
+    "modele": "G7",
+    "bc": 0.2329,
+    "tol": 0.02,
+    "source": "norma-ammunition.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2408632",
+    "nom": "Target Elite Plus 154 gr",
+    "modele": "G1",
+    "bc": 0.4188,
+    "tol": 0.02,
+    "source": "rws-ammunition.com + livens.co.uk",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2403867",
+    "nom": "Target Elite Plus 168 gr",
+    "modele": "G1",
+    "bc": 0.4465,
+    "tol": 0.02,
+    "source": "rws-ammunition.com + gunfinder",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2408633",
+    "nom": "Target Elite Plus 190 gr",
+    "modele": "G1",
+    "bc": 0.5328,
+    "tol": 0.02,
+    "source": "rws-ammunition.com",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "SB308A",
+    "nom": "FMJ 147 gr",
+    "modele": "G7",
+    "bc": 0.2039,
+    "tol": 0.02,
+    "source": "sellierbellot.us",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "SB308G",
+    "nom": "HPBT 168 gr",
+    "modele": "G7",
+    "bc": 0.2309,
+    "tol": 0.02,
+    "source": "sellierbellot.us",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "SB308B",
+    "nom": "FMJ 180 gr",
+    "modele": "G7",
+    "bc": 0.2504,
+    "tol": 0.02,
+    "source": "sellierbellot.us",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "Sellier & Bellot",
+    "ref": "V341132",
+    "nom": "HPBT 190 gr",
+    "modele": "G7",
+    "bc": 0.267,
+    "tol": 0.02,
+    "source": "S&B (ontargetsportingarms)",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "RWS",
+    "ref": "2433398",
+    "nom": "Long Range Match",
+    "modele": "G1",
+    "bc": 0.1095,
+    "tol": 0.02,
+    "source": "RWS ne publie pas de BC ; table identique à la R100",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "SK",
+    "ref": "420101",
+    "nom": "Standard Plus",
+    "modele": "G1",
+    "bc": 0.1693,
+    "tol": 0.02,
+    "source": "SK ne publie pas de BC ; même table que les Lapua .22 LR",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "SK",
+    "ref": "420137",
+    "nom": "High Velocity Match",
+    "modele": "G1",
+    "bc": 0.1939,
+    "tol": 0.02,
+    "source": "table SK reprise par un revendeur ; G1 imparfait (résidu 5,1 m/s)",
+    "methode": "table de vitesses",
+    "actif": true
+   },
+   {
+    "marque": "SK",
+    "ref": "420148",
+    "nom": "Semi-Auto",
+    "modele": "G1",
+    "bc": 0.183,
+    "tol": 0.02,
+    "source": "table SK (hunting-sport.com)",
+    "methode": "table de vitesses",
+    "actif": true
+   }
+  ]
+ },
+ "atmosphere_cipm": {
+  "source": "CIPM-2007 et Cramer 1993, calculés par audit3/atmo.py (constantes du document NIST)",
+  "grille": [
+   {
+    "T": -10,
+    "P": 900,
+    "RH": 0,
+    "rho_cipm": 1.19224,
+    "son_cramer": 325.33
+   },
+   {
+    "T": -10,
+    "P": 900,
+    "RH": 50,
+    "rho_cipm": 1.19153,
+    "son_cramer": 325.41
+   },
+   {
+    "T": -10,
+    "P": 900,
+    "RH": 100,
+    "rho_cipm": 1.19081,
+    "son_cramer": 325.49
+   },
+   {
+    "T": -10,
+    "P": 950,
+    "RH": 0,
+    "rho_cipm": 1.25852,
+    "son_cramer": 325.33
+   },
+   {
+    "T": -10,
+    "P": 950,
+    "RH": 50,
+    "rho_cipm": 1.25781,
+    "son_cramer": 325.4
+   },
+   {
+    "T": -10,
+    "P": 950,
+    "RH": 100,
+    "rho_cipm": 1.25709,
+    "son_cramer": 325.48
+   },
+   {
+    "T": -10,
+    "P": 1013.25,
+    "RH": 0,
+    "rho_cipm": 1.34237,
+    "son_cramer": 325.32
+   },
+   {
+    "T": -10,
+    "P": 1013.25,
+    "RH": 50,
+    "rho_cipm": 1.34166,
+    "son_cramer": 325.4
+   },
+   {
+    "T": -10,
+    "P": 1013.25,
+    "RH": 100,
+    "rho_cipm": 1.34094,
+    "son_cramer": 325.47
+   },
+   {
+    "T": -10,
+    "P": 1040,
+    "RH": 0,
+    "rho_cipm": 1.37784,
+    "son_cramer": 325.32
+   },
+   {
+    "T": -10,
+    "P": 1040,
+    "RH": 50,
+    "rho_cipm": 1.37712,
+    "son_cramer": 325.39
+   },
+   {
+    "T": -10,
+    "P": 1040,
+    "RH": 100,
+    "rho_cipm": 1.37641,
+    "son_cramer": 325.46
+   },
+   {
+    "T": 0,
+    "P": 900,
+    "RH": 0,
+    "rho_cipm": 1.14845,
+    "son_cramer": 331.45
+   },
+   {
+    "T": 0,
+    "P": 900,
+    "RH": 50,
+    "rho_cipm": 1.14698,
+    "son_cramer": 331.63
+   },
+   {
+    "T": 0,
+    "P": 900,
+    "RH": 100,
+    "rho_cipm": 1.14551,
+    "son_cramer": 331.8
+   },
+   {
+    "T": 0,
+    "P": 950,
+    "RH": 0,
+    "rho_cipm": 1.21229,
+    "son_cramer": 331.45
+   },
+   {
+    "T": 0,
+    "P": 950,
+    "RH": 50,
+    "rho_cipm": 1.21082,
+    "son_cramer": 331.62
+   },
+   {
+    "T": 0,
+    "P": 950,
+    "RH": 100,
+    "rho_cipm": 1.20935,
+    "son_cramer": 331.78
+   },
+   {
+    "T": 0,
+    "P": 1013.25,
+    "RH": 0,
+    "rho_cipm": 1.29305,
+    "son_cramer": 331.45
+   },
+   {
+    "T": 0,
+    "P": 1013.25,
+    "RH": 50,
+    "rho_cipm": 1.29158,
+    "son_cramer": 331.6
+   },
+   {
+    "T": 0,
+    "P": 1013.25,
+    "RH": 100,
+    "rho_cipm": 1.29011,
+    "son_cramer": 331.76
+   },
+   {
+    "T": 0,
+    "P": 1040,
+    "RH": 0,
+    "rho_cipm": 1.32721,
+    "son_cramer": 331.45
+   },
+   {
+    "T": 0,
+    "P": 1040,
+    "RH": 50,
+    "rho_cipm": 1.32574,
+    "son_cramer": 331.6
+   },
+   {
+    "T": 0,
+    "P": 1040,
+    "RH": 100,
+    "rho_cipm": 1.32427,
+    "son_cramer": 331.75
+   },
+   {
+    "T": 10,
+    "P": 900,
+    "RH": 0,
+    "rho_cipm": 1.10777,
+    "son_cramer": 337.46
+   },
+   {
+    "T": 10,
+    "P": 900,
+    "RH": 50,
+    "rho_cipm": 1.10492,
+    "son_cramer": 337.82
+   },
+   {
+    "T": 10,
+    "P": 900,
+    "RH": 100,
+    "rho_cipm": 1.10208,
+    "son_cramer": 338.18
+   },
+   {
+    "T": 10,
+    "P": 950,
+    "RH": 0,
+    "rho_cipm": 1.16934,
+    "son_cramer": 337.46
+   },
+   {
+    "T": 10,
+    "P": 950,
+    "RH": 50,
+    "rho_cipm": 1.16649,
+    "son_cramer": 337.8
+   },
+   {
+    "T": 10,
+    "P": 950,
+    "RH": 100,
+    "rho_cipm": 1.16365,
+    "son_cramer": 338.14
+   },
+   {
+    "T": 10,
+    "P": 1013.25,
+    "RH": 0,
+    "rho_cipm": 1.24723,
+    "son_cramer": 337.46
+   },
+   {
+    "T": 10,
+    "P": 1013.25,
+    "RH": 50,
+    "rho_cipm": 1.24438,
+    "son_cramer": 337.78
+   },
+   {
+    "T": 10,
+    "P": 1013.25,
+    "RH": 100,
+    "rho_cipm": 1.24153,
+    "son_cramer": 338.1
+   },
+   {
+    "T": 10,
+    "P": 1040,
+    "RH": 0,
+    "rho_cipm": 1.28017,
+    "son_cramer": 337.46
+   },
+   {
+    "T": 10,
+    "P": 1040,
+    "RH": 50,
+    "rho_cipm": 1.27732,
+    "son_cramer": 337.77
+   },
+   {
+    "T": 10,
+    "P": 1040,
+    "RH": 100,
+    "rho_cipm": 1.27448,
+    "son_cramer": 338.09
+   },
+   {
+    "T": 15,
+    "P": 900,
+    "RH": 0,
+    "rho_cipm": 1.0885,
+    "son_cramer": 340.42
+   },
+   {
+    "T": 15,
+    "P": 900,
+    "RH": 50,
+    "rho_cipm": 1.08461,
+    "son_cramer": 340.93
+   },
+   {
+    "T": 15,
+    "P": 900,
+    "RH": 100,
+    "rho_cipm": 1.08072,
+    "son_cramer": 341.44
+   },
+   {
+    "T": 15,
+    "P": 950,
+    "RH": 0,
+    "rho_cipm": 1.14899,
+    "son_cramer": 340.42
+   },
+   {
+    "T": 15,
+    "P": 950,
+    "RH": 50,
+    "rho_cipm": 1.1451,
+    "son_cramer": 340.9
+   },
+   {
+    "T": 15,
+    "P": 950,
+    "RH": 100,
+    "rho_cipm": 1.14122,
+    "son_cramer": 341.39
+   },
+   {
+    "T": 15,
+    "P": 1013.25,
+    "RH": 0,
+    "rho_cipm": 1.22552,
+    "son_cramer": 340.42
+   },
+   {
+    "T": 15,
+    "P": 1013.25,
+    "RH": 50,
+    "rho_cipm": 1.22163,
+    "son_cramer": 340.88
+   },
+   {
+    "T": 15,
+    "P": 1013.25,
+    "RH": 100,
+    "rho_cipm": 1.21775,
+    "son_cramer": 341.33
+   },
+   {
+    "T": 15,
+    "P": 1040,
+    "RH": 0,
+    "rho_cipm": 1.25789,
+    "son_cramer": 340.42
+   },
+   {
+    "T": 15,
+    "P": 1040,
+    "RH": 50,
+    "rho_cipm": 1.254,
+    "son_cramer": 340.86
+   },
+   {
+    "T": 15,
+    "P": 1040,
+    "RH": 100,
+    "rho_cipm": 1.25012,
+    "son_cramer": 341.31
+   },
+   {
+    "T": 20,
+    "P": 900,
+    "RH": 0,
+    "rho_cipm": 1.06988,
+    "son_cramer": 343.35
+   },
+   {
+    "T": 20,
+    "P": 900,
+    "RH": 50,
+    "rho_cipm": 1.06464,
+    "son_cramer": 344.06
+   },
+   {
+    "T": 20,
+    "P": 900,
+    "RH": 100,
+    "rho_cipm": 1.05941,
+    "son_cramer": 344.77
+   },
+   {
+    "T": 20,
+    "P": 950,
+    "RH": 0,
+    "rho_cipm": 1.12934,
+    "son_cramer": 343.36
+   },
+   {
+    "T": 20,
+    "P": 950,
+    "RH": 50,
+    "rho_cipm": 1.1241,
+    "son_cramer": 344.03
+   },
+   {
+    "T": 20,
+    "P": 950,
+    "RH": 100,
+    "rho_cipm": 1.11887,
+    "son_cramer": 344.69
+   },
+   {
+    "T": 20,
+    "P": 1013.25,
+    "RH": 0,
+    "rho_cipm": 1.20456,
+    "son_cramer": 343.36
+   },
+   {
+    "T": 20,
+    "P": 1013.25,
+    "RH": 50,
+    "rho_cipm": 1.19931,
+    "son_cramer": 343.99
+   },
+   {
+    "T": 20,
+    "P": 1013.25,
+    "RH": 100,
+    "rho_cipm": 1.19409,
+    "son_cramer": 344.61
+   },
+   {
+    "T": 20,
+    "P": 1040,
+    "RH": 0,
+    "rho_cipm": 1.23637,
+    "son_cramer": 343.36
+   },
+   {
+    "T": 20,
+    "P": 1040,
+    "RH": 50,
+    "rho_cipm": 1.23113,
+    "son_cramer": 343.97
+   },
+   {
+    "T": 20,
+    "P": 1040,
+    "RH": 100,
+    "rho_cipm": 1.2259,
+    "son_cramer": 344.58
+   },
+   {
+    "T": 30,
+    "P": 900,
+    "RH": 0,
+    "rho_cipm": 1.03451,
+    "son_cramer": 349.14
+   },
+   {
+    "T": 30,
+    "P": 900,
+    "RH": 50,
+    "rho_cipm": 1.0253,
+    "son_cramer": 350.45
+   },
+   {
+    "T": 30,
+    "P": 900,
+    "RH": 100,
+    "rho_cipm": 1.01614,
+    "son_cramer": 351.75
+   },
+   {
+    "T": 30,
+    "P": 950,
+    "RH": 0,
+    "rho_cipm": 1.09199,
+    "son_cramer": 349.14
+   },
+   {
+    "T": 30,
+    "P": 950,
+    "RH": 50,
+    "rho_cipm": 1.08279,
+    "son_cramer": 350.38
+   },
+   {
+    "T": 30,
+    "P": 950,
+    "RH": 100,
+    "rho_cipm": 1.07363,
+    "son_cramer": 351.62
+   },
+   {
+    "T": 30,
+    "P": 1013.25,
+    "RH": 0,
+    "rho_cipm": 1.16472,
+    "son_cramer": 349.15
+   },
+   {
+    "T": 30,
+    "P": 1013.25,
+    "RH": 50,
+    "rho_cipm": 1.15551,
+    "son_cramer": 350.31
+   },
+   {
+    "T": 30,
+    "P": 1013.25,
+    "RH": 100,
+    "rho_cipm": 1.14635,
+    "son_cramer": 351.47
+   },
+   {
+    "T": 30,
+    "P": 1040,
+    "RH": 0,
+    "rho_cipm": 1.19547,
+    "son_cramer": 349.15
+   },
+   {
+    "T": 30,
+    "P": 1040,
+    "RH": 50,
+    "rho_cipm": 1.18627,
+    "son_cramer": 350.28
+   },
+   {
+    "T": 30,
+    "P": 1040,
+    "RH": 100,
+    "rho_cipm": 1.17711,
+    "son_cramer": 351.41
+   },
+   {
+    "T": 35,
+    "P": 900,
+    "RH": 0,
+    "rho_cipm": 1.01768,
+    "son_cramer": 351.99
+   },
+   {
+    "T": 35,
+    "P": 900,
+    "RH": 50,
+    "rho_cipm": 1.00568,
+    "son_cramer": 353.74
+   },
+   {
+    "T": 35,
+    "P": 900,
+    "RH": 100,
+    "rho_cipm": 0.99375,
+    "son_cramer": 355.48
+   },
+   {
+    "T": 35,
+    "P": 950,
+    "RH": 0,
+    "rho_cipm": 1.07423,
+    "son_cramer": 352.0
+   },
+   {
+    "T": 35,
+    "P": 950,
+    "RH": 50,
+    "rho_cipm": 1.06223,
+    "son_cramer": 353.65
+   },
+   {
+    "T": 35,
+    "P": 950,
+    "RH": 100,
+    "rho_cipm": 1.0503,
+    "son_cramer": 355.3
+   },
+   {
+    "T": 35,
+    "P": 1013.25,
+    "RH": 0,
+    "rho_cipm": 1.14577,
+    "son_cramer": 352.0
+   },
+   {
+    "T": 35,
+    "P": 1013.25,
+    "RH": 50,
+    "rho_cipm": 1.13377,
+    "son_cramer": 353.55
+   },
+   {
+    "T": 35,
+    "P": 1013.25,
+    "RH": 100,
+    "rho_cipm": 1.12184,
+    "son_cramer": 355.1
+   },
+   {
+    "T": 35,
+    "P": 1040,
+    "RH": 0,
+    "rho_cipm": 1.17603,
+    "son_cramer": 352.0
+   },
+   {
+    "T": 35,
+    "P": 1040,
+    "RH": 50,
+    "rho_cipm": 1.16403,
+    "son_cramer": 353.52
+   },
+   {
+    "T": 35,
+    "P": 1040,
+    "RH": 100,
+    "rho_cipm": 1.1521,
+    "son_cramer": 355.03
+   }
+  ],
+  "tol_rho_pct": 0.1,
+  "tol_son_ms": 4.0,
+  "tol_son_ms_apres": 0.5,
+  "actif_apres": true
+ },
+ "vent": {
+  "source": "définition OMM du vent « venant de » (degrés depuis le nord vrai) ; horloge du tireur",
+  "cas": [
+   {
+    "az": 0,
+    "de": 90,
+    "heure": 3,
+    "travers": 1,
+    "face": 0
+   },
+   {
+    "az": 0,
+    "de": 0,
+    "heure": 12,
+    "travers": 0,
+    "face": 1
+   },
+   {
+    "az": 0,
+    "de": 180,
+    "heure": 6,
+    "travers": 0,
+    "face": -1
+   },
+   {
+    "az": 0,
+    "de": 270,
+    "heure": 9,
+    "travers": -1,
+    "face": 0
+   },
+   {
+    "az": 0,
+    "de": 45,
+    "heure": 2,
+    "travers": 0.7071,
+    "face": 0.7071
+   },
+   {
+    "az": 270,
+    "de": 0,
+    "heure": 3,
+    "travers": 1,
+    "face": 0
+   },
+   {
+    "az": 90,
+    "de": 0,
+    "heure": 9,
+    "travers": -1,
+    "face": 0
+   }
+  ]
+ },
+ "stabilite": {
+  "source": "D. Miller, « A New Rule for Estimating Rifling Twist », Precision Shooting 2005 ; exemple Dunham",
+  "cas": [
+   {
+    "nom": "Sierra 168 gr .308, pas 12\", 2800 fps, 59 °F, 750 mmHg",
+    "tw": 12,
+    "cal": 0.308,
+    "wt": 168,
+    "v": 853.44,
+    "T": 15,
+    "P": 999.92,
+    "sg": 1.7,
+    "tol": 0.15,
+    "tol_apres": 0.03,
+    "len_cal": 3.98
+   },
+   {
+    "nom": "6 mm 70 gr, pas 14\", 3350 fps",
+    "tw": 14,
+    "cal": 0.243,
+    "wt": 70,
+    "v": 1021.08,
+    "T": 15,
+    "P": 999.92,
+    "sg": 1.08,
+    "tol": 0.16,
+    "tol_apres": 0.03,
+    "len_cal": 3.42
+   },
+   {
+    "nom": "6 mm 70 gr, pas 12\", 3350 fps",
+    "tw": 12,
+    "cal": 0.243,
+    "wt": 70,
+    "v": 1021.08,
+    "T": 15,
+    "P": 999.92,
+    "sg": 1.47,
+    "tol": 0.16,
+    "tol_apres": 0.03,
+    "len_cal": 3.42
+   }
+  ],
+  "rapport_froid": {
+   "nom": "même balle à −10 °F / 59 °F",
+   "attendu": 0.87,
+   "tol": 0.01
+  }
+ },
+ "derive_gyro": {
+  "source": "B. Litz, Applied Ballistics for Long Range Shooting : 175 gr SMK, 2600 fps, pas 12\" à droite, 1000 yd",
+  "cas": {
+   "wt": 175,
+   "bc": 0.243,
+   "mod": "G7",
+   "v0": 792.48,
+   "tw": 12,
+   "cal": 0.308,
+   "sh": 3.81,
+   "zero": 91,
+   "d": 914,
+   "min_in": 8,
+   "max_in": 12
+  }
+ },
+ "coriolis": {
+  "source": "Litz (2,5 à 3 in) et Loadout Room (3 in) : 45° N, 1000 yd ; Eötvös : plus haut vers l'est, plus bas vers l'ouest",
+  "cas": {
+   "wt": 175,
+   "bc": 0.243,
+   "mod": "G7",
+   "v0": 822.96,
+   "tw": 12,
+   "cal": 0.308,
+   "sh": 3.81,
+   "zero": 91,
+   "lat": 45,
+   "d": 914,
+   "h_min_in": 2.5,
+   "h_max_in": 4.0
+  }
+ },
+ "unites": {
+  "source": "définitions (Hornady 4DOF « true MOA 1.047 in à 100 yd » ; glossaire Applied Ballistics)",
+  "moa_cm_100m": 2.90888,
+  "mrad_cm_100m": 10.0,
+  "tol": 0.001
+ },
+ "cibles": {
+  "source": "ISSF (cible pistolet 25/50 m = C50 FFTir : visuel des zones 7-10 Ø 200 mm, carton visible ≥ 550 × 520 mm) ; ISO 216 (A3 420 × 297 mm)",
+  "c50": {
+   "visuel_cm": 20.0,
+   "tol_cm": 0.1,
+   "feuille_min_cm": 52.0,
+   "feuille_max_cm": 55.0
+  },
+  "a3": {
+   "w": 42.0,
+   "h": 29.7,
+   "tol": 0.05
+  }
+ },
+ "statistiques": {
+  "source": "simulation 400 000 groupements par n (audit3/mc_indice.py), qui retrouve le tableau Ballistipedia « Range statistics »",
+  "es_sur_sigma": {
+   "2": 1.771,
+   "3": 2.41,
+   "4": 2.794,
+   "5": 3.067,
+   "6": 3.273,
+   "7": 3.442,
+   "8": 3.586,
+   "9": 3.706,
+   "10": 3.813,
+   "20": 4.453,
+   "40": 5.014
+  },
+  "tol": 0.01,
+  "indice_pm_pct": {
+   "formule": "55/sqrt(somme(n-1))",
+   "tol_rel": 0.15,
+   "actif": true
+  }
+ },
+ "declinaison": {
+  "source": "NOAA NCEI, « Test Values for WMM2025 » (ncei.noaa.gov, 2025) ; DIRCAM, CMIA 03/25 (déclinaison des bases françaises, arrondie au degré, 2025)",
+  "noaa": [
+   {
+    "t": 2025.0,
+    "h": 0,
+    "lat": 80,
+    "lon": 0,
+    "X": 6521.6,
+    "Y": 145.9,
+    "Z": 54791.5,
+    "I": 83.21,
+    "D": 1.28
+   },
+   {
+    "t": 2025.0,
+    "h": 0,
+    "lat": 0,
+    "lon": 120,
+    "X": 39677.8,
+    "Y": -109.6,
+    "Z": -10580.2,
+    "I": -14.93,
+    "D": -0.16
+   },
+   {
+    "t": 2025.0,
+    "h": 0,
+    "lat": -80,
+    "lon": 240,
+    "X": 6117.5,
+    "Y": 15751.9,
+    "Z": -52022.5,
+    "I": -72.0,
+    "D": 68.78
+   },
+   {
+    "t": 2025.0,
+    "h": 100,
+    "lat": 80,
+    "lon": 0,
+    "X": 6216.0,
+    "Y": 92.4,
+    "Z": 52598.8,
+    "I": 83.26,
+    "D": 0.85
+   },
+   {
+    "t": 2025.0,
+    "h": 100,
+    "lat": 0,
+    "lon": 120,
+    "X": 37688.6,
+    "Y": -96.2,
+    "Z": -10152.1,
+    "I": -15.08,
+    "D": -0.15
+   },
+   {
+    "t": 2025.0,
+    "h": 100,
+    "lat": -80,
+    "lon": 240,
+    "X": 5907.6,
+    "Y": 14780.3,
+    "Z": -49540.7,
+    "I": -72.19,
+    "D": 68.21
+   },
+   {
+    "t": 2027.5,
+    "h": 0,
+    "lat": 80,
+    "lon": 0,
+    "X": 6500.8,
+    "Y": 294.5,
+    "Z": 54869.4,
+    "I": 83.24,
+    "D": 2.59
+   },
+   {
+    "t": 2027.5,
+    "h": 0,
+    "lat": 0,
+    "lon": 120,
+    "X": 39701.6,
+    "Y": -167.4,
+    "Z": -10381.8,
+    "I": -14.65,
+    "D": -0.24
+   },
+   {
+    "t": 2027.5,
+    "h": 0,
+    "lat": -80,
+    "lon": 240,
+    "X": 6200.7,
+    "Y": 15730.3,
+    "Z": -51783.7,
+    "I": -71.92,
+    "D": 68.49
+   },
+   {
+    "t": 2027.5,
+    "h": 100,
+    "lat": 80,
+    "lon": 0,
+    "X": 6196.7,
+    "Y": 233.8,
+    "Z": 52670.5,
+    "I": 83.29,
+    "D": 2.16
+   },
+   {
+    "t": 2027.5,
+    "h": 100,
+    "lat": 0,
+    "lon": 120,
+    "X": 37711.5,
+    "Y": -148.7,
+    "Z": -9969.8,
+    "I": -14.81,
+    "D": -0.23
+   },
+   {
+    "t": 2027.5,
+    "h": 100,
+    "lat": -80,
+    "lon": 240,
+    "X": 5984.0,
+    "Y": 14760.1,
+    "Z": -49317.7,
+    "I": -72.1,
+    "D": 67.93
+   }
+  ],
+  "tol_nT": 0.1,
+  "tol_deg": 0.01,
+  "dircam": [
+   {
+    "base": "Landivisiau",
+    "lat": 48.53,
+    "lon": -4.152,
+    "D": 0
+   },
+   {
+    "base": "Lanvéoc",
+    "lat": 48.282,
+    "lon": -4.445,
+    "D": 0
+   },
+   {
+    "base": "Cazaux",
+    "lat": 44.533,
+    "lon": -1.125,
+    "D": 1
+   },
+   {
+    "base": "Cognac",
+    "lat": 45.658,
+    "lon": -0.318,
+    "D": 1
+   },
+   {
+    "base": "Avord",
+    "lat": 47.053,
+    "lon": 2.633,
+    "D": 2
+   },
+   {
+    "base": "Villacoublay",
+    "lat": 48.774,
+    "lon": 2.192,
+    "D": 2
+   },
+   {
+    "base": "Nancy-Ochey",
+    "lat": 48.583,
+    "lon": 5.955,
+    "D": 3
+   },
+   {
+    "base": "Luxeuil",
+    "lat": 47.789,
+    "lon": 6.364,
+    "D": 3
+   },
+   {
+    "base": "Istres",
+    "lat": 43.524,
+    "lon": 4.924,
+    "D": 3
+   }
+  ],
+  "annee_dircam": 2025.5,
+  "tol_dircam_deg": 0.6
+ },
+ "arrondi": {
+  "source": "arrondi au plus proche, les demis vers l'extérieur (même règle à gauche et à droite)",
+  "cas": [
+   [
+    2.5,
+    3
+   ],
+   [
+    -2.5,
+    -3
+   ],
+   [
+    0.4,
+    0
+   ],
+   [
+    -0.4,
+    0
+   ],
+   [
+    -1.5,
+    -2
+   ],
+   [
+    1.49,
+    1
+   ],
+   [
+    -0.5,
+    -1
+   ],
+   [
+    7.51,
+    8
+   ]
+  ]
+ }
+}

@@ -1,4 +1,5 @@
-# Tests principaux lancés par GitHub AVANT chaque compilation de l'APK (v126, audit v123 ; v127 : moteur contre références indépendantes).
+# Tests principaux lancés par GitHub AVANT chaque compilation de l'APK (v126, audit v123 ; v127 : moteur contre références indépendantes ;
+# v130 : tests de l'audit du 19/12/2026 sur sources indépendantes, ci/audit_ci.py).
 # Si un seul échoue, la compilation s'arrête : aucune nouvelle version n'est publiée.
 # L'appli (index.html + opencv/ + peerjs/) est servie depuis le dépôt ; tout autre site est bloqué (météo simulée).
 import json, os, re, sys, mimetypes
@@ -87,6 +88,15 @@ with sync_playwright() as P:
     c.close()
     c, pg = ouvrir(b, 'tir', lang='en')
     ok(not pg._E and pg.evaluate('jErrLire().length') == 0 and pg.evaluate("document.documentElement.lang") == 'en', 'anglais : démarrage sans erreur')
+    c.close()
+    # 6 (v130). audit du 19/12/2026 : bibliothèque contre les fabricants, moteur, atmosphère, vent, stabilité, unités, cibles, statistiques,
+    # apprentissage sur séries simulées hors de l'appli, déclinaison (NOAA, DIRCAM), sauvegarde v91 ; corrections v130 dans l'appli
+    sys.path.insert(0, os.path.join(RACINE, 'ci'))
+    from audit_ci import tests_audit, tests_v130
+    c, pg = ouvrir(b, 'tir')
+    tests_v130(pg, ok)
+    tests_audit(pg, ok, os.path.join(RACINE, 'ci'))
+    ok(not pg._E, 'aucune erreur pendant les tests de l\'audit %s' % pg._E[:2])
     c.close()
     b.close()
 print('TOTAL %d/%d' % (sum(R), len(R)))
