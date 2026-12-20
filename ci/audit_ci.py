@@ -46,10 +46,12 @@ def tests_v130(pg, ok):
       const B=await banqueTout();o.banque=B.some(e=>e.verdict==='correction'&&e.correction==='ajout'&&!!e.photo);
       o.decl=declinaison(48.85,2.35,2026.97);o.arr=arrClic(-2.5)===-3&&arrClic(2.5)===3;
       o.son=sosAir(15,1013.25,0)===331.3*Math.sqrt(1+15/273.15)&&sosAir(30,1013.25,80)-sosAir(30,1013.25,0)>1.5;
+      o.raf=!rafalesFortes({v:5,g:9})&&rafalesFortes({v:3,g:9})&&!rafalesFortes({v:2,g:4.5});
       return o}""")
     ok(r['bib'] and r['bibManuel'], 'bibliothèque corrigée : proposée à une munition copiée avant (RWS Rifle Match S → G1 0,110), rien si la valeur a été modifiée à la main')
     ok(r['modG1'] and r['gpx11'], 'bibliothèque : modèle de la table du fabricant (Federal GM223M → G1), vitesse à la bouche GGG GPX11 842 m/s, avec leur explication')
     ok(r['mer'] and r['merTxt'] and r['stand'], 'pression : 1015 hPa tapés pour un stand à 300 m → avertissement et ≈ 979 hPa proposés ; 978 hPa acceptés')
+    ok(r['raf'], 'vent irrégulier (v131) : rafales ≥ 2 × le vent moyen et 3 m/s de plus (1,8 × ne suffit plus : Open-Meteo surestime le rapport, 1,79 contre 1,53 mesuré à Déols)')
     ok(r['banque'], 'banque d\'images : une correction à la main est gardée, marquée « correction »')
     ok(r['decl'] is not None and 1.3 < r['decl'] < 2.6 and r['arr'] and r['son'], 'boussole : déclinaison à Paris %.2f° Est (DIRCAM Villacoublay : 2°) ; clics arrondis symétriquement ; son : air sec inchangé + humidité' % (r['decl'] or 0))
 
