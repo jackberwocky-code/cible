@@ -74,6 +74,10 @@ function verifierAudit(REF,SERIES){
   const pb=Dc.dircam.filter(b=>!(Math.abs(declinaison(b.lat,b.lon,Dc.annee_dircam)-b.D)<=Dc.tol_dircam_deg)).map(b=>b.base+' '+declinaison(b.lat,b.lon,Dc.annee_dircam).toFixed(2)+'° (DIRCAM '+b.D+'°)');
   ok(!pb.length,'déclinaison : '+Dc.dircam.length+' bases françaises conformes à la DIRCAM'+(pb.length?' — ÉCARTS : '+pb.join(' ; '):''))}
  else if(REF.declinaison)ok(false,'déclinaison : fonction absente de l\'appli');
+ // 12) v133 : trajectoires contre py_ballisticcalc (bibliothèque libre d'autres auteurs, contrôle extérieur autorisé par Flo)
+ if(REF.pybc){const X=REF.pybc;for(const c of X.cas){const cc={T:15,P:1013.25,RH:0},w={sh:c.sh,zero:c.zero,zc:cc},a={mod:c.mod,bc:c.bc,v0:c.v0};let pire=0,dp='';
+  for(const d in c.ext){const e=(pathRel(w,a,cc,+d,a.v0,a.v0).cm-c.ext[d])/(.25*moaCm(+d));if(Math.abs(e)>Math.abs(pire)){pire=e;dp=d}}
+  ok(Math.abs(pire)<=X.tol_clic,'py_ballisticcalc '+c.nom+' : écart maximal '+(pire>=0?'+':'')+pire.toFixed(2)+' clic à '+dp+' m (tolérance '+X.tol_clic+')')}}
  // 11) v130 : arrondi au clic le plus proche, symétrique
  if(REF.arrondi){const pb=REF.arrondi.cas.filter(([x,y])=>typeof arrClic!=='function'||arrClic(x)!==y).map(([x,y])=>x+' → '+(typeof arrClic==='function'?arrClic(x):'?')+' (attendu '+y+')');
   ok(!pb.length,'clics arrondis au plus proche, demis vers l\'extérieur des deux côtés ('+REF.arrondi.cas.length+' cas)'+(pb.length?' — ÉCARTS : '+pb.join(' ; '):''))}

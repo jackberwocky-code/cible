@@ -52,12 +52,16 @@ def tests_v130(pg, ok):
        mesuresZero=()=>[mk('2026-12-01',.5),mk('2026-12-01',.5),mk('2026-12-02',.5),mk('2026-12-02',.5)];const r2=alerteZero(w,{},[]);mesuresZero=f;
        o.zero=!!(r1&&!r1.ok&&r2&&r2.ok)}
       o.raf=!rafalesFortes({v:5,g:9})&&rafalesFortes({v:3,g:9})&&!rafalesFortes({v:2,g:4.5});
+      {const src=detecter.toString()+impactsReactif.toString()+verifierCV.toString();o.hr=HR_FEUILLE>=4032&&HR_MAXPX>=9e6&&FLUIDE_C.includes('REAC_FUS');
+       o.v134=src.includes("why==='pas de changement'")&&/trop&&nTirsOn\(\)&&R0\.L\.length\)\{L=R0\.L;[\s\S]{0,400}impactsReactif\(/.test(src)&&src.includes('inkB')&&!src.includes('out.length>secuImpacts()?[]')}
       return o}""")
     ok(r['bib'] and r['bibManuel'], 'bibliothèque corrigée : proposée à une munition copiée avant (RWS Rifle Match S → G1 0,110), rien si la valeur a été modifiée à la main')
     ok(r['modG1'] and r['gpx11'], 'bibliothèque : modèle de la table du fabricant (Federal GM223M → G1), vitesse à la bouche GGG GPX11 842 m/s, avec leur explication')
     ok(r['mer'] and r['merTxt'] and r['stand'], 'pression : 1015 hPa tapés pour un stand à 300 m → avertissement et ≈ 979 hPa proposés ; 978 hPa acceptés')
     ok(len(r['ver']) >= 3 and all(v.startswith(pg.evaluate('APPV')) for v in r['ver']), 'version affichée partout (accueil, en-tête, pied de page) = %s : %s' % (pg.evaluate('APPV'), r['ver']))
     ok(r['zero'], 'alerte zéro (v133) : une mesure par jour, incertitude élargie par la dispersion entre jours — deux jours qui se contredisent (+0,6 / −0,1 MOA) n\'alertent plus, deux jours concordants (+0,5) alertent')
+    ok(r['hr'], 'pleine définition (v134, demande de Flo) : la feuille n\'est plus réduite à 1300 px, ni par le téléphone caméra ni par l\'analyse')
+    ok(r['v134'], 'détection réactive (v134, séance du 20/12 : 11 → 27 vrais impacts sur 35) : point sans changement écarté, réactif cherché même si « trop de changements », photo pâle ramenée sur la référence, plus de rejet en bloc')
     ok(r['raf'], 'vent irrégulier (v131) : rafales ≥ 2 × le vent moyen et 3 m/s de plus (1,8 × ne suffit plus : Open-Meteo surestime le rapport, 1,79 contre 1,53 mesuré à Déols)')
     ok(r['banque'], 'banque d\'images : une correction à la main est gardée, marquée « correction »')
     ok(r['decl'] is not None and 1.3 < r['decl'] < 2.6 and r['arr'] and r['son'], 'boussole : déclinaison à Paris %.2f° Est (DIRCAM Villacoublay : 2°) ; clics arrondis symétriquement ; son : air sec inchangé + humidité' % (r['decl'] or 0))
