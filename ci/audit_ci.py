@@ -53,6 +53,7 @@ def tests_v130(pg, ok):
        o.zero=!!(r1&&!r1.ok&&r2&&r2.ok)}
       o.boucle=detecter&&/deCamMajEssai[\s\S]{0,400}ENAPPLI/.test(document.documentElement.innerHTML);
       o.focus=/nL<\.85\*n1/.test(pointFocus.toString())&&!/serait-il loin/.test(pointFocus.toString());
+      o.sans137=typeof finSerieSans==='function'&&/nM=Math\.max\(1,Math\.min\(99/.test(validerReglage.toString())&&!!document.querySelector('#tabReg .molette[data-for=sD]');
       o.raf=!rafalesFortes({v:5,g:9})&&rafalesFortes({v:3,g:9})&&!rafalesFortes({v:2,g:4.5});
       {const src=detecter.toString()+impactsReactif.toString()+verifierCV.toString();o.hr=HR_FEUILLE>=4032&&HR_MAXPX>=9e6&&FLUIDE_C.includes('REAC_FUS');
        o.v134=src.includes("why==='pas de changement'")&&/trop&&nTirsOn\(\)&&R0\.L\.length\)\{L=R0\.L;[\s\S]{0,400}impactsReactif\(/.test(src)&&src.includes('inkB')&&!src.includes('out.length>secuImpacts()?[]')}
@@ -66,6 +67,7 @@ def tests_v130(pg, ok):
     ok(r['v134'], 'détection réactive (v134, séance du 20/12 : 11 → 27 vrais impacts sur 35) : point sans changement écarté, réactif cherché même si « trop de changements », photo pâle ramenée sur la référence, plus de rejet en bloc')
     ok(r['boucle'], 'mise à jour du téléphone caméra (v135, audit v134) : dans l\'appli Android, plus de rechargement en boucle ; dans la page, un seul essai par version')
     ok(r['focus'], 'mise au point (v136, audit v134) : netteté après blocage mesurée comme avant ; blocage moins net que l\'autofocus → autofocus rendu ; plus de « caméra loin »')
+    ok(r['sans137'], 'mode sans caméra (v137, demande de Flo) : Début / Fin de série, nombre de munitions réel, roulette de distance')
     ok(r['raf'], 'vent irrégulier (v131) : rafales ≥ 2 × le vent moyen et 3 m/s de plus (1,8 × ne suffit plus : Open-Meteo surestime le rapport, 1,79 contre 1,53 mesuré à Déols)')
     ok(r['banque'], 'banque d\'images : une correction à la main est gardée, marquée « correction »')
     ok(r['decl'] is not None and 1.3 < r['decl'] < 2.6 and r['arr'] and r['son'], 'boussole : déclinaison à Paris %.2f° Est (DIRCAM Villacoublay : 2°) ; clics arrondis symétriquement ; son : air sec inchangé + humidité' % (r['decl'] or 0))
