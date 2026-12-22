@@ -48,7 +48,8 @@ with sync_playwright() as P:
     ok(not pg._E and pg.evaluate('jErrLire().length') == 0, 'aucune erreur au démarrage %s' % (pg._E[:2] or pg.evaluate('jErrLire().map(x=>x.m)')))
     pg.wait_for_function('cvE&&(cvE.pret||cvE.err)', timeout=120000)
     ok(pg.evaluate('cvE.pret'), 'OpenCV officiel chargé (%s ms)' % pg.evaluate('cvE.ms'))
-    ok(pg.evaluate('MUNITIONS.length') >= 70 and pg.evaluate("MUNITIONS.every(m=>m.cal&&m.marque&&m.src)"), 'bibliothèque de munitions : %d références avec leur source' % pg.evaluate('MUNITIONS.length'))
+    ok(pg.evaluate('CALIBRES.filter(c=>!MUNITIONS.some(m=>m.cal===c[0])).map(c=>c[0])') == [] and pg.evaluate('MUNITIONS.every(m=>CALIBRES.some(c=>c[0]===m.cal))'), 'bibliothèque (v139, demande de Flo) : chacun des %d calibres de la fiche arme a ses munitions' % pg.evaluate('CALIBRES.length'))
+    ok(pg.evaluate('MUNITIONS.length') >= 230 and pg.evaluate("MUNITIONS.every(m=>m.cal&&m.marque&&m.src)"), 'bibliothèque de munitions : %d références avec leur source' % pg.evaluate('MUNITIONS.length'))
     for t in ['c', 'k', 'm', 'p']:
         pg.evaluate("t=>tab(t)", t); pg.wait_for_timeout(150)
     ok(not pg._E, 'les 4 onglets s\'ouvrent sans erreur')
